@@ -1,6 +1,7 @@
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -14,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check that the tag matches the app version
+        if: github.ref_type == 'tag'
         run: |
           version="$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
           [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "::error::Tag $GITHUB_REF_NAME, app version $version"; exit 1; }
@@ -24,7 +26,20 @@ jobs:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: scripts/ci-import-certificate.sh
       - run: scripts/dmg.sh
+      - name: Check the signature
+        run: |
+          codesign --verify --strict dist/*.app
+          codesign -d -r- dist/*.app 2>&1 | grep "certificate leaf"
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type != 'tag'
+        with:
+          name: dmg
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          retention-days: 7
       - name: Publish as a draft
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.sha256 --draft --generate-notes --verify-tag
