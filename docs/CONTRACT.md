@@ -68,11 +68,15 @@ public struct MouseGestures: Codable, Hashable, Sendable {    // one set for eve
     public var buttons: Set<Int>                              // CGEvent button numbers, 2 or higher; 2 is the wheel
     public var click: PadAction?                              // nil keeps the ordinary click of the button
     public subscript(direction: DragDirection) -> PadAction { get set }
+    public var excludedApps: Set<String>                      // bundle IDs where the mouse is left alone, buttons and key
+    public var sensitivity: Double                            // 1 is a 40-point drag, 2 is half of it
+    public func works(inApp bundleID: String?) -> Bool
     public static let anyMouse: MouseGestures                 // the default
     public static let masterPreset: MouseGestures
     public func adopting(_ preset: MouseGestures) -> MouseGestures
 }
 public struct DragEngine: Sendable {                          // pure logic; fires once per drag, again after a pause
+    public init(sensitivity: Double = 1)
     public mutating func move(right: Double, down: Double, at: TimeInterval) -> DragDirection?
     public var heading: DragDirection? { get }
     public var hasFired: Bool { get }

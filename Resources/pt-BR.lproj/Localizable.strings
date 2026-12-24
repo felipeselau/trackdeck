@@ -344,3 +344,11 @@
 "Buttons to hold" = "Botões para segurar";
 "Presets" = "Predefinições";
 "Any mouse" = "Qualquer mouse";
+"Off in these apps" = "Desligado nestes apps";
+"Add App" = "Adicionar App";
+"Add an app where you already hold and drag these buttons, such as a drawing app." = "Adicione um app em que você já segura e arrasta esses botões, como um app de desenho.";
+"Use the gestures in %@ again" = "Voltar a usar os gestos no app %@";
+"Used in every app, except the ones you chose" = "Usado em todos os apps, menos nos que você escolheu";
+"Drag sensitivity" = "Sensibilidade do arraste";
+"Long drag" = "Arraste longo";
+"Short drag" = "Arraste curto";

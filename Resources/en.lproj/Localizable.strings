@@ -344,3 +344,11 @@
 "Buttons to hold" = "Buttons to hold";
 "Presets" = "Presets";
 "Any mouse" = "Any mouse";
+"Off in these apps" = "Off in these apps";
+"Add App" = "Add App";
+"Add an app where you already hold and drag these buttons, such as a drawing app." = "Add an app where you already hold and drag these buttons, such as a drawing app.";
+"Use the gestures in %@ again" = "Use the gestures in %@ again";
+"Used in every app, except the ones you chose" = "Used in every app, except the ones you chose";
+"Drag sensitivity" = "Drag sensitivity";
+"Long drag" = "Long drag";
+"Short drag" = "Short drag";

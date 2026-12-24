@@ -20,19 +20,20 @@ extension MouseGestures {
 extension PadSession {
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
+    private var isMouseWelcome: Bool { model.configuration.mouse.works(inApp: frontmost?.bundleID) }
+
     func shareGestureButtons() {
-        let mouse = model.configuration.mouse
-        monitor?.gestureButtons = mouse.isEnabled && !isRecordingKeys ? mouse.buttons : []
+        monitor?.gestureButtons = isMouseWelcome && !isRecordingKeys ? model.configuration.mouse.buttons : []
     }
 
     func watchMouse() {
         live.mouse = model.configuration.mouse
-        guard live.mouse.opensWithKey, !isCapturing, monitor != nil else {
+        guard live.mouse.opensWithKey, isMouseWelcome, !isCapturing, monitor != nil else {
             live.source = .trackpad
             return
         }
         if hasTouchProblem { use(.mouse) }
-        drag = DragEngine()
+        drag = DragEngine(sensitivity: live.mouse.sensitivity)
         monitor?.watchesMotion = true
     }
 
@@ -95,12 +96,12 @@ extension PadSession {
     }
 
     private func beginPress(_ button: Int) -> Bool {
-        guard isMonitoring, !live.isActive, !isRecordingKeys, model.configuration.mouse.isEnabled else { return false }
+        guard isMonitoring, !live.isActive, !isRecordingKeys, isMouseWelcome else { return false }
         cancelPress()
         live.clean()
         live.source = .mouse
         live.mouse = model.configuration.mouse
-        drag = DragEngine()
+        drag = DragEngine(sensitivity: live.mouse.sensitivity)
         press = ButtonPress(button: button, time: now)
         monitor?.watchesMotion = true
         monitor?.isPointerHeld = true

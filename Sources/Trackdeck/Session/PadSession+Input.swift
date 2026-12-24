@@ -60,7 +60,10 @@ extension PadSession {
         shareActivationKeys()
         localKeys.onModifiersChanged = { [weak self] in self?.modifiersChanged($0) }
         localKeys.onOrdinaryKey = { [weak self] in self?.ordinaryKey() }
-        frontmost?.onChange = { [weak self] _ in self?.refreshLayoutName() }
+        frontmost?.onChange = { [weak self] _ in
+            self?.shareGestureButtons()
+            self?.refreshLayoutName()
+        }
         model.onChange = { [weak self] in self?.configurationChanged(from: $0, to: $1) }
     }
 

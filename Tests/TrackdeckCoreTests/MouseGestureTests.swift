@@ -31,6 +31,15 @@ import Testing
         #expect(engine.move(right: -40, down: 0, at: 0.6) == .left)
     }
 
+    @Test func sensitivityChangesHowFarTheDragGoes() {
+        func distance(_ sensitivity: Double) -> Int? {
+            var engine = DragEngine(sensitivity: sensitivity)
+            return (1 ... 200).first { engine.move(right: 1, down: 0, at: Double($0) * 0.01) != nil }
+        }
+        #expect(distance(1) == 40 && distance(2) == 20 && distance(0.5) == 80)
+        #expect(distance(0) == 40 && distance(.nan) == 40)
+    }
+
     @Test func aTrembleIsNotADrag() {
         var engine = DragEngine()
         for step in 0 ..< 20 { _ = engine.move(right: step.isMultiple(of: 2) ? 2 : -2, down: 1 - Double(step % 3), at: Double(step) * 0.01) }
@@ -56,14 +65,19 @@ import Testing
         var mouse = MouseGestures()
         mouse.usesActivationKey = false
         mouse[.up] = .none
+        mouse.excludedApps = ["com.example.draw"]
+        mouse.sensitivity = 2
         let next = mouse.adopting(.masterPreset)
         #expect(!next.usesActivationKey && next.buttons == [5] && next[.up] == .system(.missionControl))
+        #expect(next.excludedApps == ["com.example.draw"] && next.sensitivity == 2)
     }
 
     @Test func choicesSurviveSaving() throws {
         var mouse = MouseGestures.masterPreset
         mouse.buttons = []
         mouse[.left] = .typeText("x")
+        mouse.excludedApps = ["com.example.draw"]
+        mouse.sensitivity = 1.5
         #expect(try JSONDecoder().decode(MouseGestures.self, from: JSONEncoder().encode(mouse)) == mouse)
     }
 

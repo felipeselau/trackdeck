@@ -22,6 +22,8 @@ public struct MouseGestures: Codable, Hashable, Sendable {
     public var left = PadAction.system(.desktopLeft)
     public var right = PadAction.system(.desktopRight)
     public var click: PadAction?
+    public var excludedApps: Set<String> = []
+    public var sensitivity = 1.0
 
     public init() {}
 
@@ -35,6 +37,8 @@ public struct MouseGestures: Codable, Hashable, Sendable {
         left = try values.decodeIfPresent(PadAction.self, forKey: .left) ?? left
         right = try values.decodeIfPresent(PadAction.self, forKey: .right) ?? right
         click = try values.decodeIfPresent(PadAction.self, forKey: .click)
+        excludedApps = try values.decodeIfPresent(Set<String>.self, forKey: .excludedApps) ?? excludedApps
+        sensitivity = try values.decodeIfPresent(Double.self, forKey: .sensitivity) ?? sensitivity
     }
 
     public static let anyMouse = MouseGestures()
@@ -50,7 +54,13 @@ public struct MouseGestures: Codable, Hashable, Sendable {
         var next = preset
         next.isEnabled = isEnabled
         next.usesActivationKey = usesActivationKey
+        next.excludedApps = excludedApps
+        next.sensitivity = sensitivity
         return next
+    }
+
+    public func works(inApp bundleID: String?) -> Bool {
+        isEnabled && !(bundleID.map(excludedApps.contains) ?? false)
     }
 
     public subscript(direction: DragDirection) -> PadAction {

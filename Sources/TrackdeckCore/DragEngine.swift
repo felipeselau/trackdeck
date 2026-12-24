@@ -8,12 +8,16 @@ public struct DragEngine: Sendable {
 
     public private(set) var hasFired = false
     public private(set) var reach = 0.0
+    private let threshold: Double
     private var isArmed = true
     private var x = 0.0
     private var y = 0.0
     private var lastMove: TimeInterval?
 
-    public init() {}
+    public init(sensitivity: Double = 1) {
+        let scale = sensitivity.isFinite && sensitivity > 0 ? min(max(sensitivity, 0.25), 4) : 1
+        threshold = Self.threshold / scale
+    }
 
     public var isDeliberate: Bool { reach > Self.slack }
 
@@ -33,7 +37,7 @@ public struct DragEngine: Sendable {
         x += dx
         y += dy
         reach = max(reach, abs(x), abs(y))
-        guard max(abs(x), abs(y)) >= Self.threshold, let direction else { return nil }
+        guard max(abs(x), abs(y)) >= threshold, let direction else { return nil }
         isArmed = false
         hasFired = true
         return direction

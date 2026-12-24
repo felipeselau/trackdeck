@@ -17,19 +17,23 @@ struct MouseEditor: View {
                 panel.columnHeight().inspectorColumnWidth(min: 270, ideal: 290, max: 360).toolbar { inspectorToggle }
             }
             .navigationTitle(L("Mouse"))
-            .navigationSubtitle(L("Used in every app"))
+            .navigationSubtitle(mouse.excludedApps.isEmpty ? L("Used in every app") : L("Used in every app, except the ones you chose"))
     }
 
     private var stage: some View {
+        GeometryReader { proxy in
+            ScrollView { content.frame(maxWidth: .infinity, minHeight: proxy.size.height) }
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: 18) {
-            Spacer(minLength: 0)
             directions
                 .aspectRatio(PadSurface.builtIn.ratio, contentMode: .fit)
                 .frame(maxWidth: 520)
                 .opacity(mouse.isEnabled ? 1 : 0.45)
             Text(L("Click a direction to change it.")).font(.callout)
             options
-            Spacer(minLength: 0)
         }
         .padding(24)
     }
@@ -67,11 +71,26 @@ struct MouseEditor: View {
                 preset("MX Master 3S", .masterPreset)
             }
             .disabled(!mouse.isEnabled)
+            Divider()
+            sensitivity.disabled(!mouse.isEnabled)
+            MouseExceptions(model: model).disabled(!mouse.isEnabled)
         }
         .padding(16)
         .frame(maxWidth: 520, alignment: .leading)
         .background(.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.primary.opacity(0.1)) }
+    }
+
+    private var sensitivity: some View {
+        Slider(
+            value: Binding { mouse.sensitivity } set: { value in model.editMouse { $0.sensitivity = value } }, in: 0.5 ... 2, step: 0.25
+        ) {
+            Text(L("Drag sensitivity"))
+        } minimumValueLabel: {
+            Text(L("Long drag")).font(.callout).foregroundStyle(.secondary)
+        } maximumValueLabel: {
+            Text(L("Short drag")).font(.callout).foregroundStyle(.secondary)
+        }
     }
 
     private func preset(_ title: String, _ preset: MouseGestures) -> some View {

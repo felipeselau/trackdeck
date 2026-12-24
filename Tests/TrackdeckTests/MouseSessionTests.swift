@@ -98,6 +98,41 @@ struct MouseSessionTests {
         #expect(!hold(bench))
     }
 
+    @Test func anExcludedAppKeepsItsMouse() {
+        let bench = Bench(lifts: false)
+        bench.model.editMouse { $0.excludedApps = ["com.example.draw"] }
+        #expect(!bench.keys.gestureButtons.isEmpty)
+        bench.front.bundleID = "com.example.draw"
+        bench.front.onChange?("com.example.draw")
+        #expect(bench.keys.gestureButtons.isEmpty)
+        #expect(!hold(bench))
+        bench.keys.press()
+        #expect(bench.session.live.isActive && !bench.keys.watchesMotion)
+        #expect(!drag(bench, 10, 0))
+        bench.keys.release()
+        bench.front.bundleID = "com.example.notes"
+        bench.front.onChange?("com.example.notes")
+        #expect(hold(bench))
+        letGo(bench)
+        bench.front.bundleID = "com.example.draw"
+        bench.front.onChange?("com.example.draw")
+        bench.model.editMouse { $0.excludedApps = [] }
+        #expect(!bench.keys.gestureButtons.isEmpty)
+    }
+
+    @Test func aMoreSensitiveMouseNeedsLessMovement() {
+        let bench = Bench()
+        #expect(hold(bench))
+        _ = bench.keys.onMouseMotion?(25, 0)
+        #expect(bench.performer.actions.isEmpty)
+        letGo(bench)
+        bench.model.editMouse { $0.sensitivity = 2 }
+        #expect(hold(bench))
+        _ = bench.keys.onMouseMotion?(25, 0)
+        #expect(bench.performer.actions == [.system(.desktopRight)])
+        letGo(bench)
+    }
+
     @Test func openingThePadEndsAButtonDrag() {
         let bench = Bench()
         #expect(hold(bench))
