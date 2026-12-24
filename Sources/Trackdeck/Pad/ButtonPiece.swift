@@ -22,7 +22,8 @@ struct ButtonPiece: View {
             .modifier(PieceGround(
                 shape: PieceShape(), tone: isFired ? .accent : .plain, isOn: action != nil, isSelected: isSelected
             ))
-            .scaleEffect(isPressed && !reducesMotion ? 0.92 : 1)
+            .padding(.horizontal, isPressed && !reducesMotion ? size.width * 0.04 : 0)
+            .padding(.vertical, isPressed && !reducesMotion ? size.height * 0.04 : 0)
             .animation(reducesMotion ? nil : .snappy(duration: 0.16), value: isPressed)
             .accessibilityHidden(true)
     }

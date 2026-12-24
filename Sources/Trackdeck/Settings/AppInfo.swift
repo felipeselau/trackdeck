@@ -29,10 +29,12 @@ struct AppInfo: Identifiable, Hashable {
         return NSWorkspace.shared.icon(forFile: url.path)
     }
 
+    @MainActor static var fixedNames: [String: String] = [:]
     @MainActor private static var names: [String: (file: String, shown: String)] = [:]
 
     @MainActor
     static func localized(_ name: String, for bundleID: String) -> String {
+        if let fixed = fixedNames[bundleID] { return fixed }
         if let known = names[bundleID] { return known.file == name ? known.shown : name }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID), let app = at(url) else { return name }
         names[bundleID] = (url.deletingPathExtension().lastPathComponent, app.name)
@@ -41,7 +43,7 @@ struct AppInfo: Identifiable, Hashable {
 
     @MainActor
     static func name(for bundleID: String) -> String? {
-        NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID).flatMap(at)?.name
+        fixedNames[bundleID] ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID).flatMap(at)?.name
     }
 }
 

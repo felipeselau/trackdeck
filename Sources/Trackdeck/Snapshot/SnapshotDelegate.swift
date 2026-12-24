@@ -5,26 +5,15 @@ import SwiftUI
 final class SnapshotDelegate: NSObject, NSApplicationDelegate {
     private let directory: URL
 
-    private var languages: [String] {
-        let all = ["en", "pt-BR"]
-        guard let chosen = UserDefaults.standard.string(forKey: "snapshotLanguage") else { return all }
-        return all.filter { $0 == chosen }
-    }
-
-    private var looks: [SnapshotLook] {
-        guard let chosen = UserDefaults.standard.string(forKey: "snapshotLook") else { return SnapshotLook.allCases }
-        return SnapshotLook.allCases.filter { $0.rawValue == chosen }
-    }
-
     init(directory: URL) { self.directory = directory }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Task {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let only = UserDefaults.standard.string(forKey: "snapshotOnly") ?? ""
-            for language in languages {
-                L10n.use(language)
-                for look in looks {
+            for language in SnapshotOptions.languages {
+                SnapshotOptions.use(language)
+                for look in SnapshotOptions.looks {
                     for scene in SnapshotScene.all() where scene.name.hasPrefix(only) && (look.isEveryday || scene.showsInContrast) {
                         await render(scene, look: look, language: language)
                     }
@@ -41,12 +30,14 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
             .environment(\.controlActiveState, .key)
             .environment(\._colorSchemeContrast, look == .contrast ? .increased : .standard)
             .transaction { $0.disablesAnimations = true }
-        let frame = NSRect(origin: NSPoint(x: 60, y: 60), size: scene.size)
+        var frame = NSRect(origin: NSPoint(x: 60, y: 60), size: scene.size)
         var windows: [NSWindow] = []
         if let ground = scene.ground {
+            let zoom = SnapshotOptions.zoom
+            frame.size = CGSize(width: scene.size.width * zoom, height: scene.size.height * zoom)
             windows = [
-                panel(content, frame: frame, look: look),
-                panel(SnapshotGroundView(ground: ground), frame: frame, look: look),
+                IndicatorPanel.snapshot(content, size: scene.size, frame: frame, look: look),
+                IndicatorPanel.snapshot(SnapshotGroundView(ground: ground), size: scene.size, frame: frame, look: look),
             ]
         } else {
             let window = SnapshotWindow.make(
@@ -67,6 +58,7 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
         if windows.count > 1 { windows[0].order(.above, relativeTo: windows[1].windowNumber) }
         try? await Task.sleep(for: .milliseconds(scene.hasToolbar ? 700 : 320))
         windows[0].makeFirstResponder(nil)
+        if scene.ground != nil { windows.forEach { $0.sharpen() } }
         try? await Task.sleep(for: .milliseconds(80))
         if let image = WindowCapture.image(of: windows, in: frame) {
             let url = directory.appendingPathComponent("\(scene.name)-\(look.rawValue)-\(language).png")
@@ -77,16 +69,6 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
             window.contentViewController = nil
             window.contentView = nil
         }
-    }
-
-    private func panel(_ content: some View, frame: NSRect, look: SnapshotLook) -> NSWindow {
-        let panel = IndicatorPanel()
-        panel.appearance = NSAppearance(named: look.appearance)
-        let hosting = NSHostingView(rootView: content)
-        hosting.sizingOptions = []
-        panel.contentView = hosting
-        panel.setFrame(frame, display: true)
-        return panel
     }
 }
 

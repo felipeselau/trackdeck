@@ -5,7 +5,7 @@ description: Scripts locais, identidade do app, imagens de teste e geração do 
 tags: [build, release, testing]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:09:17.457Z
+    at: 2026-12-24T16:19:59.457Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -15,9 +15,13 @@ sources:
     resource: repo://Package.swift
   - id: openwiki-source-cb0f48698229910e3c22e879
     resource: repo://scripts/bundle.sh
+  - id: openwiki-source-fab6ce922a31ace89d46ff17
+    resource: repo://Sources/Trackdeck/Snapshot/FilmDelegate.swift
   - id: openwiki-source-cb5ef5effdd063633ae06f7a
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift
-generated: { by: "claude-code", at: "2026-12-24T16:09:17.457Z" }
+  - id: openwiki-source-3549f7fef7fc94afa1c2527b
+    resource: repo://Sources/Trackdeck/Snapshot/SnapshotOptions.swift
+generated: { by: "claude-code", at: "2026-12-24T16:19:59.457Z" }
 ---
 
 # Compilar, testar e lançar
@@ -29,6 +33,7 @@ generated: { by: "claude-code", at: "2026-12-24T16:09:17.457Z" }
 | Gerar o `.dmg` | `scripts/dmg.sh` |
 | Refazer o ícone | `scripts/icon.sh` |
 | Gerar imagens das telas | `Trackdeck --snapshot <pasta>` |
+| Gravar o painel em quadros | `Trackdeck --film <pasta>` |
 
 O app exige macOS 14 ou mais novo.
 
@@ -42,7 +47,13 @@ O app exige macOS 14 ou mais novo.
 
 ## Imagens das telas
 
-O modo `--snapshot` gera PNGs em inglês e português, nos visuais claro, escuro e de alto contraste. As opções `-snapshotOnly`, `-snapshotLook` e `-snapshotLanguage` reduzem o conjunto.
+O modo `--snapshot` gera PNGs em inglês e português, nos visuais claro, escuro e de alto contraste. As opções `-snapshotOnly`, `-snapshotLook` e `-snapshotLanguage` reduzem o conjunto. `-snapshotScale 6` aumenta só as imagens do painel, que saem com 2 pixels por ponto em telas Retina, até 8. Os nomes dos apps seguem o idioma da imagem, não o do Mac.
+
+## Gravação do painel
+
+O modo `--film` grava a demonstração do painel a 60 quadros por segundo, em uma pasta para cada idioma e visual claro ou escuro. Cada quadro é um PNG com fundo transparente; sem nada atrás, o vidro sai em cor lisa. `film.json` lista os quadros com o tempo e a posição do dedo: `x` e `y` vão de 0 a 1 a partir do canto inferior esquerdo do trackpad, e `pixelX` e `pixelY` contam do canto superior esquerdo da imagem. Sem dedo, `finger` não aparece.
+
+`-filmStyle line` grava a versão de uma linha. As opções `-snapshotLook`, `-snapshotLanguage` e `-snapshotScale` também valem aqui.
 
 ## Lançamento
 

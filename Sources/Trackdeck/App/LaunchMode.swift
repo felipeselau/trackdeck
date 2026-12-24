@@ -4,6 +4,7 @@ enum LaunchMode {
     case normal
     case demo
     case snapshot(URL)
+    case film(URL)
     case icon(URL)
     case identity(URL)
 
@@ -13,6 +14,7 @@ enum LaunchMode {
             return URL(fileURLWithPath: arguments[index + 1], isDirectory: true)
         }
         if let directory = value(after: "--snapshot") { return .snapshot(directory) }
+        if let directory = value(after: "--film") { return .film(directory) }
         if let directory = value(after: "--icon") { return .icon(directory) }
         if let directory = value(after: "--identity") { return .identity(directory) }
         return arguments.contains("--demo") ? .demo : .normal
