@@ -169,6 +169,22 @@ class Stories(Case):
 
 
 class Films(Case):
+    def fake_hyperframes(self):
+        fake = self.root / "fake.py"
+        fake.write_text(
+            "import subprocess, sys, time\nfrom pathlib import Path\n"
+            "make = ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i']\n"
+            "if sys.argv[1] in ('snapshot', 'render'):\n"
+            "    out = Path(sys.argv[sys.argv.index('-o') + 1])\n"
+            "if sys.argv[1] == 'snapshot':\n"
+            "    time.sleep(1.5)\n"
+            "    out.mkdir(parents=True, exist_ok=True)\n"
+            "    subprocess.run([*make, 'testsrc=size=1280x640', '-frames:v', '1', str(out / 'frame.png')], check=True)\n"
+            "if sys.argv[1] == 'render':\n"
+            "    subprocess.run([*make, 'testsrc=size=320x180:rate=30:duration=20', '-pix_fmt', 'yuv420p', str(out)], check=True)\n"
+        )
+        return dict(os.environ, HYPERFRAMES_BIN=f"{sys.executable} {fake}")
+
     def gate(self, change):
         run = self.start()
         self.run_pipeline("story", run)
@@ -202,16 +218,7 @@ class Films(Case):
             self.run_pipeline("stage", run, letter)
             page = self.root / f"runs/{run}/film-{letter}/index.html"
             page.write_text(page.read_text().replace("</div>", f"<p>{line}</p></div>"))
-        fake = self.root / "fake.py"
-        fake.write_text(
-            "import subprocess, sys, time\nfrom pathlib import Path\n"
-            "if sys.argv[1] == 'snapshot':\n"
-            "    time.sleep(1.5)\n"
-            "    out = Path(sys.argv[sys.argv.index('-o') + 1])\n"
-            "    out.mkdir(parents=True, exist_ok=True)\n"
-            "    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=1280x640', '-frames:v', '1', str(out / 'frame.png')], check=True)\n"
-        )
-        environment = dict(os.environ, HYPERFRAMES_BIN=f"{sys.executable} {fake}")
+        environment = self.fake_hyperframes()
         gates = [subprocess.Popen([sys.executable, "scripts/pipeline.py", "gate", run, letter], cwd=self.root, env=environment,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for letter in "ab"]
         for gate in gates:
@@ -219,6 +226,32 @@ class Films(Case):
             self.assertIn("GATE PASSED", out, err)
         films = json.loads((self.root / f"runs/{run}/state.json").read_text())["films"]
         self.assertEqual([films[letter]["status"] for letter in "ab"], ["jury", "jury"])
+        ask = json.loads((self.root / f"runs/{run}/jury/{films['a']['token']}/ask.json").read_text())
+        self.assertEqual(ask["files"], ["full-00.png", "phone-00.png"])
+
+    def test_calibration_hides_itself_and_names_every_picture(self):
+        run = self.start()
+        self.assertEqual(self.run_pipeline("story", run).returncode, 0)
+        self.run_pipeline("stage", run, "a")
+        environment = self.fake_hyperframes()
+        renders = self.root / f"runs/{run}/renders"
+        renders.mkdir()
+        subprocess.run([sys.executable, str(self.root / "fake.py"), "render", "-o", str(renders / "a-0.mp4")], check=True)
+        state_file = self.root / f"runs/{run}/state.json"
+        state = json.loads(state_file.read_text())
+        state["films"]["a"].update(status="passed", render="a-0.mp4")
+        state_file.write_text(json.dumps(state))
+        result = subprocess.run([sys.executable, "scripts/pipeline.py", "calibrate", "plant", "--run", run], cwd=self.root, env=environment, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        folders = [line.split(": ")[1] for line in result.stdout.split("\n") if line.startswith("judge-")]
+        self.assertEqual(len(folders), 4)
+        self.assertNotIn("calibration", result.stdout)
+        for name in folders:
+            folder = self.root / name
+            ask = json.loads((folder / "ask.json").read_text())
+            pictures = sorted(path.name for path in folder.iterdir() if path.suffix in (".png", ".jpg"))
+            self.assertEqual(ask["files"], pictures)
+            self.assertIn("full-00a.png", ask["files"])
 
     def test_story_changed_after_approval_is_refused(self):
         run = self.start()

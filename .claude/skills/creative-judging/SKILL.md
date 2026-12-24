@@ -6,9 +6,9 @@ user-invocable: false
 
 # Judging a film
 
-The message gives you a jury folder, `runs/<run>/jury/<token>/`. It holds:
+The message gives you a jury folder, `runs/<run>/jury/<token>/`. Read `ask.json` in it first: its `files` list names every picture. The folder holds:
 
-- `sheet-01.jpg`, `sheet-02.jpg`: contact sheets, two frames per second, rows left to right.
+- `sheet-01.jpg`, `sheet-02.jpg` and so on: contact sheets, two frames per second, rows left to right.
 - `full-00a.png`, `full-00b.png`, `full-00c.png`: scene 0 near its start, middle and end. Then `full-01a.png`, and so on.
 - `phone-00.png`: the middle of scene 0 at phone width.
 

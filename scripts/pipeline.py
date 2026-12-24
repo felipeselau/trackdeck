@@ -286,7 +286,8 @@ def jury_folder(run, picture, form, story, judges, blind=None):
             frames(source, folder / letter, form, story)
     else:
         frames(picture, folder, form, story)
-    save(folder / "ask.json", {"token": token, "kind": form["kind"], "quiz": form["quiz"], "judges": list(judges)})
+    pictures = sorted(path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file())
+    save(folder / "ask.json", {"token": token, "files": pictures, "kind": form["kind"], "quiz": form["quiz"], "judges": list(judges)})
     return token
 
 
@@ -546,6 +547,7 @@ def cmd_calibrate(options):
         form, story = load(PRODUCT / "formats.json")[state["format"]], load(RUNS / options.run / f"story-{letter}.json")
         source, picture = RUNS / options.run / f"film-{letter}", RUNS / options.run / "renders" / state["films"][letter]["render"]
         shutil.rmtree(RUNS / "calibration", ignore_errors=True)
+        cover = f"{time.strftime('%Y%m%d-%H%M%S')}-{state['format']}"
         cases = []
         for name, (judge, check, markup) in DEFECTS.items():
             folder = RUNS / "calibration" / "films" / name
@@ -558,22 +560,22 @@ def cmd_calibrate(options):
             target = RUNS / "calibration" / "renders" / f"{name}{picture.suffix}"
             if problem := render(folder, target, form):
                 fail(f"{name}: {problem[0]}")
-            cases.append({"defect": name, "judge": judge, "check": check, "token": jury_folder("calibration", target, form, story, [judge])})
+            cases.append({"defect": name, "judge": judge, "check": check, "token": jury_folder(cover, target, form, story, [judge])})
         ending = {"scenes": [dict(story["scenes"][-1])]}
         tail = RUNS / "calibration" / "renders" / "no-gesture.mp4"
         begin = story["scenes"][-1]["end"] - 1.5
         run_tool(["ffmpeg", "-v", "error", "-y", "-ss", str(begin), "-i", str(picture), "-an", str(tail)])
         ending["scenes"][0].update(start=0, end=1.4)
-        cases.append({"defect": "no-gesture", "judge": "judge-viewer", "check": "q3", "token": jury_folder("calibration", tail, form, ending, ["judge-viewer"])})
+        cases.append({"defect": "no-gesture", "judge": "judge-viewer", "check": "q3", "token": jury_folder(cover, tail, form, ending, ["judge-viewer"])})
         random.shuffle(cases)
-        save(store, {"run": "calibration", "rules": rules_hash(), "cases": cases})
-        print("\n".join(f"{case['judge']}: runs/calibration/jury/{case['token']}" for case in cases))
+        save(store, {"run": cover, "rules": rules_hash(), "cases": cases})
+        print("\n".join(f"{case['judge']}: runs/{cover}/jury/{case['token']}" for case in cases))
         return
     data, results, key = load(store), [], load(PRODUCT / "quiz-key.json")
     for case in data["cases"]:
-        path = RUNS / "calibration" / "jury" / case["token"] / f"verdict-{case['judge']}.json"
+        path = RUNS / data["run"] / "jury" / case["token"] / f"verdict-{case['judge']}.json"
         if not sealed(path):
-            fail(f"{case['judge']} has no accepted verdict for runs/calibration/jury/{case['token']}")
+            fail(f"{case['judge']} has no accepted verdict for runs/{data['run']}/jury/{case['token']}")
         verdict = load(path)
         caught = verdict["answers"][case["check"]] != key[case["check"]] if case["judge"] == "judge-viewer" else not verdict["checks"][case["check"]]["ok"]
         results.append({"defect": case["defect"], "judge": case["judge"], "caught": caught})
