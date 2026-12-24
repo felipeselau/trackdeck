@@ -23,6 +23,7 @@ const icons = {
   camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.200"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
   keyboard: '<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
+  text: '<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
 }
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`
@@ -72,6 +73,33 @@ function recognise(points) {
     }
   }
   return best.score < 0.13 ? best.name : null
+}
+
+function read(canvas, points) {
+  const box = canvas.getBoundingClientRect()
+  const real = points.map(([x, y]) => [x * box.width, y * box.height])
+  const reach = Math.max(...[0, 1].map(axis => Math.max(...real.map(p => p[axis])) - Math.min(...real.map(p => p[axis]))))
+  return points.length < 6 || reach < 30 ? undefined : recognise(real)
+}
+
+function strokes(canvas, { begin, draw, done, cancel }) {
+  let stroke
+  const local = event => {
+    const box = canvas.getBoundingClientRect()
+    return [clamp((event.clientX - box.left) / box.width, 0, 1), clamp((event.clientY - box.top) / box.height, 0, 1)]
+  }
+  canvas.addEventListener("pointerdown", event => {
+    begin()
+    canvas.setPointerCapture(event.pointerId)
+    stroke = [local(event)]
+  })
+  canvas.addEventListener("pointermove", event => {
+    if (!stroke) return
+    stroke.push(local(event))
+    draw(stroke)
+  })
+  canvas.addEventListener("pointerup", () => { if (stroke) done(stroke); stroke = null })
+  canvas.addEventListener("pointercancel", () => { stroke = null; cancel() })
 }
 
 function place(node, x, y, width, height, pad) {
@@ -191,18 +219,16 @@ function hero() {
     ink.setAttribute("d", path(points, box.width, box.height))
   }
   const finish = points => {
-    const box = canvas.getBoundingClientRect()
-    const real = points.map(([x, y]) => [x * box.width, y * box.height])
-    const reach = Math.max(...[0, 1].map(axis => Math.max(...real.map(p => p[axis])) - Math.min(...real.map(p => p[axis]))))
-    if (points.length < 6 || reach < 30) return clear()
-    const name = recognise(real)
+    const name = read(canvas, points)
+    if (name === undefined) return clear()
     if (name) {
       ink.setAttribute("d", "")
       tell(text.shapes[name][0], text.shapes[name][1], true)
       say(text.shapes[name].join(", "))
     } else {
       canvas.classList.add("wrong")
-      clearTimeout(clearing)
+      tell(text.unclear[0], text.unclear[1], true)
+      say(text.unclear.join(". "))
     }
     later()
   }
@@ -234,24 +260,7 @@ function hero() {
   }
   buttons.forEach(button => button.addEventListener("click", () => { take(); fire(button) }))
 
-  let stroke
-  const local = event => {
-    const box = canvas.getBoundingClientRect()
-    return [clamp((event.clientX - box.left) / box.width, 0, 1), clamp((event.clientY - box.top) / box.height, 0, 1)]
-  }
-  canvas.addEventListener("pointerdown", event => {
-    take()
-    clear()
-    canvas.setPointerCapture(event.pointerId)
-    stroke = [local(event)]
-  })
-  canvas.addEventListener("pointermove", event => {
-    if (!stroke) return
-    stroke.push(local(event))
-    draw(stroke)
-  })
-  canvas.addEventListener("pointerup", () => { if (stroke) finish(stroke); stroke = null })
-  canvas.addEventListener("pointercancel", () => { stroke = null; clear() })
+  strokes(canvas, { begin: () => { take(); clear() }, draw, done: finish, cancel: clear })
 
   key.addEventListener("click", () => { take(); hold(scene.dataset.held !== "true") })
   pad.querySelector(".slab").addEventListener("click", () => { take(); hold(true) })
@@ -299,50 +308,169 @@ function apps() {
     vscode: { left: ["undo"], right: ["scroll"], bottom: ["tabs"], buttons: ["⌘P", "⇧⌘P", "⇧⌘F", "⌘/", "F12", "⌘B"] },
     terminal: { left: ["zoom"], right: ["scroll"], bottom: ["arrows"], buttons: ["⌃C", "⌃R", "⌘K", "plus", "⌘D"] },
   }
-  const status = document.getElementById("app-status")
+  const note = document.querySelector(".note")
   const show = name => {
     const layout = layouts[name]
     build(pieces, layout, false)
     if (!calm) pieces.animate([{ transform: "scale(0.94)" }, { transform: "none" }], { duration: 180, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" })
-    const label = item => text.names[Array.isArray(item) ? item[0] : item] ?? item
-    status.textContent = [layout.left, layout.right, layout.bottom, ...layout.buttons].filter(Boolean).map(label).join(", ")
+    note.textContent = text.notes[name]
   }
   document.querySelectorAll(".pick input").forEach(input => input.addEventListener("change", () => show(input.value)))
   show(document.querySelector(".pick input:checked").value)
 }
 
-function parts() {
-  const row = document.querySelector(".row")
-  const output = document.querySelector(".count output")
-  const [fewer, more] = document.querySelectorAll(".count button")
-  const kinds = ["previous", "play", "next", "camera", "lock", "tabs", "link", "undo"]
-  let count = 3
-  const show = () => {
-    row.innerHTML = kinds.slice(0, count).map(name => `<span>${icon(name)}</span>`).join("")
-    output.textContent = count === 1 ? text.oneButton : text.buttons.replace("#", count)
-    fewer.disabled = count === 1
-    more.disabled = count === 8
+function tasks() {
+  const section = document.querySelector(".tasks")
+  const find = kind => section.querySelector(kind)
+  const screen = find(".screen")
+  const result = find(".result")
+  const strip = find(".strip")
+  const paper = find(".paper")
+  const ink = paper.querySelector(".ink path")
+  const typed = find(".letter p")
+  let tab = 0
+  let settling, typing, drying
+
+  find(".tabs").innerHTML = text.tabs.map(([name]) => `<span>${name}</span>`).join("")
+  find(".locked").innerHTML = icon("lock")
+  strip.innerHTML = text.tabs.map(() => "<i></i>").join("")
+
+  const show = (state, words, stays) => {
+    clearTimeout(settling)
+    screen.dataset.now = state
+    result.textContent = words
+    if (!stays) settling = setTimeout(() => { screen.dataset.now = "" }, 2600)
   }
-  fewer.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>'
-  more.innerHTML = icon("plus")
-  fewer.addEventListener("click", () => { count--; show() })
-  more.addEventListener("click", () => { count++; show() })
-  show()
-  document.querySelector(".drawn").innerHTML = Object.keys(shapes).map(drawing).join("")
-  const section = document.querySelector(".parts")
-  const [first, second] = section.querySelectorAll(".rail")
-  first.innerHTML = icon("brightness")
-  second.innerHTML = icon("volume")
-  const follow = () => {
-    const box = section.getBoundingClientRect()
-    const at = clamp((innerHeight * 0.75 - box.top) / box.height, 0, 1)
-    first.style.setProperty("--at", 0.16 + at * 0.78)
-    second.style.setProperty("--at", 0.94 - at * 0.6)
+  const open = index => {
+    tab = (index + text.tabs.length) % text.tabs.length
+    for (const row of [find(".tabs"), strip]) [...row.children].forEach((node, i) => node.classList.toggle("on", i === tab))
+    find(".sheet b").textContent = text.tabs[tab][1]
+    find(".sheet").dataset.tab = tab
+    strip.setAttribute("aria-valuenow", tab + 1)
+    strip.setAttribute("aria-valuetext", text.tabs[tab][0])
   }
-  follow()
-  if (!calm) addEventListener("scroll", follow, { passive: true })
+  const turn = index => { open(index); show("", text.does.tab.replace("#", text.tabs[tab][0]), true) }
+  const run = {
+    reply: () => {
+      clearInterval(typing)
+      show("letter", text.does.reply, true)
+      let count = calm ? text.reply.length : 0
+      typed.textContent = text.reply.slice(0, count)
+      typing = setInterval(() => {
+        typed.textContent = text.reply.slice(0, ++count)
+        if (count >= text.reply.length) clearInterval(typing)
+      }, 24)
+    },
+    shot: () => show("shot", text.does.shot),
+    lock: () => show("lock", text.does.lock),
+    infinity: () => show("mission", text.does.mission),
+    circle: () => run.lock(),
+    arrow: () => turn(tab + 1),
+    letter: () => show("mail", text.does.mail, true),
+  }
+
+  let start
+  strip.addEventListener("pointerdown", event => {
+    strip.setPointerCapture(event.pointerId)
+    start = { x: event.clientX, tab }
+    strip.classList.add("live")
+  })
+  strip.addEventListener("pointermove", event => {
+    if (!start) return
+    const next = clamp(start.tab + Math.round((event.clientX - start.x) / (strip.clientWidth / 5)), 0, text.tabs.length - 1)
+    if (next !== tab) turn(next)
+  })
+  strip.addEventListener("pointerup", event => {
+    if (start && start.tab === tab && Math.abs(event.clientX - start.x) < 6) {
+      const box = strip.getBoundingClientRect()
+      turn(clamp(Math.floor((event.clientX - box.left) / box.width * text.tabs.length), 0, text.tabs.length - 1))
+    }
+  })
+  for (const end of ["pointerup", "pointercancel"]) strip.addEventListener(end, () => { start = null; strip.classList.remove("live") })
+  strip.addEventListener("keydown", event => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, Home: -9, End: 9 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    turn(clamp(tab + step, 0, text.tabs.length - 1))
+  })
+
+  const symbols = { reply: "text", shot: "camera", lock: "lock" }
+  for (const [name, label] of Object.entries(text.buttons)) {
+    const button = Object.assign(document.createElement("button"), { type: "button", innerHTML: `${icon(symbols[name])}<span>${label}</span>` })
+    button.addEventListener("click", () => run[name]())
+    find(".row").append(button)
+  }
+
+  const draw = points => {
+    const box = paper.getBoundingClientRect()
+    ink.setAttribute("d", path(points, box.width, box.height))
+  }
+  const clear = () => {
+    clearTimeout(drying)
+    paper.classList.remove("busy", "wrong")
+    ink.setAttribute("d", "")
+  }
+  const dry = () => { clearTimeout(drying); drying = setTimeout(clear, 1200) }
+  strokes(paper, {
+    begin: () => { clear(); paper.classList.add("busy") },
+    draw,
+    cancel: clear,
+    done: points => {
+      const name = read(paper, points)
+      if (name === undefined) return clear()
+      if (name) run[name]()
+      else {
+        paper.classList.add("wrong")
+        result.textContent = text.unclear.join(". ")
+      }
+      dry()
+    },
+  })
+  for (const name of Object.keys(shapes)) {
+    const button = Object.assign(document.createElement("button"), { type: "button", innerHTML: `${drawing(name)}<span>${text.shapes[name][1]}</span>` })
+    button.setAttribute("aria-label", text.shapes[name].join(": "))
+    button.addEventListener("click", () => {
+      clear()
+      paper.classList.add("busy")
+      const { width, height } = paper.getBoundingClientRect()
+      const side = height * 0.8
+      draw(shapes[name].map(([x, y]) => [0.5 + (x - 0.5) * side / width, 0.5 + (y - 0.5) * side / height]))
+      run[name]()
+      dry()
+    })
+    find(".strokes").append(button)
+  }
+  open(0)
+}
+
+function download() {
+  const links = document.querySelectorAll(".act")
+  const isMobile = /iPhone|iPad|Android/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  if (!isMobile) {
+    const started = document.querySelector(".started")
+    links.forEach(link => link.addEventListener("click", () => {
+      started.textContent = started.dataset.words
+      const title = document.querySelector("#install h2")
+      title.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" })
+      title.focus({ preventScroll: true })
+    }))
+    return
+  }
+  document.documentElement.classList.add("handheld")
+  const url = document.querySelector("link[rel=canonical]").href
+  links.forEach(link => {
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "act", textContent: text.send })
+    button.addEventListener("click", async () => {
+      if (navigator.share) return navigator.share({ title: text.shareTitle, url }).catch(() => {})
+      const words = await navigator.clipboard.writeText(url).then(() => text.copied, () => url)
+      const sent = button.parentElement.querySelector("[role=status]")
+      sent.textContent = words
+    })
+    link.replaceWith(button)
+  })
 }
 
 hero()
-parts()
+tasks()
 apps()
+download()
