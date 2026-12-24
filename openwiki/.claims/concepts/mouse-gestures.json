@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5aadf6b609b4c6ba083d73d2726b55f48bc3b312ce6d98c2aec3f87dfada2d6a",
+  "pageVersion": "sha256:3358ed53ede2f7bc479a048106cf0713d2d5d31327f123be9b80ff284d765017",
   "claims": [
     {
       "id": "claim_bfbb1833750f40039d0b2da280b373af",
@@ -203,10 +203,34 @@
           "version": "repo-lines-v1:sha256:89f508028a7887fd68da1147ecf1d62f9af74d71eb3ac342fa03b5c0c914401a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzMzI3ZjQxOTI1Mzc4NTI3OTRlYWEzNTEwNGRhZDIxZGU1OTY3MzVjZmE5NGE5N2U5YTZlY2Q0MzU5ZDEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNmNjY0YjU0YzgzODM4ODhmZjZjYjExNDg0MjM3ZjI1YWRmNDViNzFlNzcyNjI0MzE1NmJkYmJkODM5Y2NkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDExMjg2MGY1ZTRmZjlkNDRkNGRkODBkODUyY2M2YWIxNWJmYmEzMzkxOWE3ZmUxMzlmMGIxMmJiNzQ1NTI3MyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_3101836337a84452ba869ec467691aa1",
+      "statement": "O último passo das boas-vindas apresenta os gestos e tem um botão para desligá-los.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Onboarding/OnboardingFlow.swift#L7-L9",
+          "version": "repo-lines-v1:sha256:cff5542f1d8774775f102369d482c72b8192ce5bd59fff4f94b1563e74955004:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzNzVjMmIyNGJhMzA1YzgzZjIyNDAyYjA4NzI5NTMyZmI3NTg3YmYyY2FkZTQyOTdiYjE5NzE2OGI3ZGYzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmOTU4YzQwMTc4ZmY5YWRmYjIxZjZkMjEyOTg2NzUxZWYzYzM5ZmNkMzQyODRjYjJmN2EzZjdlNGYwYTdmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTUwOGQ2NGNlNDk2M2Y0M2I2MzQ5NDBkZjQwNWY0NGQ5MmI1OGZjZmVjNzY2N2M1YmU4NWYzNGVlYTU3YWMxZCJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Onboarding/OnboardingView.swift#L104-L109",
+          "version": "repo-lines-v1:sha256:94765700997db40485d2ba9502a5c630b12f9b9e7b2742c0c7131a0ad4b2d317:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBiODEyMzNkNTMyOWNkYjdlODMyNmExNzk4M2JhOGNjY2NlM2UxMjFjMzQ0OWY3NmRjOWE0NzkwNGQ4OTVhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhjMjBkYmYwZWIyNDljOWEzYjQ5Mzc5MjdjYzhkYWYxODE4ZGZkZWM3Njg1ODFhZTk5NTYxNzk3MmI5YjMxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_adb0f89d438f4135b78fa8e95a7f4c31",
+      "statement": "As boas-vindas só abrem enquanto não foram concluídas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/App/AppDelegate.swift#L30-L31",
+          "version": "repo-lines-v1:sha256:653d15a4cf14071ec096d01a06d7f5a4419fb8cc8c86c5ce0ca1ccce36212bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0YTA3N2RmMjJiYzkxODFjM2VlODBhOTY2YzdkNzVkOWZlMjcyMzU5OTBhMTlkNDMyZDM4NTJhY2E3YWYyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQxYjAyZmZlZDNmOTllNGExOTIxNjdiYTBlZGRhNDU2MDY1N2U0YzhmYzk3YjVhYTY1Y2QwMDIwMzQ5YTBmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY1NTBlZDg1NjI1ZWExYmM3MzliMTVjNWYyZjA2ZTVlZWQ1ZWNhZjY5MjhkOTQzNTE3N2JmNzUzMzNhMTA5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T21:19:57.980Z"
+    "at": "2026-12-24T21:42:16.591Z"
   }
 }

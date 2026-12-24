@@ -5,8 +5,14 @@ description: Como segurar um botão ou a tecla e arrastar o mouse executa açõe
 tags: [mouse, gestures, pointer]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T21:19:57.980Z
+    at: 2026-12-24T21:42:16.591Z
 sources:
+  - id: openwiki-source-ae253eeca3f00829804eb163
+    resource: repo://Sources/Trackdeck/App/AppDelegate.swift
+  - id: openwiki-source-05a8187e85f36dbdb60d4dac
+    resource: repo://Sources/Trackdeck/Onboarding/OnboardingFlow.swift
+  - id: openwiki-source-c2d125256410b2a6054ae3b9
+    resource: repo://Sources/Trackdeck/Onboarding/OnboardingView.swift
   - id: openwiki-source-6cf7ebd1a0eb1e987922e16e
     resource: repo://Sources/Trackdeck/Session/PadSession%2BInput.swift
   - id: openwiki-source-61f865771912e7b63c194abf
@@ -23,7 +29,7 @@ sources:
     resource: repo://Sources/TrackdeckSystem/Input/InputMonitor.swift
   - id: openwiki-source-5e022b258e79b789971b7cd9
     resource: repo://Sources/TrackdeckSystem/Input/MotionOrigin.swift
-generated: { by: "claude-code", at: "2026-12-24T21:19:57.980Z" }
+generated: { by: "claude-code", at: "2026-12-24T21:42:16.591Z" }
 ---
 
 # Gestos com o mouse
@@ -54,6 +60,10 @@ Usa só o botão 5, e o clique simples abre o Mission Control. Trocar de preset 
 ## Apps de exceção
 
 Com um app da lista na frente, o Trackdeck deixa o mouse em paz: os botões chegam ao app e a tecla abre só o painel do trackpad. Vale o app da frente, não o que está sob o ponteiro.
+
+## Primeira abertura
+
+O último passo das boas-vindas mostra os quatro lados e permite desligar os gestos. Quem já concluiu as boas-vindas em uma versão anterior não vê esse passo.
 
 ## Regras do arraste
 

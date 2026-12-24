@@ -30,18 +30,18 @@
       "completedRunId": "74d673e8-e3f0-4a4a-8154-cb62b33bce1c"
     },
     "/openwiki/concepts/mouse-gestures.md": {
-      "pageVersion": "sha256:5aadf6b609b4c6ba083d73d2726b55f48bc3b312ce6d98c2aec3f87dfada2d6a",
+      "pageVersion": "sha256:3358ed53ede2f7bc479a048106cf0713d2d5d31327f123be9b80ff284d765017",
       "completedBy": "claude-code",
-      "completedRunId": "a28fc475-641f-405e-b273-c66ed1f70603",
-      "gitHead": "63196fd068563f2ddcb637f87172542d85200c05",
-      "sourceFingerprint": "sha256:8951ba36325c0087a2fee7f1a7376031028969ba1facb8f99317e9b154ef7f27"
+      "completedRunId": "d2dd4e04-7c84-4cdf-bee0-85c7f9803497",
+      "gitHead": "3b87bb74bdf5172be86c715163e1b36bf8757d60",
+      "sourceFingerprint": "sha256:88665ad4198ea56b0df05467561457648c03f6fab3a60e397a117f851237de1e"
     },
     "/openwiki/concepts/settings.md": {
+      "gitHead": "63196fd068563f2ddcb637f87172542d85200c05",
+      "sourceFingerprint": "sha256:8951ba36325c0087a2fee7f1a7376031028969ba1facb8f99317e9b154ef7f27",
       "pageVersion": "sha256:5b13a4feb933314d1467b0d792de4581a2b8a0531ba25cbf67c56ac792a44419",
       "completedBy": "claude-code",
-      "completedRunId": "a28fc475-641f-405e-b273-c66ed1f70603",
-      "gitHead": "63196fd068563f2ddcb637f87172542d85200c05",
-      "sourceFingerprint": "sha256:8951ba36325c0087a2fee7f1a7376031028969ba1facb8f99317e9b154ef7f27"
+      "completedRunId": "a28fc475-641f-405e-b273-c66ed1f70603"
     },
     "/openwiki/concepts/touch-input.md": {
       "gitHead": "2f78c23c9b65e381d33a5776fa6b27bab8cc5a2e",
