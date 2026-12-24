@@ -24,7 +24,7 @@ The gate checks files, not intentions. These rules are what it reads.
 
 ## The pad
 
-`pad-full-*` captures are the on-screen pad with a transparent background. They show separate moments: `idle`, `slider`, `button`, `fired`, `stroke`, `matched`. Stack the ones a scene needs at the same place and size, and switch between them with a 0.1 s cross-fade at the moment of contact or lift. `settings-*` captures are whole windows and are sharper when the pad must be large.
+`pad-full-*` captures are the on-screen pad on a ground (`plain`, `page` and others), not transparent. They show separate moments: `idle`, `slider`, `button`, `fired`, `stroke`, `matched`. Use one ground in the whole film, crop to the pad with rounded corners, or let the ground run into the film's background. Stack the moments a scene needs at the same place and size, and switch between them with a 0.1 s cross-fade at the moment of contact or lift. `settings-*` captures are whole windows and are sharper when the pad must be large.
 
 Show a capture at up to 1.8 times its pixel size. Above that it looks soft.
 
@@ -38,7 +38,7 @@ The pad reacts after the finger touches, never before.
 
 ## The key
 
-A key cap is a rounded rectangle with `⌘`: sheet colour at rest, yellow #FFC21A while held. It stays visible and yellow for as long as the pad is active, and goes back to rest in the release scene before the pad fades.
+A key cap is a plain rounded rectangle with `⌘`, not glass. Held, it shrinks to 95 percent and gets a dark edge, as in the app. It stays visible and held for as long as the pad is active, and goes back to rest in the release scene before the pad fades.
 
 ## Before the gate
 
