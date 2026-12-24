@@ -1,4 +1,4 @@
-# Orla
+# Trackdeck
 
 Segure uma tecla e o trackpad vira um painel de controle. Solte e ele volta a ser um trackpad.
 
@@ -6,7 +6,9 @@ Segure uma tecla e o trackpad vira um painel de controle. Solte e ele volta a se
 - Alto: de 1 a 8 botões. O padrão é faixa anterior, tocar ou pausar e próxima faixa.
 - Meio: desenhos de um traço que você ensina, cada um com uma ação.
 
-A tecla padrão é ⌘ direita. O macOS precisa da permissão Acessibilidade para a Orla.
+A tecla padrão é ⌘ direita. O macOS precisa da permissão Acessibilidade para o Trackdeck.
+
+O app ainda está em desenvolvimento e não tem versão para download.
 
 ## Desenvolvimento
 
@@ -15,6 +17,8 @@ scripts/bundle.sh
 scripts/test.sh
 ```
 
-`dist/Orla.app/Contents/MacOS/Orla --demo` mostra o painel com toques simulados, sem executar ações.
+Veja `docs/CONTRACT.md` para a arquitetura e `DESIGN.md` para o visual.
 
-Veja `docs/CONTRACT.md` para a arquitetura, `DESIGN.md` para o visual e `docs/LAUNCH.md` para mercado, preço e lançamento.
+## Licença
+
+© 2026 Luiz Felipe Scheffer Selau. **Todos os direitos reservados.** O código está público apenas para consulta; não há licença para copiar, modificar, distribuir ou usar comercialmente sem autorização por escrito. Veja [`LICENSE`](LICENSE).
