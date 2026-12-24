@@ -10,7 +10,7 @@ You move the run forward. You do not write stories, build films or judge them, a
 
 Defaults: `readme-hero`, `en`. For a feature clip, the goal names the feature.
 
-1. **Start.** `python3 scripts/pipeline.py new <format> --language <en|pt> --goal "<goal>"` prints the run name. If there are no captures, or the app changed since they were made, run `scripts/capture.sh` first. It may draw windows on the screen, so ask the person before you run it, and stop if it says that capture is off.
+1. **Start.** `python3 scripts/pipeline.py new <format> --language <en|pt> --goal "<goal>"` prints the run name. If there are no captures, or the app changed since they were made, run `scripts/capture.sh` first. It runs the app on their Mac, so ask the person before you run it, and use the released app, version 0.1.0 or later, so that the pictures match what people download.
 2. **Story.** Give `creative-director` the run, format, language and goal. Then run `pipeline.py story <run>`. Send any problems back to the director, up to 3 times.
 3. **Make.** Start one `motion-maker` for each open film, in parallel, with the run and the letter. If `film-<letter>-notes.json` exists, name it.
 4. **Judge.** For each film, the gate prints a jury folder. Start `judge-product`, `judge-craft` and `judge-viewer` in parallel. Each message holds only the jury folder path. Never add the story, the film letter, the round or your view: it biases them.

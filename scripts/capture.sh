@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ "${TRACKDECK_CAPTURE:-}" != "1" ]; then
-  echo "Capture is off: this version of the app draws its exports on the person's screen. Set TRACKDECK_CAPTURE=1 only with their agreement." >&2
+  echo "Capture runs the app on the person's Mac. Set TRACKDECK_CAPTURE=1 only with their agreement, and use version 0.1.0 or later: older builds draw over the screen." >&2
   exit 1
 fi
 app="${1:-/Applications/Trackdeck.app}"
