@@ -29,7 +29,11 @@ public final class ScriptedTouchSource: TouchSource {
                     let time = offset + max(0, frame.time - first.time)
                     try? await clock.sleep(until: began + .seconds(time))
                     if Task.isCancelled { return }
-                    self?.onFrame?(TouchFrame(time: first.time + time, touches: frame.touches), .builtIn)
+                    guard let self else { return }
+                    if !frame.touches.isEmpty {
+                        PadActivity.shared.recordTouch(at: ProcessInfo.processInfo.systemUptime, deviceID: nil)
+                    }
+                    onFrame?(TouchFrame(time: first.time + time, touches: frame.touches), .builtIn)
                 }
                 offset += max(0, last.time - first.time) + restartPause
             } while loops && self != nil
