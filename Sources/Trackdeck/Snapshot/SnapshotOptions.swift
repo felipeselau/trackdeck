@@ -35,6 +35,8 @@ enum SnapshotOptions {
 }
 
 extension NSWindow {
+    static let underWallpaper = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) - 4)
+
     func sharpen() {
         let scale = SnapshotOptions.screenScale * SnapshotOptions.zoom
         guard SnapshotOptions.zoom > 1, let root = contentView?.layer else { return }

@@ -77,7 +77,8 @@ final class FilmDelegate: NSObject, NSApplicationDelegate {
         let area = NSRect(x: 60, y: 60, width: size.width * zoom, height: size.height * zoom)
         let content = IndicatorView(live: live, style: style).transaction { $0.disablesAnimations = true }
         let panel = IndicatorPanel.snapshot(content, size: size, frame: area, look: look)
-        panel.orderFrontRegardless()
+        panel.level = NSWindow.underWallpaper
+        panel.orderBack(nil)
         defer { panel.orderOut(nil) }
         stage.session.begin()
         try await Task.sleep(for: .milliseconds(500))

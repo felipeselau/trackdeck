@@ -17,8 +17,8 @@
     "/openwiki/operations/build-and-release.md",
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:dcfab76e124d9386c9e95d9d116443f2b32a406b538224bae672cacb54f00d01",
-  "targetGitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
+  "sourceFingerprint": "sha256:d4e002ec696ae7a3828bfae50262ecc9cc02e6d9b60545ffe0660c1712c6dee7",
+  "targetGitHead": "b115a294c9edc30918cfd7f9f91e12c163018dc0",
   "actor": {
     "producerActor": "claude-code",
     "metadataModel": "host-agent/claude"
@@ -28,9 +28,9 @@
     "command": "update",
     "gitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
     "model": "host-agent/claude",
-    "layoutFingerprint": "10ae101be92e3576d4e88e041aa7f55c732f457df669ea5fb633a9ef65b39b6b",
     "status": "complete",
-    "language": "pt-BR"
+    "language": "pt-BR",
+    "layoutFingerprint": "10ae101be92e3576d4e88e041aa7f55c732f457df669ea5fb633a9ef65b39b6b"
   },
   "baseGitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
   "beforeContentSnapshot": "2e4733464b07c6b2206e5f117e125ddb8d7094284b68667aaf14db04d7e7732d",
@@ -101,18 +101,5 @@
         }
       }
     ]
-  },
-  "pageLayout": {
-    "paths": [
-      "/openwiki/architecture/overview.md",
-      "/openwiki/concepts/actions.md",
-      "/openwiki/concepts/activation.md",
-      "/openwiki/concepts/gestures.md",
-      "/openwiki/concepts/settings.md",
-      "/openwiki/concepts/touch-input.md",
-      "/openwiki/operations/build-and-release.md",
-      "/openwiki/quickstart.md"
-    ],
-    "forced": false
   }
 }

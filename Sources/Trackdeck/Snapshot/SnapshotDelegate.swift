@@ -51,7 +51,7 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
             windows = [window]
         }
         for window in windows {
-            window.level = NSWindow.Level(rawValue: NSWindow.Level.normal.rawValue - 1)
+            window.level = NSWindow.underWallpaper
             window.ignoresMouseEvents = true
         }
         windows.last?.orderBack(nil)
