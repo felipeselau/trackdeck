@@ -153,6 +153,12 @@ def story_problems(story, form):
                 out.append(f'{name} claims "{claim}" without showing one of: {", ".join(patterns)}.')
     if not form["min_s"] <= clock <= form["max_s"]:
         out.append(f"The piece lasts {clock:g} s. This format takes {form['min_s']} to {form['max_s']} s.")
+    key = facts["key"].get(story.get("language"), "")
+    if "hold" in claimed and not any(key in line.lower() for scene in scenes for line in scene.get("copy") or []):
+        out.append(f'The copy must say which key to hold: "{key}". The other one does nothing.')
+    last = scenes[-1]
+    if "last_scene_max_s" in form and clock - (last.get("start") or 0) > form["last_scene_max_s"]:
+        out.append(f"The last scene is longer than {form['last_scene_max_s']} s.")
     if missing := set(form["required_claims"]) - claimed:
         out.append(f"These required claims are missing: {', '.join(sorted(missing))}.")
     if form["kind"] == "video" and not (scenes[0].get("claims") and scenes[0].get("captures")):

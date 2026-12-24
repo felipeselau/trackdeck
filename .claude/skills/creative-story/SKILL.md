@@ -10,11 +10,12 @@ Read `product/facts.json`, `product/formats.json`, `product/style.md` and `captu
 
 ## What works
 
+- The scene that teaches the hold names the key as `key` in `facts.json` does. Only the right ⌘ works, so a plain ⌘ misleads.
 - The first scene shows the product reacting to a finger. No logo, title card or question before it.
 - One scene teaches one thing: cause on the pad, effect on the pad.
 - The film makes sense without sound. The words name what the picture shows and add nothing it does not.
 - Copy is a short plain sentence, eight words or fewer. The viewer needs 0.8 s plus 0.4 s for each word.
-- The last scene is the release: the key goes up and the normal trackpad is back. The name Trackdeck appears here.
+- The last scene is the release: the key goes up and the normal trackpad is back. The name Trackdeck appears here, large, as soon as the pad fades. In a README film this scene takes 4 s or less.
 - Hand and Mac are never drawn. A finger is a round mark on the pad, and the key is a key cap.
 
 ## File
@@ -29,7 +30,7 @@ Read `product/facts.json`, `product/formats.json`, `product/style.md` and `captu
       "start": 0,
       "end": 4,
       "learn": "what the viewer now understands",
-      "copy": ["Hold a key."],
+      "copy": ["Hold right ⌘."],
       "claims": ["hold"],
       "captures": ["screens/pad-film-slider-light-en.webm"],
       "motion": "what moves, in what order, and why"

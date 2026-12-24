@@ -11,5 +11,6 @@ The app's own `DESIGN.md` is the source ("A control desk on your trackpad", Liqu
 - The first line of copy is readable within 0.5 s.
 - The pad is the largest object in every scene that shows it. One idea in each scene.
 - Motion explains cause and effect. Ease out, 0.3 to 0.8 s. No bounce, spin, shake, glow, particles or typewriter effect.
+- The name at the end is at least 120 px tall type in a video, centred, with nothing around it.
 - Nothing stays completely still for more than 3 s: use a slow push of 2 to 4 percent on the pad.
 - No device frame, drawn Mac, hand, Apple logo, emoji or stock picture. No dark panel with a neon or red accent, and no purple gradient.

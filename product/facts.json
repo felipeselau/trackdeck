@@ -2,10 +2,11 @@
   "name": "Trackdeck",
   "app_names_in_captures": ["Trackdeck"],
   "tone": "Serious, calm, precise. No mascot, no jokes, no game-like effects, no exclamation marks.",
+  "key": {"en": "right ⌘", "pt": "⌘ direita"},
   "claims": {
     "hold": {
-      "en": "Hold a key and the trackpad becomes a control pad.",
-      "pt": "Segure uma tecla e o trackpad vira um painel de controle.",
+      "en": "Hold right ⌘ and the trackpad becomes a control pad.",
+      "pt": "Segure ⌘ direita e o trackpad vira um painel de controle.",
       "evidence": ["pad-full-*", "pad-line-*", "pad-film-*"]
     },
     "edges": {

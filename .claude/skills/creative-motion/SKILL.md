@@ -47,11 +47,11 @@ For a clip, the finger comes from its `.json`. `press` and `lift` are seconds fr
 
 For a still, find the reacting zone in the picture and put the mark there. Coordinates are parts of the pad's face, from its top left: side sliders are the outer 12 percent of the width, the button row is the top 24 percent of the height, and the bottom slider is the lowest 16 percent.
 
-The mark must stand out from the glass in a 390 px wide picture. The pad reacts after the finger touches, never before. When the next gesture starts, the reading of the last one is gone.
+The mark must stand out from the glass in a 390 px wide picture. The pad reacts after the finger touches, never before. Before the copy for the next gesture appears, the reading of the last one is gone: cut to the next clip's start picture first.
 
 ## The key
 
-A key cap is a plain rounded rectangle with `⌘`, not glass. Held, it shrinks to 95 percent and gets a dark edge, as in the app. It stays visible and held for as long as the pad is active, and goes back to rest in the release scene before the pad fades.
+A key cap is a plain rounded rectangle with `⌘`, not glass. The copy beside it says it is the right one. Held, it shrinks to 95 percent and gets a dark edge, as in the app. It stays visible and held for as long as the pad is active, and goes back to rest in the release scene before the pad fades.
 
 ## Before the gate
 

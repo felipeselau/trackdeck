@@ -17,7 +17,7 @@ def scene(start, end, claim, capture, copy):
     return {"id": claim, "start": start, "end": end, "learn": "x", "copy": [copy], "claims": [claim], "captures": [capture] if capture else []}
 
 
-def story(first="Hold a key."):
+def story(first="Hold right ⌘."):
     pad = "screens/pad-full-{}-light-en.png"
     return {"language": "en", "angle": "x", "scenes": [
         scene(0, 4, "hold", pad.format("idle"), first),
@@ -50,7 +50,7 @@ class Case(unittest.TestCase):
     def start(self):
         run = self.run_pipeline("new", "readme-hero").stdout.strip()
         self.write(f"runs/{run}/story-a.json", story())
-        self.write(f"runs/{run}/story-b.json", story("Keep one key down."))
+        self.write(f"runs/{run}/story-b.json", story("Keep right ⌘ down."))
         return run
 
     def write(self, name, data):
@@ -161,6 +161,8 @@ class Stories(Case):
             (lambda s: s["scenes"][1].update(start=5), "previous scene"),
             (lambda s: s["scenes"].pop(), "required claims"),
             (lambda s: s["scenes"][0].update(claims=["speed"]), "not in facts"),
+            (lambda s: s["scenes"][0].update(copy=["Hold ⌘."]), "which key"),
+            (lambda s: s["scenes"][4].update(end=21), "last scene"),
         ):
             data = story()
             change(data)
@@ -212,11 +214,11 @@ class Films(Case):
 
     def test_two_gates_at_once_keep_both_results(self):
         run = self.run_pipeline("new", "social-preview").stdout.strip()
-        for letter, line in (("a", "Hold a key."), ("b", "Keep one key down.")):
+        for letter, line in (("a", "Hold right ⌘."), ("b", "Keep right ⌘ down.")):
             data = {"language": "en", "angle": "x", "scenes": [scene(0, 1, "hold", "screens/pad-full-idle-light-en.png", line)]}
             self.write(f"runs/{run}/story-{letter}.json", data)
         self.assertEqual(self.run_pipeline("story", run).returncode, 0)
-        for letter, line in (("a", "Hold a key."), ("b", "Keep one key down.")):
+        for letter, line in (("a", "Hold right ⌘."), ("b", "Keep right ⌘ down.")):
             self.run_pipeline("stage", run, letter)
             page = self.root / f"runs/{run}/film-{letter}/index.html"
             page.write_text(page.read_text().replace("</div>", f"<p>{line}</p></div>"))
