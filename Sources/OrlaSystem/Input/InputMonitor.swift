@@ -165,7 +165,9 @@ public final class InputMonitor {
             return
         }
         guard !modifiers.held.isEmpty else { return }
-        publish(modifiers.dropReleased(flags: CGEventSource.flagsState(.hidSystemState)))
+        publish(modifiers.dropReleased(flags: CGEventSource.flagsState(.hidSystemState)) {
+            CGEventSource.keyState(.hidSystemState, key: $0)
+        })
     }
 
     private func observe(

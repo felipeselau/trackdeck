@@ -50,9 +50,11 @@ struct ModifierDecoder {
         return held == previous ? nil : held
     }
 
-    mutating func dropReleased(flags: CGEventFlags) -> Set<ActivationKey>? {
+    mutating func dropReleased(flags: CGEventFlags, isDown: (UInt16) -> Bool) -> Set<ActivationKey>? {
         let previous = held
-        for side in Self.sides where !flags.contains(side.group) { held.remove(side.key) }
+        for side in Self.sides where held.contains(side.key) {
+            if !flags.contains(side.group) || !isDown(side.keyCode) { held.remove(side.key) }
+        }
         if !flags.contains(.maskSecondaryFn) { held.remove(.function) }
         return held == previous ? nil : held
     }

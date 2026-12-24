@@ -29,6 +29,27 @@ import Testing
         try FileManager.default.removeItem(at: directory)
     }
 
+    @Test func anOlderFileWithMissingKeysStillLoads() throws {
+        let file = try savedFile()
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        json["appLayouts"] = nil
+        json["version"] = nil
+        json["preferences"] = ["sensitivity": 1.5]
+        try JSONSerialization.data(withJSONObject: json).write(to: file)
+        let result = ConfigurationStore(directory: directory).load()
+        #expect(result.recoveredFrom == nil)
+        var expected = Preferences()
+        expected.sensitivity = 1.5
+        #expect(result.configuration.preferences == expected)
+        #expect(result.configuration.appLayouts.isEmpty)
+        #expect(result.configuration.version == 1)
+
+        json["preferences"] = nil
+        try JSONSerialization.data(withJSONObject: json).write(to: file)
+        #expect(ConfigurationStore(directory: directory).load().configuration.preferences == Preferences())
+        try FileManager.default.removeItem(at: directory)
+    }
+
     @Test func aMissingFileGivesTheStarter() {
         let result = ConfigurationStore(directory: directory).load()
         #expect(result.recoveredFrom == nil)

@@ -37,11 +37,17 @@ struct KeyboardMap {
         hotKey: { $0.standard }
     )
 
-    static func current() -> KeyboardMap {
-        let codes = LayoutReader.codes()
-        return KeyboardMap(
+    init(
+        stroke: @escaping (Character, CGEventFlags) -> KeyStroke, hotKey: @escaping (SystemHotKey) -> KeyStroke
+    ) {
+        self.stroke = stroke
+        self.hotKey = hotKey
+    }
+
+    init(codes: [Character: LayoutReader.Found]) {
+        self.init(
             stroke: { character, flags in
-                guard let found = codes[character] else { return american.stroke(character, flags) }
+                guard let found = codes[character] else { return Self.american.stroke(character, flags) }
                 return KeyStroke(found.keyCode, found.needsShift ? flags.union(.maskShift) : flags)
             },
             hotKey: { HotKeyReader.stroke(for: $0) ?? $0.standard }
@@ -52,6 +58,37 @@ struct KeyboardMap {
         "a": 0, "c": 8, "f": 3, "m": 46, "q": 12, "r": 15, "t": 17, "v": 9, "w": 13, "x": 7, "z": 6,
         "[": 33, "]": 30, "=": 24, "+": 24, "-": 27,
     ]
+}
+
+@MainActor
+final class KeyboardMapCache {
+    private let center: NotificationCenter
+    private let readCodes: () -> [Character: LayoutReader.Found]
+    private var cached: KeyboardMap?
+    private var observers: [NSObjectProtocol] = []
+
+    init(
+        center: NotificationCenter = DistributedNotificationCenter.default(),
+        readCodes: @escaping () -> [Character: LayoutReader.Found] = LayoutReader.codes
+    ) {
+        self.center = center
+        self.readCodes = readCodes
+        let names = [kTISNotifySelectedKeyboardInputSourceChanged, kTISNotifyEnabledKeyboardInputSourcesChanged]
+        observers = names.compactMap { $0 }.map { name in
+            center.addObserver(forName: Notification.Name(name as String), object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.cached = nil }
+            }
+        }
+    }
+
+    deinit { observers.forEach(center.removeObserver) }
+
+    var map: KeyboardMap {
+        if let cached { return cached }
+        let map = KeyboardMap(codes: readCodes())
+        cached = map
+        return map
+    }
 }
 
 private enum HotKeyReader {

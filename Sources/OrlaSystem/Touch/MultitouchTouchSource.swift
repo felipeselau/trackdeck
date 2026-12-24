@@ -104,17 +104,15 @@ public final class MultitouchTouchSource: TouchSource {
         }
     }
 
-    private func emit(_ frame: TouchFrame, from trackpad: Trackpad?) {
+    private func emit(_ frame: TouchFrame, from trackpad: Trackpad) {
         if !frame.touches.isEmpty {
-            PadActivity.shared.recordTouch(at: ProcessInfo.processInfo.systemUptime, deviceID: trackpad?.deviceID)
+            PadActivity.shared.recordTouch(at: ProcessInfo.processInfo.systemUptime, deviceID: trackpad.deviceID)
         }
-        onFrame?(frame, trackpad?.surface ?? .builtIn)
+        onFrame?(frame, trackpad.surface)
     }
 
-    private func liftEverything() {
-        let surface = attached.first { $0.slot == arbiter.owner }?.trackpad
-        guard let frame = arbiter.liftAll(at: ProcessInfo.processInfo.systemUptime) else { return }
-        emit(frame, from: surface)
+    private func interruptTouch() {
+        if arbiter.interrupt() { onInterrupted?() }
     }
 
     private func devicesChanged() {
@@ -130,7 +128,7 @@ public final class MultitouchTouchSource: TouchSource {
         rescan?.cancel()
         _ = mailbox.drain()
         haltDevices()
-        liftEverything()
+        interruptTouch()
     }
 
     private func didWake() {
@@ -153,7 +151,7 @@ public final class MultitouchTouchSource: TouchSource {
         guard isStarted, let library = MultitouchLibrary.shared else { return }
         _ = mailbox.drain()
         haltDevices()
-        liftEverything()
+        interruptTouch()
         guard isStarted else { return }
         replaceDevices(library)
         runDevices(library)

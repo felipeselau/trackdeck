@@ -15,3 +15,13 @@ struct LevelStepper {
         return next
     }
 }
+
+@MainActor
+struct LevelChanger {
+    private var steppers: [Level: LevelStepper] = [:]
+
+    mutating func change(_ level: Level, on control: any LevelControl, steps: Int, size: Double, now: TimeInterval) {
+        guard let current = control.stored() else { return }
+        control.write(steppers[level, default: LevelStepper()].next(from: current, steps: steps, size: size, now: now))
+    }
+}

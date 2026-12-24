@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import CoreGraphics
 import Foundation
 import OrlaCore
@@ -132,6 +133,39 @@ private func strokes(_ effect: Effect?) -> [KeyStroke] {
     }
 }
 
+@MainActor private final class MutedVolume: LevelControl {
+    var level = 0.5
+    func read() -> Double? { 0 }
+    func stored() -> Double? { level }
+    func write(_ value: Double) { level = value }
+}
+
+@MainActor @Suite struct LevelChangerTests {
+    @Test func steppingWhileMutedStartsFromTheStoredLevel() {
+        let volume = MutedVolume()
+        var levels = LevelChanger()
+        levels.change(.volume, on: volume, steps: 1, size: 0.125, now: 0)
+        #expect(volume.level == 0.625)
+        levels.change(.volume, on: volume, steps: -1, size: 0.125, now: 5)
+        #expect(volume.level == 0.5)
+    }
+}
+
+@MainActor @Suite struct KeyboardMapCacheTests {
+    @Test func readsTheLayoutOnceUntilItChanges() {
+        let center = NotificationCenter()
+        var reads = 0
+        let cache = KeyboardMapCache(center: center) {
+            reads += 1
+            return ["c": .init(keyCode: UInt16(reads), needsShift: false)]
+        }
+        #expect(cache.map.stroke("c", []).keyCode == 1)
+        #expect(cache.map.stroke("c", []).keyCode == 1)
+        center.post(name: Notification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String), object: nil)
+        #expect(cache.map.stroke("c", []).keyCode == 2)
+    }
+}
+
 @Suite struct SteppingTests {
     @Test func levelsKeepMovingOnDevicesThatRound() {
         var stepper = LevelStepper()
@@ -175,7 +209,7 @@ private func strokes(_ effect: Effect?) -> [KeyStroke] {
     @Test func theCurrentKeyboardLayoutCanTypeLetters() {
         let codes = LayoutReader.codes()
         #expect(codes["c"] != nil && codes["z"] != nil)
-        let hotKeys = SystemHotKey.allCases.map { KeyboardMap.current().hotKey($0) }
+        let hotKeys = SystemHotKey.allCases.map { KeyboardMapCache().map.hotKey($0) }
         #expect(hotKeys.allSatisfy { $0.keyCode < 128 })
     }
 }

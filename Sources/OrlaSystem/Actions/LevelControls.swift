@@ -5,7 +5,12 @@ import Foundation
 @MainActor
 protocol LevelControl {
     func read() -> Double?
+    func stored() -> Double?
     func write(_ value: Double)
+}
+
+extension LevelControl {
+    func stored() -> Double? { read() }
 }
 
 @MainActor
@@ -15,6 +20,8 @@ struct AudioVolume: LevelControl {
         if isMuted(device) == true { return 0 }
         return volume(of: device)
     }
+
+    func stored() -> Double? { outputDevice().flatMap(volume(of:)) }
 
     func write(_ value: Double) {
         guard let device = outputDevice() else { return }

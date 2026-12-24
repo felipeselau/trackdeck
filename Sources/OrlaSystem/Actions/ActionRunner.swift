@@ -6,19 +6,20 @@ public final class ActionRunner {
     private let poster = EventPoster()
     private let apps = AppSwitcher()
     private let commands = SystemCommands()
+    private let keyboard = KeyboardMapCache()
     private let volume = AudioVolume()
     private let brightness = DisplayBrightness()
     private let backlight = KeyboardBacklight()
-    private var steppers: [Level: LevelStepper] = [:]
+    private var levels = LevelChanger()
 
     public init() {}
 
     public func run(_ action: PadAction) {
-        if let effect = ActionPlanner(keyboard: .current()).plan(action) { perform(effect) }
+        if let effect = ActionPlanner(keyboard: keyboard.map).plan(action) { perform(effect) }
     }
 
     public func step(_ function: SliderFunction, by steps: Int) {
-        ActionPlanner(keyboard: .current()).plan(function, steps: steps).forEach(perform)
+        ActionPlanner(keyboard: keyboard.map).plan(function, steps: steps).forEach(perform)
     }
 
     public func level(of function: SliderFunction) -> Double? {
@@ -64,8 +65,6 @@ public final class ActionRunner {
         case .brightness: brightness
         case .keyboardBrightness: backlight
         }
-        guard let current = control.read(), current > 0 || steps > 0 else { return }
-        let now = ProcessInfo.processInfo.systemUptime
-        control.write(steppers[level, default: LevelStepper()].next(from: current, steps: steps, size: size, now: now))
+        levels.change(level, on: control, steps: steps, size: size, now: ProcessInfo.processInfo.systemUptime)
     }
 }

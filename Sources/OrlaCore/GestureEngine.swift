@@ -39,6 +39,7 @@ public struct GestureEngine: Sendable {
     private var state = State.waitingForLift
     private var lastFrameTime: TimeInterval = 0
     private var ownedUntil: TimeInterval?
+    private var ownsClicksUntilLift = false
 
     public init(layout: PadLayout, surface: PadSurface, sensitivity: Double) {
         self.layout = layout
@@ -53,17 +54,18 @@ public struct GestureEngine: Sendable {
     }
 
     public func shouldSwallowClick(at time: TimeInterval) -> Bool {
-        if case .tracking(_, let gesture) = state {
-            if case .press = gesture { return false }
-            return true
-        }
+        if ownsClicksUntilLift || isTrackingOwnedTouch { return true }
+        if case .tracking = state { return false }
         guard let ownedUntil else { return false }
         return Self.lateClickWindow.contains(time - ownedUntil)
     }
 
     public mutating func handle(_ frame: TouchFrame) -> [PadEvent] {
         lastFrameTime = frame.time
-        guard frame.touches.count < 2 else { return cancel(thenWaitForLift: true) }
+        guard frame.touches.count < 2 else {
+            if isTrackingOwnedTouch { ownsClicksUntilLift = true }
+            return cancel(thenWaitForLift: true)
+        }
         guard let touch = frame.touches.first else { return lift() }
         guard touch.position.x.isFinite, touch.position.y.isFinite else { return [] }
 
@@ -80,6 +82,7 @@ public struct GestureEngine: Sendable {
 
     public mutating func cancel() -> [PadEvent] {
         if shouldSwallowClick(at: lastFrameTime) { ownedUntil = lastFrameTime }
+        ownsClicksUntilLift = false
         return cancel(thenWaitForLift: ownsPointer)
     }
 
@@ -87,6 +90,12 @@ public struct GestureEngine: Sendable {
         let events: [PadEvent] = isShowingGesture ? [.ended] : []
         if waits { state = .waitingForLift }
         return events
+    }
+
+    private var isTrackingOwnedTouch: Bool {
+        guard case .tracking(_, let gesture) = state else { return false }
+        if case .press = gesture { return false }
+        return true
     }
 
     private var isShowingGesture: Bool {
@@ -161,6 +170,10 @@ public struct GestureEngine: Sendable {
 
     private mutating func lift() -> [PadEvent] {
         defer { state = .idle }
+        if ownsClicksUntilLift {
+            ownsClicksUntilLift = false
+            ownedUntil = lastFrameTime
+        }
         guard case .tracking(_, let gesture) = state else { return [] }
         switch gesture {
         case .press:

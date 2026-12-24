@@ -94,12 +94,12 @@ private func finger(_ id: Int = 1, x: Double = 0.5, y: Double = 0.5, landing: Bo
         #expect(first != nil && second != nil && first != second)
     }
 
-    @Test func losingTheDeviceLiftsTheFinger() {
+    @Test func onlyAnOwnedTouchIsInterrupted() {
         var arbiter = DeviceArbiter()
-        #expect(arbiter.liftAll(at: 0) == nil)
+        #expect(arbiter.interrupt() == false)
         _ = arbiter.accept(frame(1, 1, finger(landing: true)))
-        #expect(arbiter.liftAll(at: 2) == TouchFrame(time: 2, touches: []))
-        #expect(arbiter.accept(frame(1, 3, finger())).isEmpty)
+        #expect(arbiter.interrupt() == true)
+        #expect(arbiter.interrupt() == false)
     }
 }
 
@@ -140,6 +140,24 @@ private func finger(_ id: Int = 1, x: Double = 0.5, y: Double = 0.5, landing: Bo
     @Test func aFirstTouchOnTheSecondTrackpadFires() {
         #expect(events([(1, []), (2, [button(3)]), (2, [])]).contains(.buttonFired(0)))
         #expect(events([(1, []), (2, [button(4)]), (2, [])]).isEmpty)
+    }
+
+    @Test(arguments: [true, false]) func anInterruptionNeverFiresAndTheFingerThenRests(_ isTouching: Bool) {
+        var arbiter = DeviceArbiter()
+        let layout = PadLayout(name: "Test", buttons: [PadButton(action: .system(.copy))])
+        var engine = GestureEngine(layout: layout, surface: .builtIn, sensitivity: 1)
+        func send(_ device: Int, _ contacts: [Contact]) -> [PadEvent] {
+            arbiter.accept(DeviceFrame(device: device, time: 1, contacts: contacts)).flatMap { engine.handle($0) }
+        }
+        let resting = finger(y: 0.97)
+        let landing = finger(y: 0.97, landing: true)
+        _ = send(1, isTouching ? [landing] : [])
+        #expect(arbiter.interrupt() == isTouching)
+        if isTouching { #expect(engine.cancel() == [.ended]) }
+        #expect(send(2, [resting]).isEmpty)
+        #expect(send(2, []).isEmpty)
+        #expect(send(2, [landing]) == [.buttonHovered(0)])
+        #expect(send(2, []) == [.buttonFired(0), .ended])
     }
 
     @Test func framesAfterDisconnectingAreIgnored() {

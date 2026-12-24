@@ -284,6 +284,36 @@ private struct Finger {
         #expect(!finger.engine.shouldSwallowClick(at: finger.time + 1.5))
     }
 
+    @Test func aSecondFingerOnAnOwnedTouchKeepsClicksSwallowedUntilAllLift() {
+        var finger = Finger()
+        finger.put(0.5, 0.95)
+        finger.putTwo()
+        #expect(finger.engine.shouldSwallowClick(at: finger.time + 2))
+        finger.put(0.5, 0.95)
+        #expect(finger.engine.shouldSwallowClick(at: finger.time + 2))
+        finger.lift()
+        #expect(finger.engine.shouldSwallowClick(at: finger.time + 0.2))
+        #expect(!finger.engine.shouldSwallowClick(at: finger.time + 1.5))
+    }
+
+    @Test func aTwoFingerTapOnTheCanvasStaysASecondaryClick() {
+        var finger = Finger()
+        finger.put(0.5, 0.5)
+        finger.putTwo()
+        #expect(!finger.engine.shouldSwallowClick(at: finger.time))
+        finger.lift()
+        #expect(!finger.engine.shouldSwallowClick(at: finger.time + 0.05))
+    }
+
+    @Test func cancellingNeverSwallowsClicksForGood() {
+        var finger = Finger()
+        finger.put(0.5, 0.95)
+        finger.putTwo()
+        _ = finger.engine.cancel()
+        #expect(finger.engine.shouldSwallowClick(at: finger.time + 0.2))
+        #expect(!finger.engine.shouldSwallowClick(at: finger.time + 1.5))
+    }
+
     @Test func aStrokeSwallowsItsClick() {
         var finger = Finger()
         finger.put(0.3, 0.5)

@@ -47,9 +47,15 @@ private func flags(_ raw: UInt64, _ group: CGEventFlags...) -> CGEventFlags {
     @Test func missedReleasesAreRecovered() {
         var decoder = ModifierDecoder()
         _ = decoder.update(flags: flags(0x10, .maskCommand), keyCode: 54)
-        #expect(decoder.dropReleased(flags: .maskCommand) == nil)
-        #expect(decoder.dropReleased(flags: []) == [])
+        #expect(decoder.dropReleased(flags: .maskCommand) { $0 == 54 } == nil)
+        #expect(decoder.dropReleased(flags: []) { _ in true } == [])
         #expect(decoder.reset() == nil)
+    }
+
+    @Test func aMissedReleaseIsRecoveredWhileTheOtherSideIsHeld() {
+        var decoder = ModifierDecoder()
+        _ = decoder.update(flags: flags(0x18, .maskCommand), keyCode: 54)
+        #expect(decoder.dropReleased(flags: .maskCommand) { $0 == 55 } == [.leftCommand])
     }
 }
 

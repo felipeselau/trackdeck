@@ -44,12 +44,12 @@ struct DeviceArbiter {
         return [lifted, touching]
     }
 
-    mutating func liftAll(at time: TimeInterval) -> TouchFrame? {
+    mutating func interrupt() -> Bool {
         let wasOwned = owner != nil
         owner = nil
-        hasPrimed = hasPrimed || wasOwned
+        hasPrimed = hasPrimed && !wasOwned
         seen.removeAll()
         waitingForLift.removeAll()
-        return wasOwned ? TouchFrame(time: time, touches: []) : nil
+        return wasOwned
     }
 }
