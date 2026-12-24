@@ -2,18 +2,18 @@
 name: Trackdeck
 description: A trackpad control pad for the Mac, built as a small Control Centre of Liquid Glass.
 colors:
-  sky-top: "#EAF7FA"
-  sky-bottom: "#CFEBF0"
-  sheet-far: "#D3F1EC"
-  sheet-middle: "#C4F0DD"
-  sheet-near: "#E6F6CF"
-  sky-top-dark: "#0B2B38"
-  sky-bottom-dark: "#0C2027"
-  sheet-far-dark: "#134E54"
-  sheet-middle-dark: "#176B66"
-  sheet-near-dark: "#3C7A5C"
-  icon-teal: "#12A594"
-  icon-amber: "#FFB21E"
+  sky-top: "#F0F6FE"
+  sky-bottom: "#D5E5FA"
+  sheet-far: "#D6E6FB"
+  sheet-middle: "#C3DAFA"
+  sheet-near: "#DDE6FF"
+  sky-top-dark: "#0C1B3C"
+  sky-bottom-dark: "#0A1328"
+  sheet-far-dark: "#16356E"
+  sheet-middle-dark: "#1D4796"
+  sheet-near-dark: "#3A6CC8"
+  icon-navy: "#122C66"
+  icon-blue: "#0A74FF"
 typography:
   display:
     fontFamily: "SF Pro (macOS system font)"

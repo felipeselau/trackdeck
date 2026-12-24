@@ -18,7 +18,7 @@ This is a redesign with a pinned direction. The owner asked for "modern, Mac-lik
 ## Direction contract
 
 - THESIS: The trackpad becomes a small Control Centre in its own shape. It refuses the dark neon panel of its category and the plain settings form.
-- OWN-WORLD: Real Liquid Glass pieces, one per zone, concentric with the pad. Inside the window they float over sweeping teal and mint sheets; on screen they float over whatever is there. System type, system accent, native controls. The accent means live, chosen or done. Red means a problem.
+- OWN-WORLD: Real Liquid Glass pieces, one per zone, concentric with the pad. Inside the window they float over sweeping blue sheets; on screen they float over whatever is there. System type, system accent, native controls. The accent means live, chosen or done. Red means a problem.
 - STORY: See your own trackpad, click a part, choose what it does, hold the key and feel it work.
 - FIRST VIEWPORT: Layouts in the system sidebar; the pad as the hero over the backdrop, which runs on under the sidebar and the inspector; the choices for the selected zone in the trailing inspector.
 - FORM: Control Centre in the shape of the trackpad, seed: none (pinned). Signature move: sliders that fill under the finger while the middle says the value.

@@ -23,19 +23,19 @@ struct Backdrop: View {
     private var sheets: [Sheet] {
         scheme == .dark
             ? [
-                Sheet(lift: 0.2, bend: 0.2, top: 0x134E54, bottom: 0x0A2A33),
-                Sheet(lift: 0.44, bend: 0.24, top: 0x176B66, bottom: 0x0A3038),
-                Sheet(lift: 0.72, bend: 0.2, top: 0x3C7A5C, bottom: 0x0D3A3C),
+                Sheet(lift: 0.2, bend: 0.2, top: 0x16356E, bottom: 0x0A1734),
+                Sheet(lift: 0.44, bend: 0.24, top: 0x1D4796, bottom: 0x0B1D42),
+                Sheet(lift: 0.72, bend: 0.2, top: 0x3A6CC8, bottom: 0x0F2856),
             ]
             : [
-                Sheet(lift: 0.2, bend: 0.2, top: 0xD3F1EC, bottom: 0xB4E4E2),
-                Sheet(lift: 0.44, bend: 0.24, top: 0xC4F0DD, bottom: 0x9FDCD6),
-                Sheet(lift: 0.72, bend: 0.2, top: 0xE6F6CF, bottom: 0xA9E3CB),
+                Sheet(lift: 0.2, bend: 0.2, top: 0xD6E6FB, bottom: 0xB7D2F6),
+                Sheet(lift: 0.44, bend: 0.24, top: 0xC3DAFA, bottom: 0x9CC1F2),
+                Sheet(lift: 0.72, bend: 0.2, top: 0xDDE6FF, bottom: 0xAFCBF8),
             ]
     }
 
     private func draw(_ context: GraphicsContext, _ size: CGSize) {
-        let sky: [UInt32] = scheme == .dark ? [0x0B2B38, 0x0C2027] : [0xEAF7FA, 0xCFEBF0]
+        let sky: [UInt32] = scheme == .dark ? [0x0C1B3C, 0x0A1328] : [0xF0F6FE, 0xD5E5FA]
         context.fill(Path(CGRect(origin: .zero, size: size)), with: shade(sky[0], sky[1], from: 0, to: size.height))
         for sheet in sheets {
             let top = size.height * sheet.lift

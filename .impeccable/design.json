@@ -7,181 +7,181 @@
       "sky-top": {
         "role": "neutral",
         "displayName": "Sky",
-        "canonical": "#EAF7FA",
+        "canonical": "#F0F6FE",
         "tonalRamp": [
-          "#051214",
-          "#0F353D",
-          "#1D6272",
-          "#298CA3",
-          "#43B6D0",
-          "#7CCCDE",
-          "#B6E2ED",
-          "#E7F5F9"
+          "#030B16",
+          "#092242",
+          "#12407D",
+          "#195BB2",
+          "#317DE2",
+          "#70A4EB",
+          "#AFCDF4",
+          "#E5EEFB"
         ]
       },
       "sky-bottom": {
         "role": "neutral",
         "displayName": "Low Sky",
-        "canonical": "#CFEBF0",
+        "canonical": "#D5E5FA",
         "tonalRamp": [
-          "#061113",
-          "#12343A",
-          "#22616D",
-          "#318B9B",
-          "#4CB5C7",
-          "#83CBD8",
-          "#B9E2E9",
-          "#E8F5F8"
+          "#030B16",
+          "#092242",
+          "#12407D",
+          "#195CB2",
+          "#317EE2",
+          "#70A5EB",
+          "#AECCF3",
+          "#E5EEFB"
         ]
       },
       "sheet-far": {
         "role": "neutral",
         "displayName": "Far Sheet",
-        "canonical": "#D3F1EC",
+        "canonical": "#D6E6FB",
         "tonalRamp": [
-          "#061311",
-          "#123A33",
-          "#226C60",
-          "#319B89",
-          "#4DC6B2",
-          "#83D8CA",
-          "#B9E9E1",
-          "#E8F8F5"
+          "#030B16",
+          "#092242",
+          "#12407C",
+          "#195CB2",
+          "#317EE2",
+          "#70A5EB",
+          "#AECCF3",
+          "#E5EEFB"
         ]
       },
       "sheet-middle": {
         "role": "neutral",
-        "displayName": "Mint Sheet",
-        "canonical": "#C4F0DD",
+        "displayName": "Middle Sheet",
+        "canonical": "#C3DAFA",
         "tonalRamp": [
-          "#05140E",
-          "#103D29",
-          "#1D724D",
-          "#29A36E",
-          "#44CF93",
-          "#7DDEB4",
-          "#B6ECD5",
-          "#E7F9F1"
+          "#030B16",
+          "#0A2243",
+          "#123F7D",
+          "#1959B2",
+          "#317BE2",
+          "#70A3EB",
+          "#AECBF3",
+          "#E5EEFB"
         ]
       },
       "sheet-near": {
         "role": "neutral",
-        "displayName": "Lime Sheet",
-        "canonical": "#E6F6CF",
+        "displayName": "Near Sheet",
+        "canonical": "#DDE6FF",
         "tonalRamp": [
-          "#0E1405",
-          "#2A3D0F",
-          "#4F721D",
-          "#71A329",
-          "#96D043",
-          "#B6DE7C",
-          "#D6EDB6",
-          "#F1F9E7"
+          "#030816",
+          "#091942",
+          "#122E7D",
+          "#1942B2",
+          "#3160E2",
+          "#7090EB",
+          "#AFC1F4",
+          "#E5EBFB"
         ]
       },
       "sky-top-dark": {
         "role": "neutral",
         "displayName": "Sky (dark)",
-        "canonical": "#0B2B38",
+        "canonical": "#0C1B3C",
         "tonalRamp": [
-          "#051014",
-          "#0F303D",
-          "#1D5972",
-          "#2980A3",
-          "#43A7D0",
-          "#7CC2DE",
-          "#B6DDED",
-          "#E7F4F9"
+          "#040915",
+          "#0D1C3F",
+          "#183677",
+          "#224CAA",
+          "#3B6CD8",
+          "#7698E4",
+          "#B3C6F0",
+          "#E6ECFA"
         ]
       },
       "sky-bottom-dark": {
         "role": "neutral",
         "displayName": "Low Sky (dark)",
-        "canonical": "#0C2027",
+        "canonical": "#0A1328",
         "tonalRamp": [
-          "#061014",
-          "#12303A",
-          "#225A6D",
-          "#30809C",
-          "#4CA8C8",
-          "#82C2D9",
-          "#B9DDE9",
-          "#E8F4F8"
+          "#050A15",
+          "#0F1D3D",
+          "#1D3672",
+          "#294EA3",
+          "#446ED0",
+          "#7D9ADE",
+          "#B5C6ED",
+          "#E7ECF9"
         ]
       },
       "sheet-far-dark": {
         "role": "neutral",
         "displayName": "Far Sheet (dark)",
-        "canonical": "#134E54",
+        "canonical": "#16356E",
         "tonalRamp": [
-          "#051314",
-          "#0F393D",
-          "#1D6A72",
-          "#2998A3",
-          "#43C3D0",
-          "#7CD5DE",
-          "#B6E8ED",
-          "#E7F7F9"
+          "#040A15",
+          "#0D1F3F",
+          "#183977",
+          "#2252AA",
+          "#3B72D8",
+          "#769DE4",
+          "#B3C9F0",
+          "#E6EDFA"
         ]
       },
       "sheet-middle-dark": {
         "role": "neutral",
-        "displayName": "Mint Sheet (dark)",
-        "canonical": "#176B66",
+        "displayName": "Middle Sheet (dark)",
+        "canonical": "#1D4796",
         "tonalRamp": [
-          "#051413",
-          "#0F3D3A",
-          "#1D726D",
-          "#29A39C",
-          "#43D0C8",
-          "#7CDED9",
-          "#B6EDE9",
-          "#E7F9F8"
+          "#040A15",
+          "#0C1E40",
+          "#173978",
+          "#2151AB",
+          "#3A71D9",
+          "#769CE4",
+          "#B3C8F0",
+          "#E6EDFA"
         ]
       },
       "sheet-near-dark": {
         "role": "neutral",
-        "displayName": "Lime Sheet (dark)",
-        "canonical": "#3C7A5C",
+        "displayName": "Near Sheet (dark)",
+        "canonical": "#3A6CC8",
         "tonalRamp": [
-          "#08110D",
-          "#193327",
-          "#2F6048",
-          "#438967",
-          "#62B28B",
-          "#92C9AE",
-          "#C1E1D2",
-          "#EAF5F0"
+          "#050A14",
+          "#11203B",
+          "#1F3C70",
+          "#2D559F",
+          "#4876CC",
+          "#80A0DB",
+          "#B7C9EB",
+          "#E7EDF8"
         ]
       },
-      "icon-teal": {
+      "icon-navy": {
         "role": "primary",
-        "displayName": "Icon Teal",
-        "canonical": "#12A594",
+        "displayName": "Icon Navy",
+        "canonical": "#122C66",
         "tonalRamp": [
-          "#051413",
-          "#0F3D38",
-          "#1D7268",
-          "#29A395",
-          "#43D0C0",
-          "#7CDED3",
-          "#B6EDE6",
-          "#E7F9F7"
+          "#040915",
+          "#0B1C41",
+          "#15347A",
+          "#1F4BAD",
+          "#376ADC",
+          "#7497E6",
+          "#B2C5F1",
+          "#E6ECFA"
         ]
       },
-      "icon-amber": {
+      "icon-blue": {
         "role": "primary",
-        "displayName": "Icon Amber",
-        "canonical": "#FFB21E",
+        "displayName": "Icon Blue",
+        "canonical": "#0A74FF",
         "tonalRamp": [
-          "#140F05",
-          "#3D2D0F",
-          "#72551D",
-          "#A37929",
-          "#D0A043",
-          "#DEBD7C",
-          "#EDDAB6",
-          "#F9F3E7"
+          "#030B16",
+          "#092242",
+          "#12407D",
+          "#195CB2",
+          "#317EE2",
+          "#70A5EB",
+          "#AFCDF4",
+          "#E5EEFB"
         ]
       }
     },
@@ -244,7 +244,7 @@
       "refersTo": "pad",
       "description": "The on-screen pad with a live slider. CSS approximates the system glass.",
       "html": "<div class=\"ds-pad\" role=\"img\" aria-label=\"Pad with the brightness slider at 94 percent\"><div class=\"ds-piece\" style=\"left:8px;top:8px;width:28px;height:184px\"><div class=\"ds-level\" style=\"height:94%\"></div></div><div class=\"ds-piece\" style=\"left:42px;top:8px;width:76px;height:40px\"></div><div class=\"ds-piece\" style=\"left:124px;top:8px;width:76px;height:40px\"></div><div class=\"ds-piece\" style=\"left:206px;top:8px;width:76px;height:40px\"></div><div class=\"ds-piece ds-canvas\" style=\"left:42px;top:54px;width:240px;height:138px\"><span class=\"ds-value\">94%</span><span>Brightness</span></div><div class=\"ds-piece\" style=\"left:288px;top:8px;width:28px;height:184px\"></div></div>",
-      "css": ".ds-pad{position:relative;width:324px;height:200px;border-radius:26px;background:linear-gradient(#EAF7FA,#A9E3CB);font:600 13px -apple-system,system-ui}\n.ds-pad *{position:absolute;box-sizing:border-box}\n.ds-piece{background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.1);backdrop-filter:blur(14px);box-shadow:0 3px 8px rgba(0,0,0,.14);border-radius:99px;overflow:hidden}\n.ds-level{left:0;right:0;bottom:0;background:#007AFF}\n.ds-canvas{border-radius:16px;display:grid;place-content:center;text-align:center;color:#000}\n.ds-canvas span{position:static}.ds-canvas .ds-value{font:600 32px ui-rounded,-apple-system,system-ui}"
+      "css": ".ds-pad{position:relative;width:324px;height:200px;border-radius:26px;background:linear-gradient(#F0F6FE,#AFCBF8);font:600 13px -apple-system,system-ui}\n.ds-pad *{position:absolute;box-sizing:border-box}\n.ds-piece{background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.1);backdrop-filter:blur(14px);box-shadow:0 3px 8px rgba(0,0,0,.14);border-radius:99px;overflow:hidden}\n.ds-level{left:0;right:0;bottom:0;background:#007AFF}\n.ds-canvas{border-radius:16px;display:grid;place-content:center;text-align:center;color:#000}\n.ds-canvas span{position:static}.ds-canvas .ds-value{font:600 32px ui-rounded,-apple-system,system-ui}"
     }
   ],
   "narrative": {
