@@ -1,0 +1,16 @@
+{
+  "judge-product": {
+    "real_ui": "Every interface shown matches a reference capture. No invented control, screen, label or value.",
+    "claims_true": "Every sentence on screen is supported by the allowed claims. Nothing implies numbers, customers, awards or features outside them.",
+    "gesture_matches": "Where a finger mark is shown, it sits on the part of the pad that reacts in the same moment.",
+    "no_fake_hardware": "No generated hand, no drawn or 3D Mac, no Apple logo."
+  },
+  "judge-craft": {
+    "readable": "All text can be read at the phone-size frames, and nothing is cropped, overlapped or low in contrast.",
+    "hierarchy": "Each scene has one clear focus. Nothing competes with the pad.",
+    "consistent": "Type, colour, spacing and corners belong to one system across all scenes.",
+    "serious": "The tone is calm and professional. No playful, neon, confetti, bounce or game-like effect.",
+    "finished": "No empty stretch, stray element, placeholder, abrupt jump or generic template look."
+  },
+  "judge-viewer": {}
+}

@@ -1,0 +1,5 @@
+runs/
+captures/raw/
+.hyperframes/
+__pycache__/
+.DS_Store

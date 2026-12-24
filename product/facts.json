@@ -1,0 +1,36 @@
+{
+  "name": "Trackdeck",
+  "app_names_in_captures": ["Trackdeck", "Orla"],
+  "tone": "Serious, calm, precise. No mascot, no jokes, no game-like effects, no exclamation marks.",
+  "claims": {
+    "hold": {
+      "en": "Hold a key and the trackpad becomes a control pad.",
+      "pt": "Segure uma tecla e o trackpad vira um painel de controle.",
+      "evidence": ["pad-full-*", "pad-line-*"]
+    },
+    "edges": {
+      "en": "Slide along an edge to change a level such as volume or brightness.",
+      "pt": "Deslize pela borda para mudar um nível, como volume ou brilho.",
+      "evidence": ["pad-*-slider*"]
+    },
+    "buttons": {
+      "en": "Tap a button along the top to run an action.",
+      "pt": "Toque em um botão no alto para executar uma ação.",
+      "evidence": ["pad-*-button*", "pad-*-fired*"]
+    },
+    "shapes": {
+      "en": "Draw a shape you taught it to run an action.",
+      "pt": "Desenhe uma forma que você ensinou para executar uma ação.",
+      "evidence": ["pad-*-stroke*", "pad-*-matched*"]
+    },
+    "release": {
+      "en": "Release the key and it is a trackpad again.",
+      "pt": "Solte a tecla e ele volta a ser um trackpad.",
+      "evidence": []
+    }
+  },
+  "banned_words": [
+    "revolutionary", "magical", "magic", "game-changer", "supercharge", "unleash", "10x", "ultimate", "best", "first ever", "only app", "ai-powered", "trusted by", "users love", "zincwolf",
+    "revolucionário", "mágico", "mágica", "turbine", "definitivo", "melhor", "o único", "com ia", "usado por", "inédito"
+  ]
+}

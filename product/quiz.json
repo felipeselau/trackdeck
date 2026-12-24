@@ -1,0 +1,6 @@
+{
+  "q1": {"ask": "What is being used to control things?", "options": {"a": "A phone app", "b": "The laptop's trackpad", "c": "A separate hardware controller", "d": "Voice", "e": "I cannot tell"}},
+  "q2": {"ask": "How is the control mode turned on?", "options": {"a": "By opening a window", "b": "By a menu bar click", "c": "By holding a key", "d": "It is always on", "e": "I cannot tell"}},
+  "q3": {"ask": "Which set of interactions was shown?", "options": {"a": "Slide on an edge, tap a button, draw a shape", "b": "Pinch, rotate, swipe with three fingers", "c": "Drag files, drop, resize windows", "d": "Type, search, press return", "e": "I cannot tell"}},
+  "q4": {"ask": "What happens at the end of use?", "options": {"a": "The mode stays on until restart", "b": "You close a window", "c": "A timer ends it", "d": "Letting go of the key gives the normal trackpad back", "e": "I cannot tell"}}
+}

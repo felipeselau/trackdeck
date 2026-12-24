@@ -1,0 +1,35 @@
+{
+  "env": {"HYPERFRAMES_NO_TELEMETRY": "1", "HYPERFRAMES_SKIP_SKILLS": "1"},
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/pipeline.py *)",
+      "Bash(npx hyperframes check *)",
+      "Bash(npx hyperframes snapshot *)",
+      "Bash(npx hyperframes docs *)",
+      "Write(runs/**)",
+      "Edit(runs/**)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(npm publish *)",
+      "Bash(npx hyperframes share *)",
+      "Bash(npx hyperframes publish *)",
+      "Bash(npx hyperframes cloud *)",
+      "Bash(npx hyperframes auth *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|NotebookEdit|Read|Grep|Glob",
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"", "timeout": 20, "onFailure": "block"}]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"", "timeout": 20}]
+      }
+    ]
+  }
+}
