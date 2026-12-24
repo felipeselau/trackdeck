@@ -5,7 +5,7 @@ description: Como segurar um botão ou a tecla e arrastar o mouse executa açõe
 tags: [mouse, gestures, pointer]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:20:24.141Z
+    at: 2026-12-24T20:55:38.067Z
 sources:
   - id: openwiki-source-61f865771912e7b63c194abf
     resource: repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift
@@ -19,7 +19,7 @@ sources:
     resource: repo://Sources/TrackdeckSystem/Input/InputMonitor.swift
   - id: openwiki-source-5e022b258e79b789971b7cd9
     resource: repo://Sources/TrackdeckSystem/Input/MotionOrigin.swift
-generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
+generated: { by: "claude-code", at: "2026-12-24T20:55:38.067Z" }
 ---
 
 # Gestos com o mouse
@@ -28,18 +28,24 @@ A pessoa segura um botão do mouse, ou a [tecla de ativação](activation.md), e
 
 O recurso ainda não foi testado com um mouse real. Que o botão do polegar do MX Master 3S chega ao macOS como botão 5 é uma suposição.
 
-## Preset do MX Master 3S
+## Padrão para qualquer mouse
 
-É o padrão inicial, com o botão 5:
+Valem quatro botões, e basta segurar um deles: roda (2), Voltar (3), Avançar (4) e polegar (5). Um mouse sem algum deles usa os outros.
 
 | Gesto | Ação |
 | --- | --- |
 | Para cima | Mission Control |
 | Para baixo | Janelas do app |
 | Esquerda e direita | Mesa ao lado |
-| Clique simples | Mission Control |
+| Clique simples | O clique comum do botão, enviado ao soltar |
 
-Só os botões 2 a 31 podem ser escolhidos, então os cliques esquerdo e direito nunca são capturados. Trocar para outro botão devolve a ele o clique comum.
+Arrastar com um desses botões deixa de funcionar nos outros apps, como mover a tela com a roda em programas de desenho. Para devolver o botão, desmarque-o nos Ajustes.
+
+Só os botões 2 a 31 podem ser escolhidos, então os cliques esquerdo e direito nunca são capturados.
+
+## Preset do MX Master 3S
+
+Usa só o botão 5, e o clique simples abre o Mission Control. Trocar de preset mantém os gestos ligados ou desligados e o uso da tecla.
 
 ## Regras do arraste
 
@@ -58,4 +64,6 @@ O ponteiro fica parado durante o arraste. Se o botão nunca for solto, o gesto �
 
 ## Testes
 
-`MouseGestureTests.swift`, `MotionOriginTests.swift` e `MouseSessionTests.swift`, em `Tests`.
+`MouseGestureTests.swift`, `MotionOriginTests.swift`, `MouseSessionTests.swift` e `MouseEventTests.swift`, em `Tests`. Nenhum deles envia eventos ao sistema.
+
+`scripts/simulate-mouse.swift` testa o app aberto com eventos simulados. Ele move o ponteiro, abre o Mission Control e troca de mesa. Precisa da permissão de Acessibilidade e da tela desbloqueada.
