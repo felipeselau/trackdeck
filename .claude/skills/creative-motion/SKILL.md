@@ -34,7 +34,9 @@ A finger is a circle about 5 percent of the pad's width: soft white fill, 2 px i
 
 Find the reacting zone in the capture itself and place the mark there. Coordinates are parts of the pad's face, from its top left: side sliders are the outer 12 percent of the width, the button row is the top 24 percent of the height, and the bottom slider is the lowest 16 percent. When the capture already draws the finger's position or stroke, put the mark exactly on it.
 
-The pad reacts after the finger touches, never before.
+The mark must stand out from the glass in a 390 px wide picture, and must not hide the symbol it presses: rest it on the lower part of a button.
+
+The pad reacts after the finger touches, never before. When the next gesture starts, the reading of the last one is gone.
 
 ## The key
 

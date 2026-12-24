@@ -7,7 +7,8 @@ The app's own `DESIGN.md` is the source ("A control desk on your trackpad", Liqu
 - The accent colour comes from the capture. It means live, chosen or done. Never add another accent for decoration.
 - Glass exists only inside the captures. Do not imitate it with CSS blur.
 - System font only (SF Pro). Weights 400 and 600. At most two sizes in a scene.
-- Smallest text: 44 px at 1920 wide, 36 px at 1280 wide.
+- Smallest text added by the film: 44 px in a video (1920 wide), 36 px in the cover (1280 wide). Judges see video frames reduced to 1280 wide, where 44 px measures 29 px. Labels inside a capture count as product, not as copy: the finger, the zone and the caption must tell the story if they are small.
+- The first line of copy is readable within 0.5 s.
 - The pad is the largest object in every scene that shows it. One idea in each scene.
 - Motion explains cause and effect. Ease out, 0.3 to 0.8 s. No bounce, spin, shake, glow, particles or typewriter effect.
 - Nothing stays completely still for more than 3 s: use a slow push of 2 to 4 percent on the pad.
