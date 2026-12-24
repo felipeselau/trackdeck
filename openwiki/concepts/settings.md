@@ -5,7 +5,7 @@ description: Onde os ajustes ficam, como são salvos e o que protege arquivos da
 tags: [settings, layouts, storage]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:20:24.141Z
+    at: 2026-12-24T21:19:57.980Z
 sources:
   - id: openwiki-source-076e33a1f88a1c927a772c19
     resource: repo://identity.env
@@ -27,7 +27,7 @@ sources:
     resource: repo://Sources/TrackdeckCore/LayoutFile.swift
   - id: openwiki-source-64508b4c46bff63f0e5c4e41
     resource: repo://Sources/TrackdeckCore/SettingsMigration.swift
-generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
+generated: { by: "claude-code", at: "2026-12-24T21:19:57.980Z" }
 ---
 
 # Configuração e layouts
@@ -38,7 +38,7 @@ Os ajustes ficam em `~/Library/Application Support/Trackdeck/configuration.json`
 
 Há um layout base e layouts por app, escolhidos pelo bundle id do app em uso. Sem um específico, vale o base.
 
-Os [gestos com o mouse](mouse-gestures.md) são um conjunto único, válido em todos os apps. Arquivos salvos antes desse recurso recebem o padrão.
+Os [gestos com o mouse](mouse-gestures.md) são um conjunto único, válido em todos os apps, menos nos da lista de exceções. Arquivos salvos antes desse recurso recebem o padrão.
 
 ## Salvamento
 

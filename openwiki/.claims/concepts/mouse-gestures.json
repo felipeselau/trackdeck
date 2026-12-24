@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2c42b5e97a92f90f312dfc4ae516becc02ac94dfd33bf3b93576138ab8c8a400",
+  "pageVersion": "sha256:5aadf6b609b4c6ba083d73d2726b55f48bc3b312ce6d98c2aec3f87dfada2d6a",
   "claims": [
     {
       "id": "claim_bfbb1833750f40039d0b2da280b373af",
       "statement": "O padrão usa os botões 2, 3, 4 e 5, com Mission Control para cima, janelas do app para baixo e mesas para os lados.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L17-L26",
-          "version": "repo-lines-v1:sha256:5f2f1cf9ffca2ded7ed34a631aab1b3f4177e0b07c7e0bbda8e386e8055afb12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNWUwZmViNjdlYWY4MmMxMzJmMDg2NjQzYTJmNDY2NGYwYTMyZWM1YzBkM2YxZjc3NjczZmVhZmI0MTUwMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MjQzNjA5Zjc2YTNkOGFmYmZiZGQ3OWYwMDRmNmJlNzdmMjI2NGJiYmI5OTBhMmI0N2M4NzUyYzc3ZmUxNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiOGIxNmM3MGQxYjQxZjk1ZGU4NDM3NzQ0NDAwOTI4ZThmZjdkNGNiYmI3NzcyODZjZTU5OTRlMjhmMWVmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMjg2NTdjMzhhZjQwYTIxN2M3MmU5MGU4NDMyNDQxMTY3MmIxNTQwNzRmY2VlODZjZGU4YjhiZjhmYTllNGUifQ"
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L17-L28",
+          "version": "repo-lines-v1:sha256:4dc76b4b3bcf63cda86223d7a902a08d78fed004c815a22f14c6ef908d28e2b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNWUwZmViNjdlYWY4MmMxMzJmMDg2NjQzYTJmNDY2NGYwYTMyZWM1YzBkM2YxZjc3NjczZmVhZmI0MTUwMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MjQzNjA5Zjc2YTNkOGFmYmZiZGQ3OWYwMDRmNmJlNzdmMjI2NGJiYmI5OTBhMmI0N2M4NzUyYzc3ZmUxNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiOGIxNmM3MGQxYjQxZjk1ZGU4NDM3NzQ0NDAwOTI4ZThmZjdkNGNiYmI3NzcyODZjZTU5OTRlMjhmMWVmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMjg2NTdjMzhhZjQwYTIxN2M3MmU5MGU4NDMyNDQxMTY3MmIxNTQwNzRmY2VlODZjZGU4YjhiZjhmYTllNGUifQ"
         },
         {
-          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L40-L40",
-          "version": "repo-lines-v1:sha256:1365f9e6b5b7c5da17bfadd08990f9b991c71ecb526f75858ee80beea4a6ac3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2NWY5ZTZiNWI3YzVkYTE3YmZhZGQwODk5MGY5Yjk5MWM3MWVjYjUyNmY3NTg1OGVlODBiZWVhNGE2YWMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2NWY5ZTZiNWI3YzVkYTE3YmZhZGQwODk5MGY5Yjk5MWM3MWVjYjUyNmY3NTg1OGVlODBiZWVhNGE2YWMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc2MDY3ZjhkMGY1NDU5YWFlYzA4OWE1MjI1YzBkZTU0Yjg2YjQwNWZmZjM4MWMyN2I1MTdkMzRlY2MwOGMxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MwYzA2MDQzNDYwYzg0ZmI0MTI1YTFhNGUzZGZlMjZkODA0MDdjOTNhZTU0NTgzZjNlOTRmNzA4NWRiMmE5NCJ9"
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L44-L44",
+          "version": "repo-lines-v1:sha256:1365f9e6b5b7c5da17bfadd08990f9b991c71ecb526f75858ee80beea4a6ac3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2NWY5ZTZiNWI3YzVkYTE3YmZhZGQwODk5MGY5Yjk5MWM3MWVjYjUyNmY3NTg1OGVlODBiZWVhNGE2YWMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2NWY5ZTZiNWI3YzVkYTE3YmZhZGQwODk5MGY5Yjk5MWM3MWVjYjUyNmY3NTg1OGVlODBiZWVhNGE2YWMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyMjNiMDEwZWU0ZDdiOTM3NGM0NTc0ZWFhNzRhNjgyYjZjOTk2MmI3NWU4NWZlZDEzN2I5YWJlOGNjMjlhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MwYzA2MDQzNDYwYzg0ZmI0MTI1YTFhNGUzZGZlMjZkODA0MDdjOTNhZTU0NTgzZjNlOTRmNzA4NWRiMmE5NCJ9"
         }
       ]
     },
@@ -25,7 +25,7 @@
           "version": "repo-lines-v1:sha256:6928a5cc6c9c181fd62bb4a3cb49ef1917c15d18431534532e8aa4a64e50d681:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkyOGE1Y2M2YzljMTgxZmQ2MmJiNGEzY2I0OWVmMTkxN2MxNWQxODQzMTUzNDUzMmU4YWE0YTY0ZTUwZDY4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkyOGE1Y2M2YzljMTgxZmQ2MmJiNGEzY2I0OWVmMTkxN2MxNWQxODQzMTUzNDUzMmU4YWE0YTY0ZTUwZDY4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNlYzBhYzRjOWY0MjBmNzFjNGFiZDFlMzZhNzdmNzZkMTg5ZDVjNDc2NDlhYWViNzI0MmFkYzM0OWI0OTQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVjMTY4MmI5YzBiMGRjMjRjZDRlNjY3ZmMwNDExNjEyOGRhYzIwNDQ0NmMyOGFiZmIzNDA1NDM4MDJlODZmMSJ9"
         },
         {
-          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L31-L31",
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L33-L33",
           "version": "repo-lines-v1:sha256:e26cc6b6fbe806cd81069acdc60ff9a6c394579a5e32f0651d2d8468e8930b88:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI2Y2M2YjZmYmU4MDZjZDgxMDY5YWNkYzYwZmY5YTZjMzk0NTc5YTVlMzJmMDY1MWQyZDg0NjhlODkzMGI4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI2Y2M2YjZmYmU4MDZjZDgxMDY5YWNkYzYwZmY5YTZjMzk0NTc5YTVlMzJmMDY1MWQyZDg0NjhlODkzMGI4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMwMjdlMGY1OGNlMDg5OTU4NGQyOGYzMTNiYjRjYTgzZDk2Mzg4MDE2YWQ3MDA0MjlmMDlkZGFhNzZlMzNkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVhYzk2ZjY2YWViZGZlOWVlMjRiN2QxMzcwMmNiNzNmYmNjOGVjMWI2MGE5NmZkMmY4NDNhMzJlMzRkMGY0MCJ9"
         }
       ]
@@ -35,7 +35,7 @@
       "statement": "Sem ação de clique, o clique comum do botão é enviado ao soltar.",
       "evidence": [
         {
-          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L120-L130",
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L121-L131",
           "version": "repo-lines-v1:sha256:7ee8798c930f7a9fdba05e9fb5f94ec44fc4ceb157895f05c856cd96e4c1fd72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNDEyMzRjNDMxODcxMzQ2MDNlZTVhYjdkMGVjZTJjM2QwN2RmZDU5NTJjNzU4NGU3YzhmMzI4MDlmZGI0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZTE2NzcyNzhhYzBkNDk3YmMxN2JjMzFlOGY5YzdkMzllZTJmZGNmMmQ3Nzc2N2EyOTBkNWU3NWM1MDYwNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzE4ZGQ5ZmE4YjA0MjRiODJhNDMzNmMxN2E2ZjRiOGIyNTFmMWE5NDQ3ZGQ1YWIxNzExMzg1ZGQ3M2FlZDMifQ"
         },
         {
@@ -46,11 +46,11 @@
     },
     {
       "id": "claim_e43226ad0a914815990ab5873768efc7",
-      "statement": "O arraste dispara com 40 pontos, uma vez, e volta a valer após uma pausa de mais de 0,25 segundo.",
+      "statement": "Na sensibilidade 1, o arraste dispara com 40 pontos, uma vez, e volta a valer após uma pausa de mais de 0,25 segundo.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L25-L40",
-          "version": "repo-lines-v1:sha256:81ead50d2d193f0dfbe0da338923312b0434ab586bf50f0f98cb7fdff11f2d4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzM2I4MzhkNTMwOWU5MDM4OWUxN2Y3NzkzNzYxM2UxYTEwMjdhMzI2MGUzNTI3NGRlODExNGY2ZmNlZjE5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NmQxMWJhMjg5ODcyYzU1OTE1MjZiMGQ4OGQ2ZmYyZWYyOGFhNTM4NmFjNDU2NjgyZWY0ODEwNGNhYjRmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZjliNzI3ZGIwMWMxNmI2M2M3YTNjYmUyZGYxMDIwZjRmYWUxMjYxZTBmZmQ4NWE0MTI2YjM1NzQxODcyMDQifQ"
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L29-L44",
+          "version": "repo-lines-v1:sha256:f06f8d5cd65af86beaeb6d3c860d0a8470360d893f204c24f8350c3f12d768b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzM2I4MzhkNTMwOWU5MDM4OWUxN2Y3NzkzNzYxM2UxYTEwMjdhMzI2MGUzNTI3NGRlODExNGY2ZmNlZjE5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NmQxMWJhMjg5ODcyYzU1OTE1MjZiMGQ4OGQ2ZmYyZWYyOGFhNTM4NmFjNDU2NjgyZWY0ODEwNGNhYjRmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZjliNzI3ZGIwMWMxNmI2M2M3YTNjYmUyZGYxMDIwZjRmYWUxMjYxZTBmZmQ4NWE0MTI2YjM1NzQxODcyMDQifQ"
         },
         {
           "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L4-L7",
@@ -63,7 +63,7 @@
       "statement": "Um eixo precisa ter pelo menos 1,5 vez o outro.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L42-L46",
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L46-L50",
           "version": "repo-lines-v1:sha256:9b43dfb214fa4f2f87a4725c35013c03c76e1f66988e2e05cec47015c3441c5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxODUyOTI1ODMzZjZkZjBhYWM4NmQ2NGNlMTY4NWEyOGQ4MDAwZTQ2OTg1OWQyYTJkOWEzMjcwZWYwMTAzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc2ZDExYmEyODk4NzJjNTU5MTUyNmIwZDg4ZDZmZjJlZjI4YWE1Mzg2YWM0NTY2ODJlZjQ4MTA0Y2FiNGZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
         }
       ]
@@ -73,12 +73,12 @@
       "statement": "Soltar o botão com até 4 pontos de movimento em menos de 0,5 segundo é um clique.",
       "evidence": [
         {
-          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L120-L130",
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L121-L131",
           "version": "repo-lines-v1:sha256:7ee8798c930f7a9fdba05e9fb5f94ec44fc4ceb157895f05c856cd96e4c1fd72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNDEyMzRjNDMxODcxMzQ2MDNlZTVhYjdkMGVjZTJjM2QwN2RmZDU5NTJjNzU4NGU3YzhmMzI4MDlmZGI0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZTE2NzcyNzhhYzBkNDk3YmMxN2JjMzFlOGY5YzdkMzllZTJmZGNmMmQ3Nzc2N2EyOTBkNWU3NWM1MDYwNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzE4ZGQ5ZmE4YjA0MjRiODJhNDMzNmMxN2E2ZjRiOGIyNTFmMWE5NDQ3ZGQ1YWIxNzExMzg1ZGQ3M2FlZDMifQ"
         },
         {
-          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L18-L18",
-          "version": "repo-lines-v1:sha256:75ebdbdd031613c68a3dd71fd2eae55a8b7b39843c931c2c7fd249c2f638b6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNiMWQwYmM1MDMzMWMyYzQ4NzkxYjdiOGVmMjFiYTgwY2YzM2ZhNjNjYjUxMTE1MjI1ODE2YjAyMjc3YmZhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk0MjIwZTFhZWQzNGM4OWU4ZWZiNDA3NWUxMmE1NDNhOTJmNzNhYzNhNDJmNGUyNWYwYmYyMjJiMDMyNjkwMCJ9"
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L22-L22",
+          "version": "repo-lines-v1:sha256:75ebdbdd031613c68a3dd71fd2eae55a8b7b39843c931c2c7fd249c2f638b6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM5Y2E4NWNmNGZiYmQ3NmEzYTEzYTg4MjVmN2Y3Yzc0NDg1YjFlZGM0YTVjNTM1OWYzZDE2YzBjNmQyZGZlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk0MjIwZTFhZWQzNGM4OWU4ZWZiNDA3NWUxMmE1NDNhOTJmNzNhYzNhNDJmNGUyNWYwYmYyMjJiMDMyNjkwMCJ9"
         }
       ]
     },
@@ -87,7 +87,7 @@
       "statement": "O guia aparece após 0,25 segundo se nada disparou.",
       "evidence": [
         {
-          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L107-L118",
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L108-L119",
           "version": "repo-lines-v1:sha256:f4d43cb04b84112f7f7a857e02c95d562cba4feeededbf731b3b75625e6d84b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYzI2NTMwYjFiYjU5ODM1MzU2ODFhNDA4MTc1MzkxNzI4M2YzMGM1NzhiZTcyY2FhMjgwYzQ1MWQ4YTA5NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YzQ2NTdkZTgyZWNkZTZmZTA0NDY1ZTE0N2YwZDUxYTViMmM3NmY4MmQ4MDRjZDU3NTUyMTA0Y2YzY2RjNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyM2RjZmQ0MWQwNjZjNjJmNDAzMmUxYjU3OTU4MjEyZjRhNjgzN2EwZDEzNjUxZTYyYmIyN2JiZTVkYmYyOTUifQ"
         },
         {
@@ -125,7 +125,7 @@
           "version": "repo-lines-v1:sha256:f3de2af8c76e10c8ff7d5fb43b25375be7769efc223c5683cd32b94eb12fe1c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNkZGJmMjA2OGZhMWU4OTY5MDc1MzVkOTE1NTViNjJkNGY2Yjc0N2Y4YjdhZDQxOWE1N2Q1OTczYmRhODlhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiYjYxMDI5MzJjODZjYjFmYjY4Yjg1ZTEyNGIwY2VmMzE1NmJlNjc0Mjk2MzQwMzk3MDJlNTczYjJlY2Y1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0MzVmMGVmODk2MWIwZWZhM2Q2ZWU1ZTJhYWU4YTc3MGM1MTc2NDc2MmI4OGUzNDJhZjI3NzhkMDBjNWEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRhOTRiMjFhZDBlYzVhZjlkNmU4NTI3YjdiZTMxNDgzNWJjNGNkNmI5NDQ3YmY0OTY4MTgyMzQzOGIzMDA0OSJ9"
         },
         {
-          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L65-L70",
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L66-L71",
           "version": "repo-lines-v1:sha256:39548b7cee351a11af84f48d46b1b6a166d923c9b0f97ebfe9df2bdd80f48664:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y5MzY1YTVlYzBiMTMyM2FjZDg1ZGMwMWZiMzc3MTQ4NDJmODA4OGNkMzAxMGI3OTFkZmZkMzI0MWI1MDI3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgwNTU1MjI3YjE0YzVmYTBhNDQ1MDU2OGYzZTQ3ZGY3MDEwODU2MWVkNTg2MzdlNmI4OWRkNzlmZWE4YTc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM0NTNiM2JjNDkyOWZlMDY2YTRkOWJjNjliYjY4OTBlYjA3YTkxODM4ZWVkNjA0YWY1ZjE3ODE0MGI0OTI4MCJ9"
         }
       ]
@@ -153,24 +153,60 @@
       "statement": "O preset do MX Master 3S usa só o botão 5, com Mission Control no clique.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L42-L47",
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L46-L51",
           "version": "repo-lines-v1:sha256:76a151c614d1bd2c05382863e150dd1621a6064303cd7777f5379b198b3bb703:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU2ZGJjNjE0N2MxMzNmNjk2NzI4ODkwNmNmOGNkNjk4NDQxZmE1MDliYzBkZTE5MDY3MmJiNTc0YzMyOWZmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM5YzQwNzgyNWM2YWE4YWQzYjExMzRhODU0Mjg1ZDMzZjVkNDY2ZjM4ZGQzZDVjY2JmMDQ2NWYwODU5M2ZmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE2MzBlY2M3NTkyYmIyNWNjMzQ3ZDRjMGQzZjAxOTUyODI0YmYxN2ViYmZiNzc5MTAyOTFlNThmYmZkMmZhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY0ZGFjZTYwY2JjMzRlOTExOGNiZTEzYTFiMmE4NDcxMGMxNzg5ZjJjNjZhODM1YWMwODY3MzUzNGIzNzU4NSJ9"
         }
       ]
     },
     {
       "id": "claim_ae106d8a85794253b5f18e302d3d3734",
-      "statement": "Trocar de preset mantém o recurso ligado ou desligado e o uso da tecla.",
+      "statement": "Trocar de preset mantém o recurso ligado ou desligado, o uso da tecla, as exceções e a sensibilidade.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L49-L54",
-          "version": "repo-lines-v1:sha256:cde4c09df8d05d805b43bafe2e69932483b996dc0bddca4bb14e9c543ca64401:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFjZWFlNzkzZmE1YmIzNTEwMmY0YjAzODdjZDE5ODhjZDY2YmYwMGRjYmJlOGNjZGM0YzJjNjIzZjYzZmM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkYTlmYzkwYTAzNWU4Y2ViMGRjYjFiZmZlNGFlNDgwNWE3MWUzOTBjZWNlNzYxNTA3YTViMWQ1M2Q3ZTI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZkYTIyMWE0ODNiOTExM2M4YWQyNjExMGM1YjI3YTYyMTg2NzczZWQ1ODM5NmQ4ODQ5MzAyNDhjYmMwZmEzOSJ9"
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L53-L60",
+          "version": "repo-lines-v1:sha256:78b8af25ea70f2ece72dde800b42b830a9d4b6c68c08291ce746e3b8f39a45b7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFjZWFlNzkzZmE1YmIzNTEwMmY0YjAzODdjZDE5ODhjZDY2YmYwMGRjYmJlOGNjZGM0YzJjNjIzZjYzZmM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkYTlmYzkwYTAzNWU4Y2ViMGRjYjFiZmZlNGFlNDgwNWE3MWUzOTBjZWNlNzYxNTA3YTViMWQ1M2Q3ZTI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRkZGZjODg1YWE3MGE3YjZkNjRkMGVkNzUwYTI0N2VkMzI1NGM1N2E2NTViZmRiNzcyYzJkMzQzMzc1N2IzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c1c529294ca4f01a69598d5ea4399e6",
+      "statement": "Com um app da lista de exceções na frente, nem os botões nem a tecla iniciam gestos de mouse.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BInput.swift#L63-L66",
+          "version": "repo-lines-v1:sha256:826232fa70414c044a8efccf8a41a1126f99464e119e02d6668bca4a64098fc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkzMGJjNGEzMDk5NzdmMjdmOTYyMzljZWU0YjFlNjAxOWZhODM1MWUxY2I4N2M0YTkyMzBkNzg4ZWVhZjE5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIyNDAxMGMwYzEzMGE5ZmRlNTVjYjYwMWU0ZTkzYmJjOTdiYmYxYTE0ODUzYmU4ZDg0NmFiOTc5MTA1NjczMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhNTdjZWIwN2MwY2MzZjhhOGE1MTdlNmYxYzU5ZDYwZGNiYjczNWI4YWMwOTVkNDYxY2U2YTkxNWRjZTIwNyJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L23-L34",
+          "version": "repo-lines-v1:sha256:f003d294a3689d47e804c6acf0566b3a6789f6a1c9921aba4544b23b2082be3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NGMyYjI2ODdkODQ4NmZhYmMxN2U1OGFjOGY2OWZjYjllMmExNzk3MDkzMTE1YTJjNmMxMGU4ZjJjODVlNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMDIwMWVjZjI2NTJiNTk0YWQyZDFiZjMyZTczYWNhNDFlZDg0NGU3Y2U3NDcwN2VlMmUwYTFiZDY1ODhjNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZTkwYzM4YTk2MzFiNDZjNjhjYTQ4OWE1NzY1MDZhMDVkMzk2MDdlMWQ4MGZiNTkxOTljZWYxYmRlMWNlZTYifQ"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L99-L99",
+          "version": "repo-lines-v1:sha256:9b3a911cfac65ce7b74ca12eab08ae9f00f32934984f4eed871efce8d3ebf078:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzYTkxMWNmYWM2NWNlN2I3NGNhMTJlYWIwOGFlOWYwMGYzMjkzNDk4NGY0ZWVkODcxZWZjZThkM2ViZjA3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzYTkxMWNmYWM2NWNlN2I3NGNhMTJlYWIwOGFlOWYwMGYzMjkzNDk4NGY0ZWVkODcxZWZjZThkM2ViZjA3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU2MmE1NmFlNjY0ZjRjY2I1NWY3OWIzYmMxMjlkOWUyZWUwODE5NWIwYzgzN2E2NThmNDdhYjcwMGViZTIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgyMWEyOTVjMzMzZTcxNjc5YjA3YjI5YjE2YjE1YzNiMGQ4NGZhZjBiN2U5MzU0OGYxYzI3Zjk0M2NhZjE5NCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L62-L64",
+          "version": "repo-lines-v1:sha256:d16885c0df82ab6157124764d788881a72a374807bb470f2844b8c93bb053a92:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRiNGZiODlhYWE1OTBkNDk3YjZmMDliNDk5YzBhZWViMjQwM2NjMzEwNjVmYWNkNGQ2MmY1NzkzYjg1MGY3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ5NjlkYzFmNjc3NTU0ZTI2NjZhNDlmYWFmNDc3ZmQwMWYwZjVjNTJiNzIzYjhlYTZiODJiOTM4NzAzZTY0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZkYTIyMWE0ODNiOTExM2M4YWQyNjExMGM1YjI3YTYyMTg2NzczZWQ1ODM5NmQ4ODQ5MzAyNDhjYmMwZmEzOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39ebb3f164d74e37b88ecb7d5481a1e1",
+      "statement": "A sensibilidade divide a distância do arraste, e os Ajustes oferecem de 0,5 a 2.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Settings/MouseEditor.swift#L86-L86",
+          "version": "repo-lines-v1:sha256:04077019b5c7e6ccde58f2e4df21f74e0886ae63ca782c07967e0da57d1cb5f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQwNzcwMTliNWM3ZTZjY2RlNThmMmU0ZGYyMWY3NGUwODg2YWU2M2NhNzgyYzA3OTY3ZTBkYTU3ZDFjYjVmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQwNzcwMTliNWM3ZTZjY2RlNThmMmU0ZGYyMWY3NGUwODg2YWU2M2NhNzgyYzA3OTY3ZTBkYTU3ZDFjYjVmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRhZWY3ODA0Zjg4Yjg4ZmNhMTM5OWE4NmMzM2FhYWIxMWVmYWIxZDZiYzlhYWQwYzQxMWVmYWZmNmYzNzliMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYwNDAyYjBhZDkwNDUxZjZmZDYzMWYwY2EyNDcyYzQzN2IyMWZhZDQ3NzZmNTk3ZTIwMzU5ZTUzNGZlNDNlZiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L17-L20",
+          "version": "repo-lines-v1:sha256:89f508028a7887fd68da1147ecf1d62f9af74d71eb3ac342fa03b5c0c914401a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzMzI3ZjQxOTI1Mzc4NTI3OTRlYWEzNTEwNGRhZDIxZGU1OTY3MzVjZmE5NGE5N2U5YTZlY2Q0MzU5ZDEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNmNjY0YjU0YzgzODM4ODhmZjZjYjExNDg0MjM3ZjI1YWRmNDViNzFlNzcyNjI0MzE1NmJkYmJkODM5Y2NkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDExMjg2MGY1ZTRmZjlkNDRkNGRkODBkODUyY2M2YWIxNWJmYmEzMzkxOWE3ZmUxMzlmMGIxMmJiNzQ1NTI3MyJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T20:55:38.067Z"
+    "at": "2026-12-24T21:19:57.980Z"
   }
 }

@@ -30,18 +30,18 @@
       "completedRunId": "74d673e8-e3f0-4a4a-8154-cb62b33bce1c"
     },
     "/openwiki/concepts/mouse-gestures.md": {
-      "pageVersion": "sha256:2c42b5e97a92f90f312dfc4ae516becc02ac94dfd33bf3b93576138ab8c8a400",
+      "pageVersion": "sha256:5aadf6b609b4c6ba083d73d2726b55f48bc3b312ce6d98c2aec3f87dfada2d6a",
       "completedBy": "claude-code",
-      "completedRunId": "83b96e50-0d77-4826-8e8e-4b2cbb357722",
-      "gitHead": "35e68a67cf8152584832feb4ce8e599d01cf28ca",
-      "sourceFingerprint": "sha256:e9d0891e357d56d4fc34f4048b77e92c5663bc9aa9032a17b434f2eef2b24f10"
+      "completedRunId": "a28fc475-641f-405e-b273-c66ed1f70603",
+      "gitHead": "63196fd068563f2ddcb637f87172542d85200c05",
+      "sourceFingerprint": "sha256:8951ba36325c0087a2fee7f1a7376031028969ba1facb8f99317e9b154ef7f27"
     },
     "/openwiki/concepts/settings.md": {
-      "gitHead": "2f78c23c9b65e381d33a5776fa6b27bab8cc5a2e",
-      "sourceFingerprint": "sha256:307172b3e6299c9aa0b334c7371d618e612136b846cb6ed5f44535b3556081a7",
-      "pageVersion": "sha256:3b7ce6120f64866fe9dfee0a19abfd28b9887f04a7b8e5580350d0ce7c1e460e",
+      "pageVersion": "sha256:5b13a4feb933314d1467b0d792de4581a2b8a0531ba25cbf67c56ac792a44419",
       "completedBy": "claude-code",
-      "completedRunId": "253835a0-ea52-4138-b30f-beb58d2855b4"
+      "completedRunId": "a28fc475-641f-405e-b273-c66ed1f70603",
+      "gitHead": "63196fd068563f2ddcb637f87172542d85200c05",
+      "sourceFingerprint": "sha256:8951ba36325c0087a2fee7f1a7376031028969ba1facb8f99317e9b154ef7f27"
     },
     "/openwiki/concepts/touch-input.md": {
       "gitHead": "2f78c23c9b65e381d33a5776fa6b27bab8cc5a2e",
@@ -58,11 +58,11 @@
       "completedRunId": "8a509c14-4c24-46eb-a2d2-46c6a04792a7"
     },
     "/openwiki/quickstart.md": {
+      "gitHead": "35e68a67cf8152584832feb4ce8e599d01cf28ca",
+      "sourceFingerprint": "sha256:e9d0891e357d56d4fc34f4048b77e92c5663bc9aa9032a17b434f2eef2b24f10",
       "pageVersion": "sha256:578c4b9e74ad923845831738b2af586269606dc134a082affa949cd476449e39",
       "completedBy": "claude-code",
-      "completedRunId": "83b96e50-0d77-4826-8e8e-4b2cbb357722",
-      "gitHead": "35e68a67cf8152584832feb4ce8e599d01cf28ca",
-      "sourceFingerprint": "sha256:e9d0891e357d56d4fc34f4048b77e92c5663bc9aa9032a17b434f2eef2b24f10"
+      "completedRunId": "83b96e50-0d77-4826-8e8e-4b2cbb357722"
     }
   }
 }

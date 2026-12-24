@@ -5,12 +5,16 @@ description: Como segurar um botão ou a tecla e arrastar o mouse executa açõe
 tags: [mouse, gestures, pointer]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T20:55:38.067Z
+    at: 2026-12-24T21:19:57.980Z
 sources:
+  - id: openwiki-source-6cf7ebd1a0eb1e987922e16e
+    resource: repo://Sources/Trackdeck/Session/PadSession%2BInput.swift
   - id: openwiki-source-61f865771912e7b63c194abf
     resource: repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift
   - id: openwiki-source-dea87c4e53b2944e99d57992
     resource: repo://Sources/Trackdeck/Session/PadSession%2BTouch.swift
+  - id: openwiki-source-a9e3acae0dcfd3e781f7fe81
+    resource: repo://Sources/Trackdeck/Settings/MouseEditor.swift
   - id: openwiki-source-7741243a51cb9caae7344565
     resource: repo://Sources/TrackdeckCore/DragEngine.swift
   - id: openwiki-source-7451b8bfb842bbb0f80a8677
@@ -19,7 +23,7 @@ sources:
     resource: repo://Sources/TrackdeckSystem/Input/InputMonitor.swift
   - id: openwiki-source-5e022b258e79b789971b7cd9
     resource: repo://Sources/TrackdeckSystem/Input/MotionOrigin.swift
-generated: { by: "claude-code", at: "2026-12-24T20:55:38.067Z" }
+generated: { by: "claude-code", at: "2026-12-24T21:19:57.980Z" }
 ---
 
 # Gestos com o mouse
@@ -39,17 +43,21 @@ Valem quatro botões, e basta segurar um deles: roda (2), Voltar (3), Avançar (
 | Esquerda e direita | Mesa ao lado |
 | Clique simples | O clique comum do botão, enviado ao soltar |
 
-Arrastar com um desses botões deixa de funcionar nos outros apps, como mover a tela com a roda em programas de desenho. Para devolver o botão, desmarque-o nos Ajustes.
+Arrastar com um desses botões deixa de funcionar nos outros apps, como mover a tela com a roda em programas de desenho. Para devolver o botão, desmarque-o nos Ajustes ou inclua o app nas exceções.
 
 Só os botões 2 a 31 podem ser escolhidos, então os cliques esquerdo e direito nunca são capturados.
 
 ## Preset do MX Master 3S
 
-Usa só o botão 5, e o clique simples abre o Mission Control. Trocar de preset mantém os gestos ligados ou desligados e o uso da tecla.
+Usa só o botão 5, e o clique simples abre o Mission Control. Trocar de preset mantém os gestos ligados ou desligados, o uso da tecla, as exceções e a sensibilidade.
+
+## Apps de exceção
+
+Com um app da lista na frente, o Trackdeck deixa o mouse em paz: os botões chegam ao app e a tecla abre só o painel do trackpad. Vale o app da frente, não o que está sob o ponteiro.
 
 ## Regras do arraste
 
-- A ação dispara com 40 pontos de movimento, uma vez por arraste. Uma pausa de mais de 0,25 segundo permite outro.
+- A ação dispara com 40 pontos de movimento, uma vez por arraste. A sensibilidade nos Ajustes vai de 0,5 a 2 e divide essa distância: de 80 a 20 pontos. Uma pausa de mais de 0,25 segundo permite outro.
 - O lado precisa ser claro: um eixo com pelo menos 1,5 vez o outro. Uma diagonal não dispara nada.
 - Movimento de até 4 pontos conta como tremor. Soltar o botão assim, em menos de 0,5 segundo, é um clique.
 - O guia na tela aparece após 0,25 segundo com o botão pressionado, se nada tiver disparado.
