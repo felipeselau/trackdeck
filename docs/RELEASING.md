@@ -19,6 +19,6 @@ O certificado é autoassinado. Ele não tira o aviso do macOS, mas mantém a mes
 
 ## O que a pessoa vê ao instalar
 
-O app não é notarizado, então o macOS bloqueia a primeira abertura. Ela precisa ir em Ajustes do Sistema > Privacidade e Segurança e clicar em Abrir Mesmo Assim. Diga isso na página de download. Só a conta paga da Apple (US$ 99 por ano) remove esse passo; o caminho está em `scripts/release.sh --help`.
+O app não é notarizado, então o macOS bloqueia a primeira abertura. Ela precisa ir em Ajustes do Sistema > Privacidade e Segurança e clicar em Abrir Mesmo Assim. O texto de `docs/INSTALL.md` explica isso e entra sozinho no rascunho. Só a conta paga da Apple (US$ 99 por ano) remove esse passo; o caminho está em `scripts/release.sh --help`.
 
 O `.dmg` atual é só para Apple Silicon.

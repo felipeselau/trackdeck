@@ -5,8 +5,10 @@ description: Scripts locais, identidade do app, imagens de teste e geração do 
 tags: [build, release, testing]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:19:59.457Z
+    at: 2026-12-24T16:20:24.141Z
 sources:
+  - id: openwiki-source-d46b970f04b7499bf52020a6
+    resource: repo://.github/workflows/pictures.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-076e33a1f88a1c927a772c19
@@ -21,7 +23,7 @@ sources:
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift
   - id: openwiki-source-3549f7fef7fc94afa1c2527b
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotOptions.swift
-generated: { by: "claude-code", at: "2026-12-24T16:19:59.457Z" }
+generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
 ---
 
 # Compilar, testar e lançar
@@ -49,6 +51,8 @@ O app exige macOS 14 ou mais novo.
 
 O modo `--snapshot` gera PNGs em inglês e português, nos visuais claro, escuro e de alto contraste. As opções `-snapshotOnly`, `-snapshotLook` e `-snapshotLanguage` reduzem o conjunto. `-snapshotScale 6` aumenta só as imagens do painel, que saem com 2 pixels por ponto em telas Retina, até 8. Os nomes dos apps seguem o idioma da imagem, não o do Mac.
 
+As janelas de `--snapshot` e `--film` ficam por baixo do papel de parede e não aparecem na tela. O fluxo **Pictures**, iniciado à mão no GitHub, monta o app, gera as imagens lá e as guarda por 7 dias.
+
 ## Gravação do painel
 
 O modo `--film` grava a demonstração do painel a 60 quadros por segundo, em uma pasta para cada idioma e visual claro ou escuro. Cada quadro é um PNG com fundo transparente; sem nada atrás, o vidro sai em cor lisa. `film.json` lista os quadros com o tempo e a posição do dedo: `x` e `y` vão de 0 a 1 a partir do canto inferior esquerdo do trackpad, e `pixelX` e `pixelY` contam do canto superior esquerdo da imagem. Sem dedo, `finger` não aparece.
@@ -57,4 +61,4 @@ O modo `--film` grava a demonstração do painel a 60 quadros por segundo, em um
 
 ## Lançamento
 
-Uma tag `v*` precisa ter o mesmo número da versão em `Resources/Info.plist`. O GitHub testa, assina, monta o `.dmg` e cria um **rascunho**; publicar é um passo manual. Iniciado à mão, sem tag, o fluxo só guarda o `.dmg` por 7 dias. O passo a passo está em `docs/RELEASING.md`.
+Uma tag `v*` precisa ter o mesmo número da versão em `Resources/Info.plist`. O GitHub testa, assina, monta o `.dmg` e cria um **rascunho** com os passos de `docs/INSTALL.md`; publicar é um passo manual. Iniciado à mão, sem tag, o fluxo só guarda o `.dmg` por 7 dias. O passo a passo está em `docs/RELEASING.md`.

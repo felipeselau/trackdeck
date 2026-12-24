@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "runId": "253835a0-ea52-4138-b30f-beb58d2855b4",
+  "runId": "aae7ff38-2d13-4b25-bc1b-0d4194ff0d99",
   "mode": "update",
   "phase": "planning",
-  "startedAt": "2026-12-24T16:20:24.141Z",
+  "startedAt": "2026-12-24T17:13:04.883Z",
   "language": "pt-BR",
   "languageChanged": false,
   "requiredRewritePages": [],
@@ -17,23 +17,23 @@
     "/openwiki/operations/build-and-release.md",
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:d4e002ec696ae7a3828bfae50262ecc9cc02e6d9b60545ffe0660c1712c6dee7",
-  "targetGitHead": "b115a294c9edc30918cfd7f9f91e12c163018dc0",
+  "sourceFingerprint": "sha256:0c2d56bd58d14fa32317c01c6be7f4f29dd759bfb0b02cecc5692d41302579c3",
+  "targetGitHead": "fa903288c40b8c14891bc52480972ae44cf30051",
   "actor": {
     "producerActor": "claude-code",
     "metadataModel": "host-agent/claude"
   },
   "previousLastUpdate": {
-    "updatedAt": "2026-12-24T16:20:23.071Z",
+    "updatedAt": "2026-12-24T17:13:02.240Z",
     "command": "update",
-    "gitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
+    "gitHead": "fa903288c40b8c14891bc52480972ae44cf30051",
     "model": "host-agent/claude",
+    "layoutFingerprint": "d17913b98f83926c1c3fd69faa46fe7c4633cd1c6fdd5931b34f9f1e32fb37d4",
     "status": "complete",
-    "language": "pt-BR",
-    "layoutFingerprint": "10ae101be92e3576d4e88e041aa7f55c732f457df669ea5fb633a9ef65b39b6b"
+    "language": "pt-BR"
   },
-  "baseGitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
-  "beforeContentSnapshot": "2e4733464b07c6b2206e5f117e125ddb8d7094284b68667aaf14db04d7e7732d",
+  "baseGitHead": "fa903288c40b8c14891bc52480972ae44cf30051",
+  "beforeContentSnapshot": "6b295c0100b1be0d189606340784d9857cd6f7b46c910e0d911b5f0861bdfb3f",
   "preparedWiki": {
     "generatedProvenance": [
       {
@@ -86,10 +86,10 @@
       },
       {
         "page": "/openwiki/operations/build-and-release.md",
-        "bodyHash": "1a1c491c1023c422ffd0835b1a6394fb739504b24dc2d5976d263553c792c887",
+        "bodyHash": "10df69f909b88b7c4481c8f4a00fc6578ec610b9262a1b4ae01975221d3f1f7b",
         "generated": {
           "by": "claude-code",
-          "at": "2026-12-24T16:19:59.457Z"
+          "at": "2026-12-24T16:20:24.141Z"
         }
       },
       {
@@ -101,5 +101,18 @@
         }
       }
     ]
+  },
+  "pageLayout": {
+    "paths": [
+      "/openwiki/architecture/overview.md",
+      "/openwiki/concepts/actions.md",
+      "/openwiki/concepts/activation.md",
+      "/openwiki/concepts/gestures.md",
+      "/openwiki/concepts/settings.md",
+      "/openwiki/concepts/touch-input.md",
+      "/openwiki/operations/build-and-release.md",
+      "/openwiki/quickstart.md"
+    ],
+    "forced": false
   }
 }
