@@ -23,9 +23,20 @@ struct IndicatorView: View {
         .padding(Self.margin)
         .environment(\.floatsOverDesktop, true)
         .environment(\.controlActiveState, .key)
-        .accessibilityElement()
-        .accessibilityLabel(live.caption.title)
-        .accessibilityValue(live.caption.value ?? "")
+        .accessibilityHidden(true)
+        .background { IndicatorVoice(live: live) }
+    }
+}
+
+private struct IndicatorVoice: View {
+    let live: PadLive
+
+    var body: some View {
+        let caption = live.caption
+        Color.clear
+            .accessibilityElement()
+            .accessibilityLabel(caption.title)
+            .accessibilityValue(caption.value ?? "")
     }
 }
 
