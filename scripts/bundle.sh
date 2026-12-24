@@ -6,8 +6,8 @@ source identity.env
 app="dist/$APP_NAME.app"
 build=.build-release
 
-swift build -c release --scratch-path "$build" --product Orla
-binary="$(swift build -c release --scratch-path "$build" --show-bin-path)/Orla"
+swift build -c release --scratch-path "$build" --product Trackdeck
+binary="$(swift build -c release --scratch-path "$build" --show-bin-path)/Trackdeck"
 
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"

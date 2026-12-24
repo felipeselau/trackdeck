@@ -1,13 +1,13 @@
 # Interfaces between modules
 
-Types already in `Sources/OrlaCore/{Geometry,Touch,Actions,Layout,Configuration}.swift` are fixed.
+Types already in `Sources/TrackdeckCore/{Geometry,Touch,Actions,Layout,Configuration}.swift` are fixed.
 Do not change them without saying so in your report. The interfaces below are what each owner must
 deliver, with these exact names and signatures, so that all targets compile together.
 
 Coordinates: `PadPoint` is normalised 0...1 with the origin at the BOTTOM LEFT, as the hardware reports.
 `PadSurface` is the physical size in millimetres; use it for every distance or shape comparison.
 
-## OrlaCore, owner: core
+## TrackdeckCore, owner: core
 
 ```swift
 public struct ZoneMap: Sendable {            // the one source of truth for zone geometry; UI draws from it
@@ -83,10 +83,13 @@ public final class ConfigurationStore {
     public static func exportLayout(_ layout: PadLayout) throws -> Data
     public static func importLayout(_ data: Data) throws -> PadLayout   // validates: size, counts, versions, finite numbers
 }
+public enum SettingsMigration {
+    public static func adoptFormerSettings(in support: URL, as folder: String)   // once: copies the settings kept under the former name
+}
 public extension PadLayout { var sensitiveActions: [PadAction] { get } }  // keystroke, text, file, link, shortcut: shown before an import is accepted
 ```
 
-## OrlaSystem, owner: system
+## TrackdeckSystem, owner: system
 
 ```swift
 @MainActor public protocol TouchSource: AnyObject {
@@ -127,7 +130,7 @@ public extension PadLayout { var sensitiveActions: [PadAction] { get } }  // key
 @MainActor public final class FrontmostApp { public init(); public var bundleID: String? { get }; public var onChange: ((String?) -> Void)? }
 ```
 
-## Orla (app), owner: interface
+## Trackdeck (app), owner: interface
 
 `PadSession` wires the pieces: activation, touch source, engine, recogniser, runner, haptics and HUD.
 All user-visible text lives in this target. Keys are English, translated in `Resources/pt-BR.lproj/Localizable.strings`.

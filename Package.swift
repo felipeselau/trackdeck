@@ -2,16 +2,16 @@
 import PackageDescription
 
 let package = Package(
-    name: "Orla",
+    name: "Trackdeck",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "Orla", targets: ["Orla"])],
+    products: [.executable(name: "Trackdeck", targets: ["Trackdeck"])],
     targets: [
-        .target(name: "OrlaCore"),
-        .target(name: "OrlaSystem", dependencies: ["OrlaCore"]),
-        .executableTarget(name: "Orla", dependencies: ["OrlaCore", "OrlaSystem"]),
-        .testTarget(name: "OrlaCoreTests", dependencies: ["OrlaCore"]),
-        .testTarget(name: "OrlaSystemTests", dependencies: ["OrlaSystem"]),
-        .testTarget(name: "OrlaTests", dependencies: ["Orla", "OrlaCore", "OrlaSystem"]),
+        .target(name: "TrackdeckCore"),
+        .target(name: "TrackdeckSystem", dependencies: ["TrackdeckCore"]),
+        .executableTarget(name: "Trackdeck", dependencies: ["TrackdeckCore", "TrackdeckSystem"]),
+        .testTarget(name: "TrackdeckCoreTests", dependencies: ["TrackdeckCore"]),
+        .testTarget(name: "TrackdeckSystemTests", dependencies: ["TrackdeckSystem"]),
+        .testTarget(name: "TrackdeckTests", dependencies: ["Trackdeck", "TrackdeckCore", "TrackdeckSystem"]),
     ],
     swiftLanguageModes: [.v5]
 )

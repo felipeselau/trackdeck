@@ -12,7 +12,7 @@ SwiftUI, AppKit where needed, Swift Package Manager. SwiftUI is the user's choic
 
 ## Users
 
-Felipe first, for personal use on a MacBook Air. Later (inferred): Mac owners who already customise their machine and work with one hand on the trackpad.
+The owner first, for personal use on a MacBook Air. Later (inferred): Mac owners who already customise their machine and work with one hand on the trackpad.
 
 ## Purpose
 
@@ -25,10 +25,10 @@ Edge sliders, 1 to 8 buttons, taught one-stroke shapes, on-screen indicator, a l
 ## Constraints
 
 - Needs Accessibility permission. No other permission. No network access, no account.
-- Uses a private framework to read touches, so it is sold directly and not on the Mac App Store.
+- Uses a private framework to read touches, so it is distributed directly and not on the Mac App Store.
 - Interface in English and Brazilian Portuguese.
 - Own name, look, words and code. The reference product is ZincWolf Trackpad; its brand is not to be imitated.
 
 ## Assumptions
 
-Name "Orla" (Portuguese for edge or shore) is provisional. Audience beyond Felipe is inferred.
+The name Trackdeck is decided: trackpad plus deck, as in a control desk. Audience beyond the owner is inferred.
