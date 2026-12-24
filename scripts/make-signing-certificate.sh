@@ -32,6 +32,14 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 7300 -config "$work/openssl.cnf"
 openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -out "$out/signing.p12" -passout "pass:$password"
 base64 < "$out/signing.p12" | tr -d '\n' > "$out/SIGNING_CERTIFICATE.txt"
 printf '%s' "$password" > "$out/SIGNING_PASSWORD.txt"
-echo "Created in $out. Keep a backup and never commit it. Then, inside the repository:"
-echo "  gh secret set SIGNING_CERTIFICATE < \"$out/SIGNING_CERTIFICATE.txt\""
-echo "  gh secret set SIGNING_PASSWORD < \"$out/SIGNING_PASSWORD.txt\""
+echo "Created in $out. Keep a backup and never commit it."
+
+cd "$repo"
+if gh secret set SIGNING_CERTIFICATE < "$out/SIGNING_CERTIFICATE.txt" && gh secret set SIGNING_PASSWORD < "$out/SIGNING_PASSWORD.txt"; then
+    echo "Both secrets are saved in the GitHub repository."
+else
+    echo "The secrets were not saved. After signing in with gh, run inside the repository:" >&2
+    echo "  gh secret set SIGNING_CERTIFICATE < \"$out/SIGNING_CERTIFICATE.txt\"" >&2
+    echo "  gh secret set SIGNING_PASSWORD < \"$out/SIGNING_PASSWORD.txt\"" >&2
+    exit 1
+fi

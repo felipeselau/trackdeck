@@ -4,13 +4,11 @@ Um push de tag `v0.1.0` testa, assina, monta o `.dmg` e cria um rascunho de rele
 
 ## Uma vez só
 
-1. Crie o certificado em uma pasta fora do repositório e guarde uma cópia segura:
+Crie o certificado em uma pasta fora do repositório e guarde uma cópia segura. O script também salva os dois segredos no GitHub:
 
-   ```bash
-   scripts/make-signing-certificate.sh ~/signing-trackpad
-   ```
-
-2. Rode os dois comandos `gh secret set` que ele mostra.
+```bash
+scripts/make-signing-certificate.sh ~/signing-trackpad
+```
 
 O certificado é autoassinado. Ele não tira o aviso do macOS, mas mantém a mesma identidade em todas as versões. Sem isso, o macOS trata cada versão como um app novo e pede a permissão de Acessibilidade outra vez. Se perder o certificado, todos terão de permitir de novo.
 
