@@ -2,8 +2,8 @@
 
 The app's own `DESIGN.md` is the source ("A control desk on your trackpad", Liquid Glass). When it changes, update this file and calibrate again.
 
-- Backdrop, light: sky #EAF7FA to #CFEBF0, with soft sheets #D3F1EC, #C4F0DD, #E6F6CF. Dark: #0B2B38 to #0C2027, with #134E54, #176B66, #3C7A5C. One appearance for the whole film.
-- Ink #10242B on light, #F2FAFB on dark. Icon teal #12A594 and amber #FFB21E belong to the icon only.
+- Backdrop, light: sky #F0F6FE to #D5E5FA, with soft sheets #D6E6FB, #C3DAFA, #DDE6FF. Dark: #0C1B3C to #0A1328, with #16356E, #1D4796, #3A6CC8. One appearance for the whole film.
+- Ink #10242B on light, #F2FAFB on dark. Icon navy #122C66 and blue #0A74FF belong to the icon only.
 - The accent colour comes from the capture. It means live, chosen or done. Never add another accent for decoration.
 - The clips have flat glass on purpose. Glass exists only inside the captures. Do not imitate it with CSS blur.
 - System font only (SF Pro). Weights 400 and 600. At most two sizes in a scene.
