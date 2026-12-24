@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6de1bff42956595cb527c725316908f360e4a89d38d9b92165d388f65283eda7",
+  "pageVersion": "sha256:1d29f9b318fda505693087c30f2539f21c39aa998b0feb4b541a2d9289ab185a",
   "claims": [
     {
       "id": "claim_52e9ea72047c46688ed862b67e62de20",
@@ -91,12 +91,12 @@
       "statement": "Parar o monitor ou interromper um event tap solta o ponteiro.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L174-L178",
-          "version": "repo-lines-v1:sha256:fbf2806541811d45cc11b344441faaa99a348a34ce5f9d8f893fff45f069dee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4MDhjZGUzYjllZjQ2MzY1NzI4Y2RmMjA4YzhkNDMxOWE4MTczNzhlZWM3NTc2OWVhYWFmN2NjN2VkMTIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlhZWM4MWYxODMxMzMxMjZkYWQzMjBlZWZhNWQ3YWNiYjRkOWJkMzNmYTc3OGEzMmIyNDY3NjlhMzcwMzEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyMjU0MWM2ZmEwYzAwZjU4NGI0Mjc2NWM3MWIyNmQyNzNkYzhmNWZmMDQ0ZjZkMmU0ZTU0MjdkNDQ2NTgyOCJ9"
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L113-L115",
+          "version": "repo-lines-v1:sha256:3c7376cc6ccbbb9a7fdd262284eeac6c32f4ea757ec2293a061823d9dfb2277e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjZTFkNTRhNjY5N2NhN2EzYTk4Y2QxNWMwMjZkYjJmMzUzZTkzMTA3MThkZWM2YThkMDczMmYzN2ZhMjQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg5YjNkNzE1YTJmZWRjYjQ4OTc5M2ZhOTM5ZjFiZTkzNWY5MzA0MTM3NTJmZmU0YmNiNTkzZGQ4NjY0OWViOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQwMDAwYTg5OTViMDAyNzBkYTJmZjBmZTUyNDUxMDFmYjM0NTMyMTViNjc5OWM4M2QxNDQ4ZGNhM2QzODY5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFlNmFhZjZlYzY0NjQ5Y2MwZDcwODM0YmJmMzUzMTg4MTc4ZmNhMDUzNmRjNTNhNTg0ZWRkMmRhNWFiMmQwOSJ9"
         },
         {
-          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L99-L100",
-          "version": "repo-lines-v1:sha256:5f1d249cb11a109911cb8f72a4e720521e4b1b29af40d5e9933a2fdbcbe5c62c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjZTFkNTRhNjY5N2NhN2EzYTk4Y2QxNWMwMjZkYjJmMzUzZTkzMTA3MThkZWM2YThkMDczMmYzN2ZhMjQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdmMTA3YWM5ZmViYjc2ZTllMzk1ODYzODBkMjU2NjhkYmEzODQwYTQ5NWZiOTljYmRhMzhhY2QzZTZjMmRhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAxZDA2NzU1Yjg1MWY2Njc2ZmY4NTg1ZWI0MzAxZmY4YzUyZTNhZGFhNmM5OWE5MTE1ODk5NTExZjVlYjAzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFlNmFhZjZlYzY0NjQ5Y2MwZDcwODM0YmJmMzUzMTg4MTc4ZmNhMDUzNmRjNTNhNTg0ZWRkMmRhNWFiMmQwOSJ9"
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L226-L231",
+          "version": "repo-lines-v1:sha256:27b49aca29133f050941226a5672c3232949993775af28284d456518d6c641cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4MDhjZGUzYjllZjQ2MzY1NzI4Y2RmMjA4YzhkNDMxOWE4MTczNzhlZWM3NTc2OWVhYWFmN2NjN2VkMTIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYxNjRkNjI1YjI5ODAzNzgzZTc0OGJkNzFlMGY1MThjYzRkYTRkYzI1M2E1Y2MzZmRiNDFhZTQyZjczOGRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyMjU0MWM2ZmEwYzAwZjU4NGI0Mjc2NWM3MWIyNmQyNzNkYzhmNWZmMDQ0ZjZkMmU0ZTU0MjdkNDQ2NTgyOCJ9"
         }
       ]
     },
@@ -115,7 +115,7 @@
       "statement": "Cliques que passam com o painel aberto perdem os modificadores de ativação.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L131-L134",
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L153-L156",
           "version": "repo-lines-v1:sha256:a68c8a5036bb9f06dcc8fd90af989be6d6e5989af639f98e88683fc76193f68f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiNzcxYmE1ODhmYTlmMThkNjljMmQ2ZTA1YmQ0YzA4MzVjYmZjMWVlYThiYmZlNTdiNzUwODc4YWEwMWVjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MzNmE5MmQwZDg4YjY3Y2UzNGYyODBlOGZlZTgyY2ZmZjJmMGM0NWQzYzJhNzI0YmY1M2U2N2FhNzk4OWZlMyJ9"
         }
       ]
@@ -129,10 +129,20 @@
           "version": "repo-lines-v1:sha256:4ac99d50bf8e3e861f166b97c9fda55b4a2d53cd8242fbadf862fd48fea0da5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjOTlkNTBiZjhlM2U4NjFmMTY2Yjk3YzlmZGE1NWI0YTJkNTNjZDgyNDJmYmFkZjg2MmZkNDhmZWEwZGE1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjOTlkNTBiZjhlM2U4NjFmMTY2Yjk3YzlmZGE1NWI0YTJkNTNjZDgyNDJmYmFkZjg2MmZkNDhmZWEwZGE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU1ZjNkODM4N2ZkYTE3NDAwMjY4Y2ZlYTYzMDFjNmQxODUzNDQxNmMzZTg0NTA2OWE3MjI2ZTE2NGUyYWZlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI3ODBhNzE1MmVjM2FlYmM3MDdlN2U4NDAyMDEwODJjZmUxMTdhMGY3NGUyYzdjZGY1M2VlNGY3Y2NiY2RmYSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_564b529d155046c6b6fa7c4e9f10ee44",
+      "statement": "O ponteiro também fica parado durante um arraste com o mouse.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L64-L82",
+          "version": "repo-lines-v1:sha256:85c4f687e2b9502c0329c0a283eb308d08638a4a1357eebd582f75790150b51a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmOTM2NWE1ZWMwYjEzMjNhY2Q4NWRjMDFmYjM3NzE0ODQyZjgwODhjZDMwMTBiNzkxZGZmZDMyNDFiNTAyNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDU1NTIyN2IxNGM1ZmEwYTQ0NTA1NjhmM2U0N2RmNzAxMDg1NjFlZDU4NjM3ZTZiODlkZDc5ZmVhOGE3NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNjdlOGRhNTk3Y2RhZTczNGE0ZDU2YzNiNGQ4NjBjNTkzZjk2Njg3NGMzZTZhMDUyYWE0NDhkMjI4NGJkYjMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T16:09:17.457Z"
+    "at": "2026-12-24T16:20:24.141Z"
   }
 }

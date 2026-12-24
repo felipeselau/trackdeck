@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8a0628ef465ccb469596ee19ea953d4b9c5e6a76e478fe3cba6758d23d9818a2",
+  "claims": [
+    {
+      "id": "claim_bfbb1833750f40039d0b2da280b373af",
+      "statement": "O preset inicial usa o botão 5, com Mission Control para cima e no clique, janelas do app para baixo e mesas para os lados.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L15-L25",
+          "version": "repo-lines-v1:sha256:d3f492ea9c2f919e7bc95afb1035c8c733238de79e06cd050865345639bf1fc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMDljZmJhY2VlYjVhOWUxNDhhN2QxMDkzNTIzZDljZmJlZmI5M2QyNGU5YTEyOTNkMGQ1YTA1ZmFiNmYwMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYzY3ZWI5MWYxYzY0NDY3MjU4MDkzMjZlNjc0NjM3OWFlZTJlMTc0ZWFlYzk5MmJlNTZmMDYwYTgzZDExMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZWMwYWM0YzlmNDIwZjcxYzRhYmQxZTM2YTc3Zjc2ZDE4OWQ1YzQ3NjQ5YWFlYjcyNDJhZGMzNDliNDk0NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYjFkMGJjNTAzMzFjMmM0ODc5MWI3YjhlZjIxYmE4MGNmMzNmYTYzY2I1MTExNTIyNTgxNmIwMjI3N2JmYTUifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L41-L41",
+          "version": "repo-lines-v1:sha256:664c11215b564f7195e77c960caae38398d5e542d77009df9497edb26e482392:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY0YzExMjE1YjU2NGY3MTk1ZTc3Yzk2MGNhYWUzODM5OGQ1ZTU0MmQ3NzAwOWRmOTQ5N2VkYjI2ZTQ4MjM5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY0YzExMjE1YjU2NGY3MTk1ZTc3Yzk2MGNhYWUzODM5OGQ1ZTU0MmQ3NzAwOWRmOTQ5N2VkYjI2ZTQ4MjM5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc2MDY3ZjhkMGY1NDU5YWFlYzA4OWE1MjI1YzBkZTU0Yjg2YjQwNWZmZjM4MWMyN2I1MTdkMzRlY2MwOGMxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZkYTIyMWE0ODNiOTExM2M4YWQyNjExMGM1YjI3YTYyMTg2NzczZWQ1ODM5NmQ4ODQ5MzAyNDhjYmMwZmEzOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae5e1d5288ea40a2b854d83a1ec3a0be",
+      "statement": "Só os botões 2 a 31 são aceitos.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L16-L16",
+          "version": "repo-lines-v1:sha256:c2af2fa60eabf5ea0d63107356c9c650e6ed8373b175df5fba2486e8bf6b8454:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJhZjJmYTYwZWFiZjVlYTBkNjMxMDczNTZjOWM2NTBlNmVkODM3M2IxNzVkZjVmYmEyNDg2ZThiZjZiODQ1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJhZjJmYTYwZWFiZjVlYTBkNjMxMDczNTZjOWM2NTBlNmVkODM3M2IxNzVkZjVmYmEyNDg2ZThiZjZiODQ1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc5ODc5YzA3YTdjZjFmZjZkZDc0ZTc5OTQwMzQ4MDI0YzViMGNhY2UzNTJkNGUwZGI4MDdhMzQyZDI0YWU4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZmMWE5MWU4YzViMmMxNmMwNmUyM2U0OGM3Mzg3MDEyMzU0OWNkMzk4YmJjYTMzOTBlZDhkOGJlM2NjNmQ1MyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L32-L32",
+          "version": "repo-lines-v1:sha256:d1f89bd15859d3f249138f5fd050b81d20cc229e6452501e07d6b09235405ae8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFmODliZDE1ODU5ZDNmMjQ5MTM4ZjVmZDA1MGI4MWQyMGNjMjI5ZTY0NTI1MDFlMDdkNmIwOTIzNTQwNWFlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFmODliZDE1ODU5ZDNmMjQ5MTM4ZjVmZDA1MGI4MWQyMGNjMjI5ZTY0NTI1MDFlMDdkNmIwOTIzNTQwNWFlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMwMjdlMGY1OGNlMDg5OTU4NGQyOGYzMTNiYjRjYTgzZDk2Mzg4MDE2YWQ3MDA0MjlmMDlkZGFhNzZlMzNkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVhYzk2ZjY2YWViZGZlOWVlMjRiN2QxMzcwMmNiNzNmYmNjOGVjMWI2MGE5NmZkMmY4NDNhMzJlMzRkMGY0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95020679a93049e591401a0cdae884cd",
+      "statement": "Escolher outro botão que não o do polegar devolve o clique comum.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/MouseGestures.swift#L61-L65",
+          "version": "repo-lines-v1:sha256:efa21c3d3be51eb6bd2ba7068968814d07646973522c40de0eed91855a891a6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxNjEyNDllN2ViN2JlOGUzYmMwNjFiMjdiYTg1ZDMwM2NjMTgyM2M2MGNjNTM5YzEzYjFjYzhmOWI3ODA1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYzZTM3ZjY3OWNkNjY3MDJiNzFmM2Y5OGQ3YjJiNjJlMDAwYTMzYWRiNDg5MTU0N2M2NmE5MmQ0MTI0YjE3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e43226ad0a914815990ab5873768efc7",
+      "statement": "O arraste dispara com 40 pontos, uma vez, e volta a valer após uma pausa de mais de 0,25 segundo.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L25-L40",
+          "version": "repo-lines-v1:sha256:81ead50d2d193f0dfbe0da338923312b0434ab586bf50f0f98cb7fdff11f2d4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzM2I4MzhkNTMwOWU5MDM4OWUxN2Y3NzkzNzYxM2UxYTEwMjdhMzI2MGUzNTI3NGRlODExNGY2ZmNlZjE5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NmQxMWJhMjg5ODcyYzU1OTE1MjZiMGQ4OGQ2ZmYyZWYyOGFhNTM4NmFjNDU2NjgyZWY0ODEwNGNhYjRmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZjliNzI3ZGIwMWMxNmI2M2M3YTNjYmUyZGYxMDIwZjRmYWUxMjYxZTBmZmQ4NWE0MTI2YjM1NzQxODcyMDQifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L4-L7",
+          "version": "repo-lines-v1:sha256:a37119abe6daffea54da8e1b8ba01304bd2986ceed1be66431043615e596f5c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjOGE0N2Y5ZjA2NmZmOWQxNDdmNTNkNWJhMzVmODIyMDZmZmRiMWUzYmY5ZmY2MWEyYWNlYmVhNmJjNWU0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwNTdmNjM0OGM4YmJiYzRjYmQ5ZDNiZDcyMjg2MDU3ZDUwYTA2Mjc1OTEzNzgyNzcxY2E1ODY3OGM2NzkwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVlMjVlYTAyNDMyY2RjMDFiNzE3MzdlNmFjZDk2NmJjYWFhNzk1NjA3MTg2M2Y5NjQxZDA1MTk4ZDkwMWIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJiY2FmYmUwZDUxYmY0NmJkZTViOWEyYmNhMDRkNjViZTg3NDQ4MDRmNDk2ODdkZGUzZmE0NmU2MzAwMzc0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2d82b34dda24d79b1925b0466e30eff",
+      "statement": "Um eixo precisa ter pelo menos 1,5 vez o outro.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L42-L46",
+          "version": "repo-lines-v1:sha256:9b43dfb214fa4f2f87a4725c35013c03c76e1f66988e2e05cec47015c3441c5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxODUyOTI1ODMzZjZkZjBhYWM4NmQ2NGNlMTY4NWEyOGQ4MDAwZTQ2OTg1OWQyYTJkOWEzMjcwZWYwMTAzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc2ZDExYmEyODk4NzJjNTU5MTUyNmIwZDg4ZDZmZjJlZjI4YWE1Mzg2YWM0NTY2ODJlZjQ4MTA0Y2FiNGZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31ec8ce7738f4349941ac9b8b3871017",
+      "statement": "Soltar o botão com até 4 pontos de movimento em menos de 0,5 segundo é um clique.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L119-L129",
+          "version": "repo-lines-v1:sha256:48dc9baec0ebf7ccc74c37b0ee1f66a43489b5a84d9977dfff45ebd7e52bc7f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNDEyMzRjNDMxODcxMzQ2MDNlZTVhYjdkMGVjZTJjM2QwN2RmZDU5NTJjNzU4NGU3YzhmMzI4MDlmZGI0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZTE2NzcyNzhhYzBkNDk3YmMxN2JjMzFlOGY5YzdkMzllZTJmZGNmMmQ3Nzc2N2EyOTBkNWU3NWM1MDYwNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzE4ZGQ5ZmE4YjA0MjRiODJhNDMzNmMxN2E2ZjRiOGIyNTFmMWE5NDQ3ZGQ1YWIxNzExMzg1ZGQ3M2FlZDMifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/DragEngine.swift#L18-L18",
+          "version": "repo-lines-v1:sha256:75ebdbdd031613c68a3dd71fd2eae55a8b7b39843c931c2c7fd249c2f638b6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYmRiZGQwMzE2MTNjNjhhM2RkNzFmZDJlYWU1NWE4YjdiMzk4NDNjOTMxYzJjN2ZkMjQ5YzJmNjM4YjZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNiMWQwYmM1MDMzMWMyYzQ4NzkxYjdiOGVmMjFiYTgwY2YzM2ZhNjNjYjUxMTE1MjI1ODE2YjAyMjc3YmZhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk0MjIwZTFhZWQzNGM4OWU4ZWZiNDA3NWUxMmE1NDNhOTJmNzNhYzNhNDJmNGUyNWYwYmYyMjJiMDMyNjkwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8b468dad6194880b91b5389dcf9b531",
+      "statement": "O guia aparece após 0,25 segundo se nada disparou.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L106-L117",
+          "version": "repo-lines-v1:sha256:f4d43cb04b84112f7f7a857e02c95d562cba4feeededbf731b3b75625e6d84b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYzI2NTMwYjFiYjU5ODM1MzU2ODFhNDA4MTc1MzkxNzI4M2YzMGM1NzhiZTcyY2FhMjgwYzQ1MWQ4YTA5NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3Zjk2ZTliNjc3ZGVmMmE0MTg0ODkwMTI0OTdlNDE1ZWQ5NGFmZjQxYjgxNzdhYWFkN2M1ZDg5ZTg5YmM1MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyM2RjZmQ0MWQwNjZjNjJmNDAzMmUxYjU3OTU4MjEyZjRhNjgzN2EwZDEzNjUxZTYyYmIyN2JiZTVkYmYyOTUifQ"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L5-L8",
+          "version": "repo-lines-v1:sha256:f3de2af8c76e10c8ff7d5fb43b25375be7769efc223c5683cd32b94eb12fe1c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNkZGJmMjA2OGZhMWU4OTY5MDc1MzVkOTE1NTViNjJkNGY2Yjc0N2Y4YjdhZDQxOWE1N2Q1OTczYmRhODlhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiYjYxMDI5MzJjODZjYjFmYjY4Yjg1ZTEyNGIwY2VmMzE1NmJlNjc0Mjk2MzQwMzk3MDJlNTczYjJlY2Y1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0MzVmMGVmODk2MWIwZWZhM2Q2ZWU1ZTJhYWU4YTc3MGM1MTc2NDc2MmI4OGUzNDJhZjI3NzhkMDBjNWEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUzY2FlMmY5OGFhNTVlNTBiNGQyYmQwNzM4ZDFhMmFiMmZhNGNhOTYwMzIzYjU4ZjY5OGE2YzBmMTI4ZWE1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64dc840c73a545faa212de7f13f18b5a",
+      "statement": "Movimento marcado como toque, ou até 0,15 segundo após um toque ou o início da escuta, é do trackpad.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/MotionOrigin.swift#L3-L14",
+          "version": "repo-lines-v1:sha256:1c62e94042e8d1cdbb9d894a846b36c6f47d5d9f9bbb9d77fff995688c324d58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyOWUwNTNhMzg2NThiYmM4ZGVmNThjZDk2MGY5ZmQ3YmY0MTY4YzhmMWM3N2VkYjViNTgzNGQzYzBiNzRmNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExOGJmY2MwNWRhNWVkOWI1NWRjNTcyNWE0ZmNkYWVjNWMyNTc1ZmRmNGNlMjJhMTk5MDliMWIzZjRkZTgxZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f46a853d3dfb44c8a9ad66e01a20d574",
+      "statement": "Um dedo no trackpad traz o painel de volta.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BTouch.swift#L4-L6",
+          "version": "repo-lines-v1:sha256:a9f1963d901386eaa4ff8b405c86c65c0a7983d354ddcfe593c5147fa88703ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5NGY1MDI1YzBjNzM0NzJjYzlkMzUxOTNiZjhhZWQ5ZjQxOTg1MjkwNzRjMWFjZDUwY2FiMzAyMTc3M2JlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY5YmFhNmY0OWEwNDFlNTdlYTkwN2JhOGFjOWQ4YzBmMDBkZTA3NmE4ZGQ3NWM5MmZhZGJiZTk3Mjg4NjBhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFiMWEzNzQ3ZDYxNDBmN2I1ZmQxNjUxZWZjYTZiNjUxYjdiZTg2ZjZmZTg2MTY0M2MzZGY4ZmRmYWZlOTRjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdmMjk0YzE5MzdlZTYyMzdjMTY4Mzk5ODNmMDgxMzgyZDdjYjBlNjZhNTMxMmRjOTU1ZGMxOGVlNjVmNzA3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a7755efbf8648ed8faa26e761b64c11",
+      "statement": "Um botão preso cancela o gesto no primeiro movimento após 5 segundos.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L5-L8",
+          "version": "repo-lines-v1:sha256:f3de2af8c76e10c8ff7d5fb43b25375be7769efc223c5683cd32b94eb12fe1c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNkZGJmMjA2OGZhMWU4OTY5MDc1MzVkOTE1NTViNjJkNGY2Yjc0N2Y4YjdhZDQxOWE1N2Q1OTczYmRhODlhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiYjYxMDI5MzJjODZjYjFmYjY4Yjg1ZTEyNGIwY2VmMzE1NmJlNjc0Mjk2MzQwMzk3MDJlNTczYjJlY2Y1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0MzVmMGVmODk2MWIwZWZhM2Q2ZWU1ZTJhYWU4YTc3MGM1MTc2NDc2MmI4OGUzNDJhZjI3NzhkMDBjNWEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUzY2FlMmY5OGFhNTVlNTBiNGQyYmQwNzM4ZDFhMmFiMmZhNGNhOTYwMzIzYjU4ZjY5OGE2YzBmMTI4ZWE1OSJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift#L64-L69",
+          "version": "repo-lines-v1:sha256:39548b7cee351a11af84f48d46b1b6a166d923c9b0f97ebfe9df2bdd80f48664:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y5MzY1YTVlYzBiMTMyM2FjZDg1ZGMwMWZiMzc3MTQ4NDJmODA4OGNkMzAxMGI3OTFkZmZkMzI0MWI1MDI3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgwNTU1MjI3YjE0YzVmYTBhNDQ1MDU2OGYzZTQ3ZGY3MDEwODU2MWVkNTg2MzdlNmI4OWRkNzlmZWE4YTc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM0NTNiM2JjNDkyOWZlMDY2YTRkOWJjNjliYjY4OTBlYjA3YTkxODM4ZWVkNjA0YWY1ZjE3ODE0MGI0OTI4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_53175568f2dc49048b9d2b712e961a63",
+      "statement": "Parar o monitor ou interromper a captura cancela o gesto.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L113-L115",
+          "version": "repo-lines-v1:sha256:3c7376cc6ccbbb9a7fdd262284eeac6c32f4ea757ec2293a061823d9dfb2277e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjZTFkNTRhNjY5N2NhN2EzYTk4Y2QxNWMwMjZkYjJmMzUzZTkzMTA3MThkZWM2YThkMDczMmYzN2ZhMjQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg5YjNkNzE1YTJmZWRjYjQ4OTc5M2ZhOTM5ZjFiZTkzNWY5MzA0MTM3NTJmZmU0YmNiNTkzZGQ4NjY0OWViOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQwMDAwYTg5OTViMDAyNzBkYTJmZjBmZTUyNDUxMDFmYjM0NTMyMTViNjc5OWM4M2QxNDQ4ZGNhM2QzODY5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFlNmFhZjZlYzY0NjQ5Y2MwZDcwODM0YmJmMzUzMTg4MTc4ZmNhMDUzNmRjNTNhNTg0ZWRkMmRhNWFiMmQwOSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L182-L186",
+          "version": "repo-lines-v1:sha256:9db4ce47b4f7b838aef7ce63eb83c2c98b3fcfb429e0a616a0542c79191630a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU0ZDhmOWE1OWMyMzViY2YzZjY1OTdhNTg3ZmQzOWZlNDYyMGY2MTBhZmNiN2IzNDViNDU2NjA5M2JhYzU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ3NzBjMTVjODI0NjFjNTJiNTMzZWFkMDA0MmU4ZWUzY2M3MzliNzU3YTdmMzEwYmVkNDk3YTkyZjQ0YTk1YSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L226-L231",
+          "version": "repo-lines-v1:sha256:27b49aca29133f050941226a5672c3232949993775af28284d456518d6c641cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4MDhjZGUzYjllZjQ2MzY1NzI4Y2RmMjA4YzhkNDMxOWE4MTczNzhlZWM3NTc2OWVhYWFmN2NjN2VkMTIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYxNjRkNjI1YjI5ODAzNzgzZTc0OGJkNzFlMGY1MThjYzRkYTRkYzI1M2E1Y2MzZmRiNDFhZTQyZjczOGRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyMjU0MWM2ZmEwYzAwZjU4NGI0Mjc2NWM3MWIyNmQyNzNkYzhmNWZmMDQ0ZjZkMmU0ZTU0MjdkNDQ2NTgyOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:20:24.141Z"
+  }
+}

@@ -5,8 +5,10 @@ description: Como os toques chegam ao app e como o ponteiro e os cliques ficam p
 tags: [touch, trackpad, pointer]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:09:17.457Z
+    at: 2026-12-24T16:20:24.141Z
 sources:
+  - id: openwiki-source-61f865771912e7b63c194abf
+    resource: repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift
   - id: openwiki-source-72cd2c6f2e71b4d19c0e5fe1
     resource: repo://Sources/TrackdeckSystem/Input/ClickPairing.swift
   - id: openwiki-source-ad05ccfe8c5fa9c362ddf52c
@@ -23,7 +25,7 @@ sources:
     resource: repo://Sources/TrackdeckSystem/Touch/MultitouchLibrary.swift
   - id: openwiki-source-15e971c573479d4dc1b65880
     resource: repo://Sources/TrackdeckSystem/Touch/MultitouchTouchSource.swift
-generated: { by: "claude-code", at: "2026-12-24T16:09:17.457Z" }
+generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
 ---
 
 # Leitura do trackpad
@@ -39,7 +41,7 @@ O app lê os dedos pela biblioteca privada `MultitouchSupport`, carregada em tem
 
 ## Ponteiro parado
 
-Enquanto o painel é dono do toque, `PointerHold` separa o ponteiro do trackpad. Uma trava de segurança solta o ponteiro depois de 1 segundo sem toque, conferida a cada 0,25 segundo. Ele também é solto quando o monitor para ou quando o macOS interrompe a captura.
+Enquanto o painel é dono do toque, `PointerHold` separa o ponteiro do trackpad. Uma trava de segurança solta o ponteiro depois de 1 segundo sem toque, conferida a cada 0,25 segundo. Ele também é solto quando o monitor para ou quando o macOS interrompe a captura. O mesmo mecanismo segura o ponteiro nos [gestos com o mouse](mouse-gestures.md).
 
 ## Cliques
 

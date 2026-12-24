@@ -1,0 +1,61 @@
+---
+type: concept
+title: Gestos com o mouse
+description: Como segurar um botão ou a tecla e arrastar o mouse executa ações, e como o app separa mouse de trackpad.
+tags: [mouse, gestures, pointer]
+verified:
+  - by: openwiki/0.11.0
+    at: 2026-12-24T16:20:24.141Z
+sources:
+  - id: openwiki-source-61f865771912e7b63c194abf
+    resource: repo://Sources/Trackdeck/Session/PadSession%2BMouse.swift
+  - id: openwiki-source-dea87c4e53b2944e99d57992
+    resource: repo://Sources/Trackdeck/Session/PadSession%2BTouch.swift
+  - id: openwiki-source-7741243a51cb9caae7344565
+    resource: repo://Sources/TrackdeckCore/DragEngine.swift
+  - id: openwiki-source-7451b8bfb842bbb0f80a8677
+    resource: repo://Sources/TrackdeckCore/MouseGestures.swift
+  - id: openwiki-source-3837d691e316871362e28b89
+    resource: repo://Sources/TrackdeckSystem/Input/InputMonitor.swift
+  - id: openwiki-source-5e022b258e79b789971b7cd9
+    resource: repo://Sources/TrackdeckSystem/Input/MotionOrigin.swift
+generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
+---
+
+# Gestos com o mouse
+
+A pessoa segura um botão do mouse, ou a [tecla de ativação](activation.md), e arrasta para um de quatro lados. Cada lado executa uma [ação](actions.md).
+
+O recurso ainda não foi testado com um mouse real. Que o botão do polegar do MX Master 3S chega ao macOS como botão 5 é uma suposição.
+
+## Preset do MX Master 3S
+
+É o padrão inicial, com o botão 5:
+
+| Gesto | Ação |
+| --- | --- |
+| Para cima | Mission Control |
+| Para baixo | Janelas do app |
+| Esquerda e direita | Mesa ao lado |
+| Clique simples | Mission Control |
+
+Só os botões 2 a 31 podem ser escolhidos, então os cliques esquerdo e direito nunca são capturados. Trocar para outro botão devolve a ele o clique comum.
+
+## Regras do arraste
+
+- A ação dispara com 40 pontos de movimento, uma vez por arraste. Uma pausa de mais de 0,25 segundo permite outro.
+- O lado precisa ser claro: um eixo com pelo menos 1,5 vez o outro. Uma diagonal não dispara nada.
+- Movimento de até 4 pontos conta como tremor. Soltar o botão assim, em menos de 0,5 segundo, é um clique.
+- O guia na tela aparece após 0,25 segundo com o botão pressionado, se nada tiver disparado.
+
+## Mouse ou trackpad
+
+Com a tecla pressionada, `MotionOrigin` trata como trackpad o movimento marcado pelo macOS como toque, ou que chega até 0,15 segundo depois de um toque ou do início da escuta. O resto é mouse. Um dedo no trackpad traz o painel de volta.
+
+## Segurança do ponteiro
+
+O ponteiro fica parado durante o arraste. Se o botão nunca for solto, o gesto é cancelado no primeiro movimento após 5 segundos. Ele também é cancelado quando o monitor para ou o macOS interrompe a captura.
+
+## Testes
+
+`MouseGestureTests.swift`, `MotionOriginTests.swift` e `MouseSessionTests.swift`, em `Tests`.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7e6ff3048c1fb597ef8a39859c01bcd58e30b272f958e21017d01766400f6eeb",
+  "pageVersion": "sha256:3a4b7acaaf6685cacb83dfb26d6f80a4606636a311fa1eb541ef3847dcfd15d8",
   "claims": [
     {
       "id": "claim_707eada45fdb41ff98b20d4c328e5178",
@@ -41,8 +41,8 @@
       "statement": "PadSession.begin escolhe o layout, prepara o motor, mostra o indicador e inicia a leitura de toques.",
       "evidence": [
         {
-          "resource": "repo://Sources/Trackdeck/Session/PadSession.swift#L81-L99",
-          "version": "repo-lines-v1:sha256:b7f8ee87547709e3677cbb22768c00d88dcb528fb5ec6d8d8b6ac2eaa02f5af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZmMxNTdiZjNkYjAxOTkzYTY2MTJjMWZmOTc5NjdjMmM1MmZmMDlkNTJiODc4MmRmM2U1MmIxM2Q3ZmI5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOTZmZDE3ODljNjVkNWZkMzdhN2I2OWJjYmZhNmRhOTk2MjZjOGM2YmMwODdjN2E2YWRlZTc4ZjQ1M2QxYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmRkZDY5NDExZTgzY2JjZTYwZWU0YzgxZDQ3YjA4Y2JlMmMzNDA0M2FkNjYxMDRiNzhjNDY4M2Q3MDRjOGMifQ"
+          "resource": "repo://Sources/Trackdeck/Session/PadSession.swift#L87-L107",
+          "version": "repo-lines-v1:sha256:43b2321fa518d76cd48096ab2d8db229b6da92ca90c974d3940799dd117f03b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZmMxNTdiZjNkYjAxOTkzYTY2MTJjMWZmOTc5NjdjMmM1MmZmMDlkNTJiODc4MmRmM2U1MmIxM2Q3ZmI5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOTZmZDE3ODljNjVkNWZkMzdhN2I2OWJjYmZhNmRhOTk2MjZjOGM2YmMwODdjN2E2YWRlZTc4ZjQ1M2QxYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmRkZDY5NDExZTgzY2JjZTYwZWU0YzgxZDQ3YjA4Y2JlMmMzNDA0M2FkNjYxMDRiNzhjNDY4M2Q3MDRjOGMifQ"
         }
       ]
     },
@@ -59,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T16:19:59.457Z"
+    "at": "2026-12-24T16:20:24.141Z"
   }
 }

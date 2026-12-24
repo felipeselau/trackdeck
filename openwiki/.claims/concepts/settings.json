@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29a9a0c9456fcf5fb427e7d0546e6dbd5a04b7a16f0498da0f5ee7c50a848422",
+  "pageVersion": "sha256:3b7ce6120f64866fe9dfee0a19abfd28b9887f04a7b8e5580350d0ce7c1e460e",
   "claims": [
     {
       "id": "claim_ffc35bf3f426491fb4431ff3a906077a",
@@ -25,7 +25,7 @@
       "statement": "O layout do app em uso é escolhido pelo bundle id, e o base é o padrão.",
       "evidence": [
         {
-          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L63-L66",
+          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L65-L68",
           "version": "repo-lines-v1:sha256:421d22f8f0a457fac41919762c9bbb6dd6755d21d1702520ec5a126be4a3c287:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyYzVjZjI5ZmY5NDg2YjczNjRjODg3OTE0ZTcwNWY1ZTZhOTFjNjE5OGVhOGY1NTAwZTY0YjZmYjBmMjU1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVlZjUzOGJiMmQ3NzgxOTEzYjYwMGI3N2U3YTMyZDQ2MGExYmI5OTU4YmNiMjc5NWRjMjc4YmRmZWVmNGQ2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
         }
       ]
@@ -141,10 +141,34 @@
           "version": "repo-lines-v1:sha256:876600ced4584cfe4d61fdcdcdd7ef1aa10323c226e9628b3c85acd33ecbab98:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJmMDYyY2YzYWFkOWMwNTZiNjdlZDE2OTUzNjNhYWQ5MTM0ZTcyYTM5M2Q1MWY2M2UyMjg3ZDgzYTAyYzQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzMzYzYWE0MDJlMWE5ZTZkZTkzZTUyNDc0NDYyN2IwNWExYWIxYTA1ZGFkNTczMzVhNjQ4ZmNjMDhkYzgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_bf99566b38f24c21b39120d58b619f1f",
+      "statement": "Os gestos com o mouse ficam em Configuration.mouse, e um arquivo sem essa parte recebe o padrão.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L50-L50",
+          "version": "repo-lines-v1:sha256:eb82cd15f7d5b3810ab0ce0f4ed71482e16ed9ccbc02b544b3c2e2786a8f0e50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI4MmNkMTVmN2Q1YjM4MTBhYjBjZTBmNGVkNzE0ODJlMTZlZDljY2JjMDJiNTQ0YjNjMmUyNzg2YThmMGU1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI4MmNkMTVmN2Q1YjM4MTBhYjBjZTBmNGVkNzE0ODJlMTZlZDljY2JjMDJiNTQ0YjNjMmUyNzg2YThmMGU1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY1ZGRiZmE1MTNkYTAxNmMwNjVhMWY4ZGNiN2Y2OTNiODI3MjU2OWUzYzk4ZDA0ZTAzNDZjODI0ZjZlMGQxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FkOWI5MjExYzU2NWYyMTllMTA0ZWUwZWY0NzcwNjRlNWIwOWE4ODRhZTUxOTAwMDgxZmI4YTUwYmU5NjkxMSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L62-L62",
+          "version": "repo-lines-v1:sha256:6d8265e05786446148c13e874aa6a5413f8402b7e4009ef351569fee9e1b2c73:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ4MjY1ZTA1Nzg2NDQ2MTQ4YzEzZTg3NGFhNmE1NDEzZjg0MDJiN2U0MDA5ZWYzNTE1NjlmZWU5ZTFiMmM3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ4MjY1ZTA1Nzg2NDQ2MTQ4YzEzZTg3NGFhNmE1NDEzZjg0MDJiN2U0MDA5ZWYzNTE1NjlmZWU5ZTFiMmM3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA1YjdiNTEyNGM0NTZiMDNmMzE5NTYzY2MyNmMwM2E0NjJmNzczYjQ5ODE4ZjUwMGIxYzI0OWE1ZTEwZjk2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDc3MDFjNDEzMzgyN2U3OTc0MGFlNTE2ZmI2NzYwNjU3ZWY2MzA2NTU5ZTczOWNlYWVhMjYzOWQyNGQ5YTBlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_636fb6abd4cb402cbd0d2f0662efb3e6",
+      "statement": "Mudanças nos gestos com o mouse podem ser desfeitas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Actions/MouseText.swift#L51-L53",
+          "version": "repo-lines-v1:sha256:8b7c2f9d9f89e8ed17f92caaab66450a6b8617a0b7833045be77abcaf2768c07:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZjMTM0MTY3MGZiZTkxMjcwY2E0YmMwNGQxNGE1N2M1MTlkYmU0ZTM5NTU2NjBjMjY2YTZlOWI4M2QzZjk0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE2N2NjOTM4ODA5ZjI0NTc4NTU2MzYzNTMxOWRiYjI0OGUyZWZmZWYxNDBkZTRiMDAxMWEzZGI4YTViODk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTExMGExYThkZWYyZmUzOGM5YjMzMDVkOWFlZTUyYWZlMjJhMDAwM2Y2ZDdkMWJmOWJhMDcwMDgyODEwNGYwZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T16:09:17.457Z"
+    "at": "2026-12-24T16:20:24.141Z"
   }
 }

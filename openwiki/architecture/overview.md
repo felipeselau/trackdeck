@@ -5,7 +5,7 @@ description: Módulos do Trackdeck, modos de abertura e o caminho de um toque at
 tags: [architecture, modules]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:19:59.457Z
+    at: 2026-12-24T16:20:24.141Z
 sources:
   - id: openwiki-source-16a6a536c0a5303df5e05c6c
     resource: repo://Package.swift
@@ -17,7 +17,7 @@ sources:
     resource: repo://Sources/Trackdeck/Session/PadPerformer.swift
   - id: openwiki-source-fdaabbfbf79f0e0fec03111e
     resource: repo://Sources/Trackdeck/Session/PadSession.swift
-generated: { by: "claude-code", at: "2026-12-24T16:19:59.457Z" }
+generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
 ---
 
 # Arquitetura
@@ -38,6 +38,8 @@ O Trackdeck tem três módulos Swift, sem bibliotecas de terceiros:
 2. `PadSession.begin` escolhe o layout, mostra o indicador e liga a [leitura do trackpad](../concepts/touch-input.md).
 3. Cada quadro passa pelo `GestureEngine`, que devolve [eventos](../concepts/gestures.md).
 4. A sessão transforma os eventos em [ações](../concepts/actions.md) e atualiza `PadLive`, o estado que a interface desenha.
+
+O arraste com o mouse segue outro caminho, descrito em [Gestos com o mouse](../concepts/mouse-gestures.md).
 
 ## Modos de abertura
 
