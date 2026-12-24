@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T14:46:52Z",
+  "title": "Design System: Orla",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Rink Surround",
+        "canonical": "#D6E3EA",
+        "increasedContrast": "#E4EEF3",
+        "tonalRamp": [
+          "#080C0E",
+          "#1E2529",
+          "#3A444A",
+          "#5A656B",
+          "#7C888F",
+          "#A2ADB3",
+          "#C7CFD3",
+          "#EBEFF1"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Rink Surround (dark)",
+        "canonical": "#0E1B26",
+        "increasedContrast": "#060D13",
+        "tonalRamp": [
+          "#070C11",
+          "#1B252E",
+          "#364451",
+          "#566573",
+          "#788897",
+          "#9EADBA",
+          "#C5CFD8",
+          "#EAEFF4"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Side Boards",
+        "canonical": "#C4D6E1",
+        "increasedContrast": "#D2E1EA",
+        "tonalRamp": [
+          "#060C10",
+          "#1B262C",
+          "#36454E",
+          "#56666F",
+          "#788993",
+          "#9EADB7",
+          "#C5D0D6",
+          "#EAEFF3"
+        ]
+      },
+      "sidebar-dark": {
+        "role": "neutral",
+        "displayName": "Side Boards (dark)",
+        "canonical": "#0A151E",
+        "increasedContrast": "#000000",
+        "tonalRamp": [
+          "#070C10",
+          "#1C252D",
+          "#38444F",
+          "#586570",
+          "#7A8894",
+          "#A0ADB8",
+          "#C6CFD7",
+          "#EAEFF3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Choice Panel",
+        "canonical": "#E8F1F5",
+        "increasedContrast": "#F4F9FB",
+        "tonalRamp": [
+          "#090C0D",
+          "#202527",
+          "#3C4447",
+          "#5D6568",
+          "#80888B",
+          "#A5ACB0",
+          "#C9CFD1",
+          "#ECEFF0"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Choice Panel (dark)",
+        "canonical": "#142533",
+        "increasedContrast": "#0C1720",
+        "tonalRamp": [
+          "#050C12",
+          "#182631",
+          "#334554",
+          "#536676",
+          "#75899A",
+          "#9BADBE",
+          "#C3D0DB",
+          "#E9EFF5"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Ice Sheet",
+        "canonical": "#F8FCFE",
+        "increasedContrast": "#FFFFFF",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222426",
+          "#404344",
+          "#606465",
+          "#838788",
+          "#A8ABAD",
+          "#CCCECF",
+          "#EDEFEF"
+        ]
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Ice Sheet (dark)",
+        "canonical": "#1C3345",
+        "increasedContrast": "#101E29",
+        "tonalRamp": [
+          "#040C14",
+          "#142634",
+          "#2E4558",
+          "#4E667B",
+          "#708A9F",
+          "#96AEC2",
+          "#C0D0DE",
+          "#E7F0F7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0E2438",
+        "increasedContrast": "#000000",
+        "tonalRamp": [
+          "#040C15",
+          "#152636",
+          "#2E455B",
+          "#4E667D",
+          "#7089A2",
+          "#96AEC5",
+          "#C0D0E0",
+          "#E7F0F8"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Navy Ink (dark)",
+        "canonical": "#E8F2F7",
+        "increasedContrast": "#FFFFFF",
+        "tonalRamp": [
+          "#090C0D",
+          "#1F2528",
+          "#3C4448",
+          "#5C6569",
+          "#7F888C",
+          "#A4ACB1",
+          "#C9CFD2",
+          "#ECEFF0"
+        ]
+      },
+      "soft-ink": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3C566A",
+        "increasedContrast": "#1B3042",
+        "tonalRamp": [
+          "#040C14",
+          "#132634",
+          "#2C4559",
+          "#4C677B",
+          "#6E8AA0",
+          "#95AFC3",
+          "#BFD0DF",
+          "#E7F0F7"
+        ]
+      },
+      "soft-ink-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ink (dark)",
+        "canonical": "#A3BBCA",
+        "increasedContrast": "#D6E6EF",
+        "tonalRamp": [
+          "#050C11",
+          "#17262F",
+          "#314552",
+          "#516774",
+          "#738A98",
+          "#99AEBC",
+          "#C2D0D9",
+          "#E8F0F4"
+        ]
+      },
+      "line": {
+        "role": "primary",
+        "displayName": "Painted Cobalt",
+        "canonical": "#1E50C8",
+        "increasedContrast": "#0A2F92",
+        "tonalRamp": [
+          "#000330",
+          "#001765",
+          "#0330A7",
+          "#2457D0",
+          "#467DF9",
+          "#7FA9FE",
+          "#B6CEFD",
+          "#E7EFFE"
+        ]
+      },
+      "line-dark": {
+        "role": "primary",
+        "displayName": "Painted Cobalt (dark)",
+        "canonical": "#7FB0FF",
+        "increasedContrast": "#B5D2FF",
+        "tonalRamp": [
+          "#000924",
+          "#012053",
+          "#133F84",
+          "#3561AA",
+          "#5786D1",
+          "#80ACF2",
+          "#B2CFFE",
+          "#E6EFFF"
+        ]
+      },
+      "on-line": {
+        "role": "neutral",
+        "displayName": "On Cobalt",
+        "canonical": "#FFFFFF",
+        "increasedContrast": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ABABAB",
+          "#CECECE",
+          "#EEEEEE"
+        ]
+      },
+      "on-line-dark": {
+        "role": "neutral",
+        "displayName": "On Cobalt (dark)",
+        "canonical": "#08131C",
+        "increasedContrast": "#000000",
+        "tonalRamp": [
+          "#070C10",
+          "#1C252D",
+          "#37444F",
+          "#586571",
+          "#7A8894",
+          "#A0ADB8",
+          "#C6CFD7",
+          "#EAEFF3"
+        ]
+      },
+      "control": {
+        "role": "primary",
+        "displayName": "Control Cobalt",
+        "canonical": "#1E50C8",
+        "increasedContrast": "#0A2F92",
+        "tonalRamp": [
+          "#000330",
+          "#001765",
+          "#0330A7",
+          "#2457D0",
+          "#467DF9",
+          "#7FA9FE",
+          "#B6CEFD",
+          "#E7EFFE"
+        ]
+      },
+      "control-dark": {
+        "role": "primary",
+        "displayName": "Control Cobalt (dark)",
+        "canonical": "#3672DC",
+        "increasedContrast": "#2F67CC",
+        "tonalRamp": [
+          "#000826",
+          "#011E57",
+          "#013995",
+          "#215CC4",
+          "#4582ED",
+          "#7AAAFE",
+          "#B3CFFE",
+          "#E6EFFF"
+        ]
+      },
+      "live": {
+        "role": "secondary",
+        "displayName": "Kick-plate Yellow",
+        "canonical": "#FFC21A",
+        "increasedContrast": "#FFB300",
+        "tonalRamp": [
+          "#110A00",
+          "#302100",
+          "#553E00",
+          "#7D5E08",
+          "#A87F13",
+          "#D5A21A",
+          "#ECC97E",
+          "#FEEDC8"
+        ]
+      },
+      "live-dark": {
+        "role": "secondary",
+        "displayName": "Kick-plate Yellow (dark)",
+        "canonical": "#FFCB3D",
+        "increasedContrast": "#FFD968",
+        "tonalRamp": [
+          "#110A00",
+          "#2F2201",
+          "#543F02",
+          "#7C5F01",
+          "#A68009",
+          "#D1A421",
+          "#E8CA84",
+          "#FCEDCB"
+        ]
+      },
+      "on-live": {
+        "role": "neutral",
+        "displayName": "On Yellow",
+        "canonical": "#1B1500",
+        "increasedContrast": "#000000",
+        "tonalRamp": [
+          "#0E0B03",
+          "#292411",
+          "#494229",
+          "#6A6349",
+          "#8D866B",
+          "#B2AB91",
+          "#D2CEBC",
+          "#F1EFE6"
+        ]
+      },
+      "on-live-dark": {
+        "role": "neutral",
+        "displayName": "On Yellow (dark)",
+        "canonical": "#1B1500",
+        "increasedContrast": "#000000",
+        "tonalRamp": [
+          "#0E0B03",
+          "#292411",
+          "#494229",
+          "#6A6349",
+          "#8D866B",
+          "#B2AB91",
+          "#D2CEBC",
+          "#F1EFE6"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Line Red",
+        "canonical": "#B9112D",
+        "increasedContrast": "#8A0019",
+        "tonalRamp": [
+          "#1E0002",
+          "#4A010B",
+          "#80011A",
+          "#B8102C",
+          "#E3454F",
+          "#FD7F7F",
+          "#FFB9B6",
+          "#FFE8E7"
+        ]
+      },
+      "alert-dark": {
+        "role": "tertiary",
+        "displayName": "Line Red (dark)",
+        "canonical": "#FF8291",
+        "increasedContrast": "#FFB0B9",
+        "tonalRamp": [
+          "#1E0004",
+          "#4A0014",
+          "#7F0029",
+          "#A83348",
+          "#D1596A",
+          "#F48491",
+          "#FEB9BE",
+          "#FFE8E9"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#A9C1CF",
+        "increasedContrast": "#4A6679",
+        "tonalRamp": [
+          "#050C11",
+          "#17262F",
+          "#314651",
+          "#516773",
+          "#738A97",
+          "#99AEBB",
+          "#C2D0D9",
+          "#E8F0F4"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#2C475A",
+        "increasedContrast": "#8FAABB",
+        "tonalRamp": [
+          "#030C14",
+          "#122634",
+          "#2B4659",
+          "#4B677B",
+          "#6D8AA0",
+          "#94AFC3",
+          "#BED1DE",
+          "#E7F0F7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "first-run questions and statements only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the title of a settings page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "the title of the right column."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "first-run explanation."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "the line in the on-screen pad that says what is happening."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "a group heading inside a page or form."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "rows, fields and control labels."
+      },
+      "zone": {
+        "displayName": "Zone",
+        "purpose": "names on sliders. Button names use 12, or 11 if needed. The whole row shares one size, and shows symbols alone if any name does not fit."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "soft-ink help text under a title or control. At 600 it heads the sidebar list."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "group headings inside the action list. At 400 it names a shape on the pad."
+      }
+    },
+    "shadows": [
+      {
+        "name": "undo-bar",
+        "value": "0 5px 12px rgba(0,0,0,0.18)",
+        "purpose": "SwiftUI shadow: black 18%, radius 12, y 5. Undo bar only."
+      },
+      {
+        "name": "on-screen-pad",
+        "value": "macOS window shadow (NSPanel.hasShadow)",
+        "purpose": "Separates the on-screen pad from the app behind."
+      }
+    ],
+    "motion": [
+      {
+        "name": "indicator-show",
+        "value": "0ms",
+        "purpose": "The on-screen pad appears at once."
+      },
+      {
+        "name": "indicator-outcome-hold",
+        "value": "700ms",
+        "purpose": "Keeps an outcome readable before hiding."
+      },
+      {
+        "name": "indicator-fade",
+        "value": "120ms",
+        "purpose": "Fade out; skipped with Reduce Motion."
+      },
+      {
+        "name": "undo-bar-hold",
+        "value": "8s",
+        "purpose": "Time to undo a deletion from the bar."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Pad",
+      "kind": "custom",
+      "refersTo": "pad-zone",
+      "description": "The trackpad drawing: live slider, selected button, and an off zone.",
+      "html": "<svg class=\"ds-pad\" viewBox=\"0 0 558 343\" role=\"img\" aria-label=\"Pad with a live left slider and a selected button\"><defs><clipPath id=\"ds-pad-clip\"><rect width=\"558\" height=\"343\" rx=\"25\"/></clipPath><pattern id=\"ds-pad-hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\"><path class=\"ds-hatch\" d=\"M-2 10L10 -2M-2 2L2 -2M6 10L10 6\"/></pattern></defs><g clip-path=\"url(#ds-pad-clip)\"><rect class=\"ds-sheet\" width=\"558\" height=\"343\"/><rect class=\"ds-wash\" width=\"67\" height=\"343\"/><rect class=\"ds-live\" y=\"120\" width=\"67\" height=\"223\"/><rect class=\"ds-line-fill\" x=\"67\" width=\"141\" height=\"82\"/><rect x=\"72\" y=\"293\" width=\"414\" height=\"45\" fill=\"url(#ds-pad-hatch)\"/><path class=\"ds-tick\" d=\"M491 21.4h8M67 21.4h-8M491 42.9h8M67 42.9h-8M491 64.3h8M67 64.3h-8M491 85.8h14.4M67 85.8h-14.4M491 107.2h8M67 107.2h-8M491 128.6h8M67 128.6h-8M491 150.1h8M67 150.1h-8M491 171.5h14.4M67 171.5h-14.4M491 192.9h8M67 192.9h-8M491 214.4h8M67 214.4h-8M491 235.8h8M67 235.8h-8M491 257.2h14.4M67 257.2h-14.4M491 278.7h8M67 278.7h-8M491 300.1h8M67 300.1h-8M491 321.6h8M67 321.6h-8\"/><path class=\"ds-line\" d=\"M67 0V343M491 0V343M67 82H491M208 0V82M349 0V82\"/><rect class=\"ds-off\" x=\"72\" y=\"293\" width=\"414\" height=\"45\"/></g><g class=\"ds-text\"><text class=\"ds-on-line\" x=\"137\" y=\"46\">Previous track</text><text x=\"278\" y=\"46\">Play or pause</text><text x=\"420\" y=\"46\">Next track</text><text class=\"ds-on-live\" transform=\"translate(38 200) rotate(-90)\">Brightness</text><text transform=\"translate(529 172) rotate(-90)\">Volume</text><text class=\"ds-soft\" x=\"279\" y=\"320\">+ Add a slider</text></g><rect class=\"ds-line\" x=\"1.25\" y=\"1.25\" width=\"555.5\" height=\"340.5\" rx=\"24\"/></svg>",
+      "css": ".ds-pad{width:100%;max-width:558px;display:block}.ds-text{font:500 13px -apple-system,BlinkMacSystemFont,sans-serif;text-anchor:middle}.ds-sheet{fill:#F8FCFE}.ds-wash{fill:#FFC21A;opacity:.25}.ds-live{fill:#FFC21A}.ds-line-fill{fill:#1E50C8}.ds-line{fill:none;stroke:#1E50C8;stroke-width:2.5}.ds-tick{fill:none;stroke:#1E50C8;stroke-opacity:.55}.ds-off{fill:none;stroke:#1E50C8;stroke-width:1.5;stroke-dasharray:6 5}.ds-hatch{stroke:#3C566A;stroke-opacity:.28}.ds-text{fill:#0E2438}.ds-on-line{fill:#FFFFFF}.ds-on-live{fill:#1B1500}.ds-soft{fill:#3C566A}@media (prefers-color-scheme:dark){.ds-sheet{fill:#1C3345}.ds-wash{fill:#FFCB3D;opacity:.25}.ds-live{fill:#FFCB3D}.ds-line-fill{fill:#7FB0FF}.ds-line{fill:none;stroke:#7FB0FF;stroke-width:2.5}.ds-tick{fill:none;stroke:#7FB0FF;stroke-opacity:.55}.ds-off{fill:none;stroke:#7FB0FF;stroke-width:1.5;stroke-dasharray:6 5}.ds-hatch{stroke:#A3BBCA;stroke-opacity:.28}.ds-text{fill:#E8F2F7}.ds-on-line{fill:#08131C}.ds-on-live{fill:#1B1500}.ds-soft{fill:#A3BBCA}}"
+    },
+    {
+      "name": "Tracings",
+      "kind": "custom",
+      "refersTo": "sheet-box",
+      "description": "A taught shape: three samples overlaid, with a dot at the start.",
+      "html": "<svg class=\"ds-trace\" viewBox=\"0 0 100 60\" role=\"img\" aria-label=\"Infinity\"><path class=\"ds-ghost\" transform=\"translate(-2 2)\" d=\"M50 30C35 5 10 8 10 30S35 55 50 30S90 8 90 30S65 55 50 30\"/><path class=\"ds-ghost\" transform=\"translate(2 -1)\" d=\"M50 30C35 5 10 8 10 30S35 55 50 30S90 8 90 30S65 55 50 30\"/><path d=\"M50 30C35 5 10 8 10 30S35 55 50 30S90 8 90 30S65 55 50 30\"/><circle cx=\"50\" cy=\"30\" r=\"3.4\"/></svg>",
+      "css": ".ds-trace{width:100px;height:60px;overflow:visible;fill:none;stroke:#1E50C8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-trace circle{fill:#1E50C8;stroke:none}.ds-ghost{opacity:.38}@media (prefers-color-scheme:dark){.ds-trace{stroke:#7FB0FF}.ds-trace circle{fill:#7FB0FF}}"
+    },
+    {
+      "name": "Sidebar Row",
+      "kind": "nav",
+      "refersTo": "sidebar-row",
+      "description": "A layout in the sidebar.",
+      "html": "<div class=\"ds-side\"><button class=\"ds-row\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><rect x=\"2\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"2\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\"/></svg>Every app</button></div>",
+      "css": ".ds-side{display:inline-block;padding:10px;background:#C4D6E1}@media (prefers-color-scheme:dark){.ds-side{background:#0A151E}}.ds-row{display:flex;align-items:center;gap:8px;width:192px;height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#0E2438;font:13px -apple-system,BlinkMacSystemFont,sans-serif;}.ds-row:hover{background:rgba(30,80,200,.1)}.ds-row:active{background:rgba(30,80,200,.24)}.ds-row:focus-visible{outline:3px solid #1E50C8;outline-offset:2px;}@media (prefers-color-scheme:dark){.ds-row{color:#E8F2F7}.ds-row:hover{background:rgba(127,176,255,.1)}.ds-row:active{background:rgba(127,176,255,.24)}}"
+    },
+    {
+      "name": "Sidebar Row, Selected",
+      "kind": "nav",
+      "refersTo": "sidebar-row-selected",
+      "description": "The open layout.",
+      "html": "<div class=\"ds-side\"><button class=\"ds-row ds-selected\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><rect x=\"2\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"2\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\"/></svg>Every app</button></div>",
+      "css": ".ds-side{display:inline-block;padding:10px;background:#C4D6E1}@media (prefers-color-scheme:dark){.ds-side{background:#0A151E}}.ds-row{display:flex;align-items:center;gap:8px;width:192px;height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#0E2438;font:13px -apple-system,BlinkMacSystemFont,sans-serif;}.ds-row:hover{background:rgba(30,80,200,.1)}.ds-row:active{background:rgba(30,80,200,.24)}.ds-row:focus-visible{outline:3px solid #1E50C8;outline-offset:2px;}@media (prefers-color-scheme:dark){.ds-row{color:#E8F2F7}.ds-row:hover{background:rgba(127,176,255,.1)}.ds-row:active{background:rgba(127,176,255,.24)}}.ds-row.ds-selected,.ds-row.ds-selected:hover,.ds-row.ds-selected:active{background:#1E50C8;color:#FFF}@media (prefers-color-scheme:dark){.ds-row.ds-selected,.ds-row.ds-selected:hover,.ds-row.ds-selected:active{background:#7FB0FF;color:#08131C}}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Single-line text entry.",
+      "html": "<input class=\"ds-field\" aria-label=\"Name\" value=\"Infinity\">",
+      "css": ".ds-field{box-sizing:border-box;width:260px;height:28px;padding:0 8px;border:0;border-radius:6px;background:#F8FCFE;color:#0E2438;box-shadow:inset 0 0 0 1px #A9C1CF;font:13px -apple-system,BlinkMacSystemFont,sans-serif;}.ds-field:focus,.ds-field:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1E50C8}@media (prefers-color-scheme:dark){.ds-field{background:#1C3345;color:#E8F2F7;box-shadow:inset 0 0 0 1px #2C475A}.ds-field:focus,.ds-field:focus-visible{box-shadow:inset 0 0 0 2px #7FB0FF}}"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "checkbox-on",
+      "description": "An on or off preference.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked><span><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"2\"><path d=\"M1.5 5.5L4 8L8.5 2\"/></svg></span>Tap my finger at each step</label>",
+      "css": ".ds-check{padding:10px;background:#D6E3EA;display:inline-flex;align-items:center;gap:7px;color:#0E2438;font:13px -apple-system,BlinkMacSystemFont,sans-serif;}.ds-check input{position:absolute;opacity:0}.ds-check span{box-sizing:border-box;display:grid;place-items:center;width:16px;height:16px;border:1.25px solid #3C566A;border-radius:4px;background:#F8FCFE}.ds-check svg{visibility:hidden}.ds-check input:checked+span{background:#1E50C8;border-color:#1E50C8}.ds-check input:checked+span svg{visibility:visible}.ds-check input:focus-visible+span{outline:3px solid #1E50C8;outline-offset:2px;}@media (prefers-color-scheme:dark){.ds-check{background:#0E1B26;color:#E8F2F7}.ds-check span{background:#1C3345;border-color:#A3BBCA}.ds-check input:checked+span{background:#3672DC;border-color:#3672DC}}"
+    },
+    {
+      "name": "Key Caps",
+      "kind": "button",
+      "refersTo": "key-cap",
+      "description": "Modifier keys at rest, chosen, and held.",
+      "html": "<div class=\"ds-keys\"><button class=\"ds-key\">⌥</button><button class=\"ds-key ds-chosen\">⌘</button><button class=\"ds-key ds-held\">⌘</button></div>",
+      "css": ".ds-keys{display:flex;gap:6px}.ds-key{width:54px;height:44px;border:1px solid #A9C1CF;border-radius:7px;background:#F8FCFE;color:#0E2438;font:500 15px -apple-system,BlinkMacSystemFont,sans-serif}.ds-chosen{background:#1E50C8;border-color:#1E50C8;color:#FFF}.ds-held{background:#FFC21A;border-color:#1E50C8;color:#1B1500}.ds-key:focus-visible{outline:3px solid #1E50C8;outline-offset:2px;}@media (prefers-color-scheme:dark){.ds-key{background:#1C3345;border-color:#2C475A;color:#E8F2F7}.ds-chosen{background:#7FB0FF;border-color:#7FB0FF;color:#08131C}.ds-held{background:#FFCB3D;border-color:#7FB0FF;color:#1B1500}}"
+    },
+    {
+      "name": "On-screen Pad, One Line",
+      "kind": "custom",
+      "refersTo": "indicator-line",
+      "description": "What the finger is doing, over any app.",
+      "html": "<div class=\"ds-hud\"><span class=\"ds-chip\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"9\" r=\"3\"/><path d=\"M9 1.5v1M9 15.5v1M1.5 9h1M15.5 9h1M3.7 3.7l.7.7M13.6 13.6l.7.7M3.7 14.3l.7-.7M13.6 4.4l.7-.7\"/></svg></span><div class=\"ds-read\"><div><span>Brightness</span><span>94%</span></div><i><b></b></i></div></div>",
+      "css": ".ds-hud{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:340px;height:60px;padding:0 16px;border:1px solid #A9C1CF;border-radius:14px;background:rgba(214,227,234,.94);color:#0E2438;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif}.ds-chip{display:grid;place-items:center;width:38px;height:34px;border-radius:8px;background:#FFC21A;color:#1B1500}.ds-read{flex:1}.ds-read div{display:flex;justify-content:space-between;line-height:18px;margin-bottom:7px;font-variant-numeric:tabular-nums}.ds-read i{box-sizing:border-box;display:block;height:7px;border:1px solid #1E50C8;border-radius:3.5px;background:#F8FCFE;overflow:hidden}.ds-read b{display:block;width:94%;height:100%;background:#FFC21A}@media (prefers-color-scheme:dark){.ds-hud{background:rgba(14,27,38,.94);border-color:#2C475A;color:#E8F2F7}.ds-chip,.ds-read b{background:#FFCB3D}.ds-read i{border-color:#7FB0FF;background:#1C3345}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Compulsory Figures on Ice",
+    "overview": "The trackpad is a sheet of ice. A pale sheet lies on a blue-grey surround, divided by painted cobalt lines. A finger leaves a mark, the mark is read, and the sheet clears. Shapes are taught as skaters practised compulsory figures: the same figure traced three times, one over another, with the earlier tracings still visible.\n\nThe drawing of the pad carries the identity. Around it, the app is a native Mac tool: system type, SF Symbols, standard buttons, menus and switches, in flat tonal panes separated by hairlines. Light and dark follow the system, and every color has a separate value for Increase Contrast.\n\nThe system rejects a dark glass panel with a neon accent, and a plain settings form with no picture of the trackpad.",
+    "keyCharacteristics": [
+      "One pad drawing, generated from the geometry that reads the finger, used in settings, first run and the on-screen pad.",
+      "Cobalt draws the lines and marks what is chosen; yellow marks what is happening now.",
+      "State is carried by fill, texture, dash or symbol as well as color.",
+      "Overlaid tracings are the signature image.",
+      "Flat panes, one-point hairlines, almost no shadow, almost no motion."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Is Now Rule",
+        "body": "Yellow means input in progress. A completed button or matched shape turns cobalt. The only exceptions are pictures of the live state: the app icon and the One line preview in General.",
+        "section": "colors"
+      },
+      {
+        "name": "The Second Signal Rule",
+        "body": "No state depends on color alone. Off zones are hatched and dashed, a failed stroke is dotted, a selected list choice has a checkmark, and a level is a length.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Values Rule",
+        "body": "Every new color needs light, dark, light-contrast and dark-contrast values, added to `Ice`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Steady Figures Rule",
+        "body": "Changing numbers use monospaced digits, so a level reading does not shift.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Geometry Rule",
+        "body": "Every pad drawing takes its zones from `ZoneMap`: side sliders are 12% of the width, the bottom slider is 16% of the height, the button row is 24% of the height, and the canvas is the rest. Never position a zone by eye.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fixed Places Rule",
+        "body": "Zones stay in place when state changes. Only their fill, label or stroke changes.",
+        "section": "layout"
+      },
+      {
+        "name": "The Floating Only Rule",
+        "body": "Only something that floats over other content gets a shadow. Panes, boxes, rows and the pad stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every color from `Ice`, and give any new one four values.",
+      "**Do** draw every pad with `PadFace` or `PadGeometry`, so the picture and the finger agree.",
+      "**Do** pair each state color with a second signal: hatching, dash, checkmark, symbol or length.",
+      "**Do** use native buttons, menus, pickers and switches, tinted with `control` where they carry the accent.",
+      "**Do** offer a way back after a deletion.",
+      "**Do** check labels in English and Brazilian Portuguese at the 980 by 600 minimum."
+    ],
+    "donts": [
+      "**Don't** use yellow for decoration, selection, warnings or completed actions.",
+      "**Don't** show an off zone only by making it paler.",
+      "**Don't** use `line` as the tint of a native control in dark; its white content would be hard to read. Use `control`.",
+      "**Don't** add shadows to panes, boxes, rows or the pad.",
+      "**Don't** put the on-screen pad on blurred glass or give it a glow.",
+      "**Don't** animate the on-screen pad's arrival. It must be there when the key goes down."
+    ]
+  }
+}
