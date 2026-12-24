@@ -8,88 +8,95 @@ struct LayoutEditor: View {
     @Bindable var navigation: SettingsNavigation
 
     var body: some View {
-        if let draft = navigation.draft {
-            TeachView(layout: layout, draft: draft, session: session, model: model, navigation: navigation)
-        } else {
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 20) {
-                    LayoutHeader(layout: layout, model: model, navigation: navigation)
-                    Spacer(minLength: 0)
-                    PadEditor(layout: layout, session: session, model: model, zone: $navigation.zone)
-                        .aspectRatio(session.live.surface.ratio, contentMode: .fit)
-                        .frame(maxWidth: 720)
-                        .frame(maxWidth: .infinity)
-                    tryHint
-                    Spacer(minLength: 0)
-                }
-                .belowTitleBar(24)
-                Rectangle().fill(Ice.hairline).frame(width: 1)
-                ZonePanel(layout: layout, session: session, model: model, navigation: navigation)
-                    .frame(width: 300)
-                    .background(Ice.panel)
+        stage
+            .safeAreaInset(edge: .top, spacing: 0) { StatusBanner(session: session, model: model) }
+            .overlay(alignment: .bottom) { RemovalBar(model: model) }
+            .columnHeight()
+            .background { Backdrop().continuesUnderSidebars().ignoresSafeArea() }
+            .toolbar { tools }
+            .inspector(isPresented: $navigation.showsInspector) {
+                panel.columnHeight().inspectorColumnWidth(min: 270, ideal: 290, max: 360).toolbar { inspectorToggle }
             }
+            .navigationTitle(title)
+            .navigationSubtitle(navigation.draft == nil ? explanation : layout.displayName)
             .onAppear { session.mirrorsInWindow = true }
             .onDisappear { session.mirrorsInWindow = false }
             .onChange(of: layout.buttons.count) { keepZoneValid() }
             .onChange(of: layout.id) { keepZoneValid() }
-        }
     }
 
-    private var tryHint: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(L("Click a part to change it. Hold %@ to try it here.", model.preferences.activationKeys.title))
-                .font(.system(size: 12))
-                .softText()
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 8)
-            Button {
-                if let index = model.addButton(in: layout.id) { navigation.zone = .button(index) }
-            } label: {
-                Label(L("Add Button"), systemImage: "plus")
+    @ViewBuilder
+    private var stage: some View {
+        if let draft = navigation.draft {
+            TeachView(draft: draft, session: session, model: model)
+        } else {
+            VStack(spacing: 18) {
+                Spacer(minLength: 0)
+                PadEditor(layout: layout, session: session, model: model, zone: $navigation.zone)
+                    .aspectRatio(session.live.surface.ratio, contentMode: .fit)
+                    .frame(maxWidth: 760)
+                Text(L("Click a part to change it. Hold %@ to try it here.", model.preferences.activationKeys.title))
+                    .font(.callout)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
             }
-            .disabled(layout.buttons.count >= PadLayout.maximumButtons)
-            .help(L("Up to 8 buttons"))
-            .fixedSize()
+            .padding(24)
         }
     }
 
-    private func keepZoneValid() {
-        guard case .button(let index) = navigation.zone, index >= layout.buttons.count else { return }
-        navigation.zone = .button(max(0, layout.buttons.count - 1))
+    @ViewBuilder
+    private var panel: some View {
+        if let draft = navigation.draft {
+            TeachForm(layout: layout, draft: draft, session: session, model: model, navigation: navigation)
+        } else {
+            ZonePanel(layout: layout, session: session, model: model, navigation: navigation)
+        }
     }
-}
 
-struct LayoutHeader: View {
-    let layout: PadLayout
-    let model: SettingsModel
-    let navigation: SettingsNavigation
-
-    var body: some View {
-        HStack(spacing: 12) {
-            LayoutIcon(bundleID: layout.bundleID, size: 36)
-            VStack(alignment: .leading, spacing: 2) {
-                if model.isBase(layout.id) {
-                    Text(L("Every app")).font(.system(size: 20, weight: .semibold)).accessibilityAddTraits(.isHeader)
-                } else {
-                    CommittedField(text: layout.displayName, prompt: L("Layout name")) { model.rename(layout.id, to: $0) }
-                        .font(.system(size: 20, weight: .semibold))
-                        .textFieldStyle(.plain)
-                        .id(layout.id)
+    @ToolbarContentBuilder
+    private var tools: some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            if navigation.draft == nil {
+                Button {
+                    if let index = model.addButton(in: layout.id) { navigation.zone = .button(index) }
+                } label: {
+                    Label(L("Add Button"), systemImage: "plus")
                 }
-                Text(explanation).font(.system(size: 12)).softText().lineLimit(2)
+                .disabled(layout.buttons.count >= PadLayout.maximumButtons)
+                .help("\(L("Add Button")). \(L("Up to 8 buttons"))")
+                Menu {
+                    LayoutActions(layout: layout, model: model, navigation: navigation)
+                } label: {
+                    Label(L("Layout"), systemImage: "ellipsis")
+                }
+                .help(L("Layout"))
             }
-            Spacer(minLength: 12)
-            Menu {
-                LayoutActions(layout: layout, model: model, navigation: navigation)
-            } label: {
-                Label(L("Layout"), systemImage: "ellipsis.circle")
-            }
-            .fixedSize()
         }
+    }
+
+    @ToolbarContentBuilder
+    private var inspectorToggle: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Button { navigation.showsInspector.toggle() } label: {
+                Label(L("Show or hide the choices"), systemImage: "sidebar.trailing")
+            }
+            .help(L("Show or hide the choices"))
+        }
+    }
+
+    private var title: String {
+        guard let draft = navigation.draft else { return layout.displayName }
+        return draft.isNew ? L("Teach a shape") : L("Edit shape")
     }
 
     private var explanation: String {
         guard let bundleID = layout.bundleID else { return L("Used in every app that has no layout of its own") }
         return L("Used when %@ is in front", AppInfo.name(for: bundleID) ?? bundleID)
+    }
+
+    private func keepZoneValid() {
+        guard case .button(let index) = navigation.zone, index >= layout.buttons.count else { return }
+        navigation.zone = .button(max(0, layout.buttons.count - 1))
     }
 }

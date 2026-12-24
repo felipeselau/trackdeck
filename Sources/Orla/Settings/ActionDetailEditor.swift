@@ -9,12 +9,13 @@ struct ActionDetailEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle(action.kindTitle)
+            Text(action.kindTitle).font(.headline).accessibilityAddTraits(.isHeader)
             editor
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .sheetBox()
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .textFieldStyle(.roundedBorder)
     }
 
     @ViewBuilder
@@ -24,17 +25,16 @@ struct ActionDetailEditor: View {
         case .keystroke(let combo):
             ShortcutRecorder(combo: combo, session: session) { choose(.keystroke($0)) }
         case .typeText(let text):
-            CommittedField(text: text, prompt: L("Text to type")) { choose(.typeText($0)) }.iceField()
+            CommittedField(text: text, prompt: L("Text to type")) { choose(.typeText($0)) }
         case .openFile(let path):
             file(path)
         case .openLink(let link):
-            CommittedField(text: link, prompt: "https://") { choose(.openLink($0.withScheme)) }.iceField()
+            CommittedField(text: link, prompt: "https://") { choose(.openLink($0.withScheme)) }
             if !link.isEmpty, URL(string: link)?.scheme == nil {
                 Note(text: L("This link does not look complete."), kind: .problem)
             }
         case .runShortcut(let name):
             CommittedField(text: name, prompt: L("Name in the Shortcuts app")) { choose(.runShortcut(name: $0)) }
-                .iceField()
             Note(text: L("Write the name exactly as it appears in Shortcuts."))
         }
     }
@@ -44,7 +44,7 @@ struct ActionDetailEditor: View {
         if !path.isEmpty {
             HStack(spacing: 8) {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 20, height: 20)
-                Text(FileManager.default.displayName(atPath: path)).font(.system(size: 13)).lineLimit(1)
+                Text(FileManager.default.displayName(atPath: path)).lineLimit(1)
             }
             if !FileManager.default.fileExists(atPath: path) {
                 Note(text: L("This file is no longer there. Choose it again."), kind: .problem)

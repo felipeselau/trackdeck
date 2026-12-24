@@ -31,6 +31,13 @@ extension PadLive {
         return idle
     }
 
+    var isShowingCaption: Bool {
+        switch outcome {
+        case .fired, .matched, .unrecognised, .ambiguous: true
+        case nil: zone != nil && zone != .canvas
+        }
+    }
+
     private var idle: PadCaption { PadCaption(symbol: "hand.point.up", title: layout.displayName) }
 
     private func button(_ index: Int) -> PadCaption {

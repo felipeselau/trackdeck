@@ -7,22 +7,14 @@ struct SettingsRoot: View {
     @Bindable var navigation: SettingsNavigation
 
     var body: some View {
-        HStack(spacing: 0) {
-            Sidebar(session: session, model: model, navigation: navigation)
-                .frame(width: 212)
-            Rectangle().fill(Ice.hairline).frame(width: 1)
-            VStack(spacing: 0) {
-                StatusBanner(session: session, model: model)
-                detail
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        NavigationSplitView {
+            Sidebar(model: model, navigation: navigation).navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
+        } detail: {
+            detail
         }
-        .background(Ice.ground)
         .environment(model)
-        .foregroundStyle(Ice.ink)
-        .overlay(alignment: .bottom) { RemovalBar(model: model).padding(.bottom, 16) }
         .sheet(item: $navigation.sheet) { sheet in
-            SettingsSheet(sheet: sheet, session: session, model: model, navigation: navigation)
+            SettingsSheet(sheet: sheet, model: model, navigation: navigation)
         }
         .alert(L("That did not work"), isPresented: hasProblem) {
             Button(L("OK")) { navigation.problem = nil }
@@ -38,6 +30,11 @@ struct SettingsRoot: View {
         switch navigation.place {
         case .general:
             GeneralView(session: session, model: model)
+                .safeAreaInset(edge: .top, spacing: 0) { StatusBanner(session: session, model: model) }
+                .overlay(alignment: .bottom) { RemovalBar(model: model) }
+                .columnHeight()
+                .navigationTitle(L("General"))
+                .navigationSubtitle("")
         case .layout(let id):
             if let layout = model.layout(id) {
                 LayoutEditor(layout: layout, session: session, model: model, navigation: navigation)

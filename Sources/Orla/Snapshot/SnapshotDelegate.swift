@@ -11,15 +11,21 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
         return all.filter { $0 == chosen }
     }
 
+    private var looks: [SnapshotLook] {
+        guard let chosen = UserDefaults.standard.string(forKey: "snapshotLook") else { return SnapshotLook.allCases }
+        return SnapshotLook.allCases.filter { $0.rawValue == chosen }
+    }
+
     init(directory: URL) { self.directory = directory }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Task {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let only = UserDefaults.standard.string(forKey: "snapshotOnly") ?? ""
             for language in languages {
                 L10n.use(language)
-                for look in SnapshotLook.allCases {
-                    for scene in SnapshotScene.all() where look.isEveryday || scene.showsInContrast {
+                for look in looks {
+                    for scene in SnapshotScene.all() where scene.name.hasPrefix(only) && (look.isEveryday || scene.showsInContrast) {
                         await render(scene, look: look, language: language)
                     }
                 }
@@ -31,43 +37,56 @@ final class SnapshotDelegate: NSObject, NSApplicationDelegate {
     private func render(_ scene: SnapshotScene, look: SnapshotLook, language: String) async {
         let stage = SnapshotStage()
         scene.prepare(stage)
-        let window = SnapshotWindow(
-            contentRect: NSRect(x: -9000, y: -9000, width: scene.size.width, height: scene.size.height),
-            styleMask: [.borderless], backing: .buffered, defer: false
-        )
-        window.isReleasedWhenClosed = false
-        Ice.forcesContrast = look == .contrast
-        window.appearance = NSAppearance(named: look.appearance)
-        window.backgroundColor = scene.isFloating ? .clear : .windowBackgroundColor
-        window.isOpaque = !scene.isFloating
         let content = scene.view(stage)
             .environment(\.controlActiveState, .key)
             .environment(\._colorSchemeContrast, look == .contrast ? .increased : .standard)
             .transaction { $0.disablesAnimations = true }
-        let view = NSHostingView(rootView: content)
-        view.sizingOptions = []
-        window.contentView = view
-        window.setContentSize(scene.size)
-        window.orderFrontRegardless()
-        window.makeFirstResponder(nil)
-        try? await Task.sleep(for: .milliseconds(260))
-        window.makeFirstResponder(nil)
-        try? await Task.sleep(for: .milliseconds(40))
-        view.layoutSubtreeIfNeeded()
-        write(view, size: scene.size, to: directory.appendingPathComponent("\(scene.name)-\(look.rawValue)-\(language).png"))
-        window.orderOut(nil)
-        window.contentView = nil
+        let frame = NSRect(origin: NSPoint(x: 60, y: 60), size: scene.size)
+        var windows: [NSWindow] = []
+        if let ground = scene.ground {
+            windows = [
+                panel(content, frame: frame, look: look),
+                panel(SnapshotGroundView(ground: ground), frame: frame, look: look),
+            ]
+        } else {
+            let window = SnapshotWindow.make(
+                size: scene.size, minimum: scene.size, title: AppIdentity.name, hasToolbar: scene.hasToolbar, content: content
+            )
+            if !scene.hasToolbar, scene.name.hasPrefix("sheet") {
+                for kind in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] { window.standardWindowButton(kind)?.isHidden = true }
+            }
+            window.appearance = NSAppearance(named: look.appearance)
+            window.setFrame(frame, display: true)
+            windows = [window]
+        }
+        for window in windows {
+            window.level = NSWindow.Level(rawValue: NSWindow.Level.normal.rawValue - 1)
+            window.ignoresMouseEvents = true
+        }
+        windows.last?.orderBack(nil)
+        if windows.count > 1 { windows[0].order(.above, relativeTo: windows[1].windowNumber) }
+        try? await Task.sleep(for: .milliseconds(scene.hasToolbar ? 700 : 320))
+        windows[0].makeFirstResponder(nil)
+        try? await Task.sleep(for: .milliseconds(80))
+        if let image = WindowCapture.image(of: windows, in: frame) {
+            let url = directory.appendingPathComponent("\(scene.name)-\(look.rawValue)-\(language).png")
+            try? NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: url)
+        }
+        for window in windows {
+            window.orderOut(nil)
+            window.contentViewController = nil
+            window.contentView = nil
+        }
     }
 
-    private func write(_ view: NSView, size: NSSize, to url: URL) {
-        guard let bitmap = NSBitmapImageRep(
-            bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
-            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
-        ) else { return }
-        bitmap.size = size
-        view.cacheDisplay(in: view.bounds, to: bitmap)
-        try? bitmap.representation(using: .png, properties: [:])?.write(to: url)
+    private func panel(_ content: some View, frame: NSRect, look: SnapshotLook) -> NSWindow {
+        let panel = IndicatorPanel()
+        panel.appearance = NSAppearance(named: look.appearance)
+        let hosting = NSHostingView(rootView: content)
+        hosting.sizingOptions = []
+        panel.contentView = hosting
+        panel.setFrame(frame, display: true)
+        return panel
     }
 }
 

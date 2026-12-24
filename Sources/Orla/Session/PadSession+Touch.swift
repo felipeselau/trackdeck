@@ -63,6 +63,7 @@ extension PadSession {
         case .strokeEnded(let stroke):
             read(stroke)
         case .ended:
+            keepLevel()
             if live.outcome == nil { live.clean() }
             live.zone = nil
         }
@@ -74,6 +75,14 @@ extension PadSession {
         live.travel += steps
         live.level = activePerformer.level(of: function)
         feel()
+    }
+
+    private func keepLevel() {
+        if case .slider(let edge) = live.zone { live.levels[edge] = live.level }
+    }
+
+    func readLevels() {
+        for edge in PadEdge.allCases { live.levels[edge] = live.layout.slider(on: edge).flatMap(activePerformer.level) }
     }
 
     private func fire(_ index: Int) {

@@ -2,6 +2,32 @@ import OrlaCore
 import SwiftUI
 
 struct TeachView: View {
+    let draft: ShapeDraft
+    let session: PadSession
+    let model: SettingsModel
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Spacer(minLength: 0)
+            Text(L("Hold %@ and draw on the trackpad, or draw here with the pointer. One stroke, in the same direction each time.", model.preferences.activationKeys.title))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: 520)
+            DrawingSheet(draft: draft, live: session.live, surface: surface) { draft.add($0, surface: surface) }
+                .aspectRatio(surface.ratio, contentMode: .fit)
+                .frame(maxWidth: 760)
+            SampleStrip(draft: draft, surface: surface)
+            Spacer(minLength: 0)
+        }
+        .padding(24)
+        .onAppear { session.onStrokeCaptured = { draft.add($0, surface: surface) } }
+        .onDisappear { session.onStrokeCaptured = nil }
+    }
+
+    private var surface: PadSurface { session.live.surface }
+}
+
+struct TeachForm: View {
     let layout: PadLayout
     @Bindable var draft: ShapeDraft
     let session: PadSession
@@ -9,68 +35,34 @@ struct TeachView: View {
     let navigation: SettingsNavigation
 
     var body: some View {
-        HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-                Spacer(minLength: 0)
-                DrawingSheet(draft: draft, live: session.live, surface: surface) { draft.add($0, surface: surface) }
-                    .aspectRatio(surface.ratio, contentMode: .fit)
-                    .frame(maxWidth: 720)
-                    .frame(maxWidth: .infinity)
-                SampleStrip(draft: draft, surface: surface)
-                Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 14) {
+            Group {
+                VStack(alignment: .leading, spacing: 6) {
+                    title(L("Name"))
+                    TextField(L("Name"), text: $draft.name, prompt: Text(L("Circle, arrow, letter M…"))).textFieldStyle(.roundedBorder)
+                }
+                if let other = draft.conflict(in: layout, surface: session.live.surface) {
+                    Note(text: L("Very close to “%@”. {app} may mix them up. Try a different shape or direction.", other.name), kind: .warning)
+                }
+                title(L("Action")).padding(.bottom, -8)
             }
-            .belowTitleBar(24)
-            Rectangle().fill(Ice.hairline).frame(width: 1)
-            form.frame(width: 300).background(Ice.panel)
-        }
-        .onAppear {
-            session.mirrorsInWindow = true
-            session.onStrokeCaptured = { draft.add($0, surface: surface) }
-        }
-        .onDisappear {
-            session.mirrorsInWindow = false
-            session.onStrokeCaptured = nil
-        }
-    }
-
-    private var surface: PadSurface { session.live.surface }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(draft.isNew ? L("Teach a shape") : L("Edit shape"))
-                .font(.system(size: 20, weight: .semibold))
-                .accessibilityAddTraits(.isHeader)
-            Text(L("Hold %@ and draw on the trackpad, or draw here with the pointer. One stroke, in the same direction each time.", model.preferences.activationKeys.title))
-                .font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    private var form: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 6) {
-                SectionTitle(L("Name"))
-                TextField(L("Name"), text: $draft.name, prompt: Text(verbatim: ""))
-                    .icePrompt(L("Circle, arrow, letter M…"), isShown: draft.name.isEmpty)
-                    .iceField()
-            }
-            if let other = draft.conflict(in: layout, surface: surface) {
-                Note(text: L("Very close to “%@”. Orla may mix them up. Try a different shape or direction.", other.name), kind: .warning)
-            }
-            SectionTitle(L("Action")).padding(.bottom, -8)
+            .padding(.horizontal, 16)
             picker(draft.action)
-            if let missing { Text(missing).font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true) }
-            HStack {
-                Button(L("Cancel"), role: .cancel) { navigation.draft = nil }.keyboardShortcut(.cancelAction)
-                Spacer()
-                Button(L("Save Shape"), action: save)
-                    .keyboardShortcut(.defaultAction)
-                    .tint(Ice.control)
-                    .disabled(missing != nil)
+            VStack(alignment: .leading, spacing: 12) {
+                if let missing { Text(missing).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+                HStack {
+                    Button(L("Cancel"), role: .cancel) { navigation.draft = nil }.keyboardShortcut(.cancelAction)
+                    Spacer()
+                    Button(L("Save Shape"), action: save).keyboardShortcut(.defaultAction).disabled(missing != nil)
+                }
             }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
         }
-        .belowTitleBar(20)
+        .padding(.top, 14)
     }
+
+    private func title(_ text: String) -> some View { Text(text).font(.headline).accessibilityAddTraits(.isHeader) }
 
     private func picker(_ current: PadAction) -> some View {
         ActionPicker(action: current, session: session) { next in

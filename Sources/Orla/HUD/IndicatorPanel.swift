@@ -12,7 +12,7 @@ final class IndicatorPanel: NSPanel {
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = true
+        hasShadow = false
         ignoresMouseEvents = true
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
@@ -21,6 +21,11 @@ final class IndicatorPanel: NSPanel {
 
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+
+    @objc dynamic func hasKeyAppearance() -> Bool { true }
+    @objc dynamic func _hasKeyAppearance() -> Bool { true }
+    @objc dynamic func _hasActiveAppearance() -> Bool { true }
+    @objc dynamic func _hasActiveControls() -> Bool { true }
 }
 
 @MainActor
@@ -46,7 +51,26 @@ final class IndicatorController: PadIndicator {
             context.duration = 0
             panel.animator().alphaValue = 1
         }
+        let opens = !panel.isVisible && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         panel.orderFrontRegardless()
+        if opens { swell() }
+    }
+
+    static func shrunk(_ layer: CALayer) -> CATransform3D {
+        let x = layer.bounds.width * (0.5 - layer.anchorPoint.x)
+        let y = layer.bounds.height * (0.5 - layer.anchorPoint.y)
+        let moved = CATransform3DMakeTranslation(x, y, 0)
+        return CATransform3DTranslate(CATransform3DScale(moved, 0.94, 0.94, 1), -x, -y, 0)
+    }
+
+    private func swell() {
+        guard let layer = panel.contentView?.layer else { return }
+        let animation = CABasicAnimation(keyPath: "sublayerTransform")
+        animation.fromValue = Self.shrunk(layer)
+        animation.toValue = CATransform3DIdentity
+        animation.duration = 0.18
+        animation.timingFunction = CAMediaTimingFunction(controlPoints: 0.2, 0.9, 0.3, 1)
+        layer.add(animation, forKey: "swell")
     }
 
     func hide(afterOutcome: Bool) {
@@ -88,12 +112,13 @@ final class IndicatorController: PadIndicator {
         let area = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         let size = IndicatorView.size(for: preferences.indicatorStyle, surface: live.surface)
         guard preferences.indicatorPlacement == .besidePointer else {
-            return NSRect(x: area.midX - size.width / 2, y: area.minY + 32, width: size.width, height: size.height)
+            return NSRect(x: area.midX - size.width / 2, y: area.minY + 32 - IndicatorView.margin, width: size.width, height: size.height)
         }
-        let gap = 28.0
+        let gap = 28.0 - IndicatorView.margin
+        let edge = 8.0 - IndicatorView.margin
         let fitsRight = pointer.x + gap + size.width <= area.maxX
         let x = fitsRight ? pointer.x + gap : pointer.x - gap - size.width
-        let y = min(max(pointer.y - size.height / 2, area.minY + 8), area.maxY - size.height - 8)
-        return NSRect(x: max(area.minX + 8, x), y: y, width: size.width, height: size.height)
+        let y = min(max(pointer.y - size.height / 2, area.minY + edge), area.maxY - size.height - edge)
+        return NSRect(x: max(area.minX + edge, x), y: y, width: size.width, height: size.height)
     }
 }

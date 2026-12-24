@@ -20,10 +20,12 @@ final class SettingsNavigation {
     }
 
     var place: Place
-    var zone: PadZone? = .button(0)
+    var zone: PadZone? = .button(0) { didSet { showsInspector = true } }
     var draft: ShapeDraft?
     var sheet: Sheet?
     var problem: String?
+    var renaming: UUID?
+    var showsInspector = true
 
     init(place: Place) { self.place = place }
 

@@ -17,6 +17,7 @@ final class PadLive {
     var zone: PadZone?
     var position = 0.0
     var level: Double?
+    var levels: [PadEdge: Double] = [:]
     var travel = 0
     var stroke: [PadPoint] = []
     var outcome: PadOutcome?

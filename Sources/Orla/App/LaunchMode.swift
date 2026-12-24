@@ -5,6 +5,7 @@ enum LaunchMode {
     case demo
     case snapshot(URL)
     case icon(URL)
+    case identity(URL)
 
     static func parse(_ arguments: [String]) -> LaunchMode {
         func value(after flag: String) -> URL? {
@@ -13,6 +14,7 @@ enum LaunchMode {
         }
         if let directory = value(after: "--snapshot") { return .snapshot(directory) }
         if let directory = value(after: "--icon") { return .icon(directory) }
+        if let directory = value(after: "--identity") { return .identity(directory) }
         return arguments.contains("--demo") ? .demo : .normal
     }
 }

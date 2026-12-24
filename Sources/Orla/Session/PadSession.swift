@@ -88,6 +88,7 @@ final class PadSession {
         needsLift = true
         live.isActive = true
         if !(mirrorsInWindow && isWindowFront()) { indicator?.show(live, preferences: model.preferences) }
+        readLevels()
         do {
             try touch.start()
             hasTouchProblem = false

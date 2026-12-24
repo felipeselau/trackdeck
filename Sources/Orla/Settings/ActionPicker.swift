@@ -10,62 +10,38 @@ struct ActionPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if ActionKind(action) != nil {
-                ActionDetailEditor(action: action, session: session, choose: choose)
+                ActionDetailEditor(action: action, session: session, choose: choose).padding(.horizontal, 16)
             }
-            VStack(spacing: 0) {
-                search
-                Rectangle().fill(Ice.hairline).frame(height: 1)
-                results
-            }
-            .sheetBox()
+            SearchField(prompt: L("Search actions"), text: $query).padding(.horizontal, 16)
+            results
         }
-    }
-
-    private var search: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass").softText()
-            TextField(L("Search actions"), text: $query, prompt: Text(verbatim: ""))
-                .icePrompt(L("Search actions"), isShown: query.isEmpty).textFieldStyle(.plain)
-            if !query.isEmpty {
-                Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
-                    .buttonStyle(.plain)
-                    .softText()
-                    .accessibilityLabel(L("Clear search"))
-            }
-        }
-        .font(.system(size: 13))
-        .padding(.horizontal, 12)
-        .frame(height: 34)
     }
 
     @ViewBuilder
     private var results: some View {
         let groups = ActionGroup.matching(query)
         if groups.isEmpty {
-            VStack(spacing: 4) {
-                Text(L("No action called “%@”", query)).font(.system(size: 13, weight: .medium)).multilineTextAlignment(.center)
+            VStack(spacing: 6) {
+                Text(L("No action called “%@”", query)).font(.headline)
                 Text(L("Clear the search and pick “Keyboard shortcut” to use one the app already has."))
-                    .font(.system(size: 12)).softText().multilineTextAlignment(.center)
+                    .font(.callout).foregroundStyle(.secondary)
+                Button(L("Clear search")) { query = "" }.padding(.top, 6)
             }
-            .padding(20)
+            .multilineTextAlignment(.center)
+            .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         } else {
             ScrollViewReader { scroller in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 2) {
-                        ForEach(groups) { group in
-                            Text(group.title)
-                                .font(.system(size: 11, weight: .semibold))
-                                .softText()
-                                .padding(.horizontal, 8)
-                                .padding(.top, group.id == groups.first?.id ? 4 : 12)
-                                .padding(.bottom, 2)
-                                .accessibilityAddTraits(.isHeader)
-                            ForEach(group.entries) { entry in row(entry) }
+                List(selection: selection(groups)) {
+                    ForEach(groups) { group in
+                        Section(group.title) {
+                            ForEach(group.entries) { entry in
+                                PickerRow(symbol: entry.action.symbol, title: entry.title, isSelected: isSelected(entry)).id(entry.id)
+                            }
                         }
                     }
-                    .padding(6)
                 }
+                .panelList()
                 .onAppear {
                     if let current = groups.flatMap(\.entries).first(where: isSelected) { scroller.scrollTo(current.id, anchor: .center) }
                 }
@@ -73,20 +49,38 @@ struct ActionPicker: View {
         }
     }
 
-    private func row(_ entry: ActionEntry) -> some View {
-        let isSelected = isSelected(entry)
-        return Button {
-            if !isSelected { choose(entry.action) }
-        } label: {
-            PickerRow(symbol: entry.action.symbol, title: entry.title, isSelected: isSelected)
+    private func selection(_ groups: [ActionGroup]) -> Binding<PadAction?> {
+        Binding { groups.flatMap(\.entries).first(where: isSelected)?.id } set: { next in
+            guard let next, let entry = groups.flatMap(\.entries).first(where: { $0.id == next }), !isSelected(entry) else { return }
+            choose(next)
         }
-        .buttonStyle(RowButtonStyle(isSelected: isSelected))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .id(entry.id)
     }
 
     private func isSelected(_ entry: ActionEntry) -> Bool {
         if let kind = ActionKind(action) { return ActionKind(entry.action) == kind }
         return entry.action == action
     }
+}
+
+struct PickerRow: View {
+    let symbol: String
+    let title: String
+    var isSelected = false
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: symbol).frame(width: 22)
+            Text(title).lineLimit(1).truncationMode(.tail)
+            Spacer(minLength: 4)
+            if isSelected { Image(systemName: "checkmark").fontWeight(.semibold).accessibilityHidden(true) }
+        }
+    }
+}
+
+extension View {
+    func columnHeight() -> some View {
+        frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
+    }
+
+    func panelList() -> some View { listStyle(.inset).scrollContentBackground(.hidden) }
 }

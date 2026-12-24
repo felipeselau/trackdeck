@@ -13,5 +13,7 @@ enum L10n {
 @MainActor
 func L(_ key: String, _ arguments: CVarArg...) -> String {
     let format = L10n.bundle.localizedString(forKey: key, value: key, table: nil)
-    return arguments.isEmpty ? format : String(format: format, arguments: arguments)
+    guard !arguments.isEmpty else { return format.replacingOccurrences(of: "{app}", with: AppIdentity.name) }
+    let name = AppIdentity.name.replacingOccurrences(of: "%", with: "%%")
+    return String(format: format.replacingOccurrences(of: "{app}", with: name), arguments: arguments)
 }

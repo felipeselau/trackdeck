@@ -39,7 +39,7 @@ struct AddLayoutView: View {
             HStack {
                 Spacer()
                 Button(L("Cancel"), role: .cancel) { navigation.sheet = nil }.keyboardShortcut(.cancelAction)
-                Button(L("Add Layout"), action: add).keyboardShortcut(.defaultAction).tint(Ice.control).disabled(chosen == nil)
+                Button(L("Add Layout"), action: add).keyboardShortcut(.defaultAction).disabled(chosen == nil)
             }
         }
         .padding(20)
@@ -48,33 +48,29 @@ struct AddLayoutView: View {
     }
 
     private var appList: some View {
-        ScrollView {
-            VStack(spacing: 2) {
-                ForEach(apps) { app in
-                    Button { chosen = app } label: {
-                        HStack(spacing: 10) {
-                            LayoutIcon(bundleID: app.bundleID, size: 24)
-                            Text(app.name).font(.system(size: 13)).lineLimit(1)
-                            Spacer()
-                            if existing(app) {
-                                Text(L("Has a layout")).font(.system(size: 12)).opacity(0.8)
-                            }
-                        }
-                        .padding(.horizontal, 8)
-                        .frame(height: 34)
-                    }
-                    .buttonStyle(RowButtonStyle(isSelected: chosen == app))
-                    .accessibilityAddTraits(chosen == app ? .isSelected : [])
+        List(selection: chosenID) {
+            ForEach(apps) { app in
+                HStack(spacing: 10) {
+                    LayoutIcon(bundleID: app.bundleID, size: 24)
+                    Text(app.name).lineLimit(1)
+                    Spacer()
+                    if existing(app) { Text(L("Has a layout")).font(.callout).foregroundStyle(.secondary) }
                 }
-                if apps.isEmpty {
-                    Text(L("No other apps are open. Choose one from your Applications folder."))
-                        .font(.system(size: 13)).softText().padding(24)
-                }
+                .padding(.vertical, 2)
+                .tag(app.bundleID)
             }
-            .padding(6)
-            .frame(maxWidth: .infinity)
         }
-        .sheetBox()
+        .listStyle(.bordered)
+        .overlay {
+            if apps.isEmpty {
+                Text(L("No other apps are open. Choose one from your Applications folder."))
+                    .foregroundStyle(.secondary).multilineTextAlignment(.center).padding(24)
+            }
+        }
+    }
+
+    private var chosenID: Binding<String?> {
+        Binding { chosen?.bundleID } set: { id in chosen = apps.first { $0.bundleID == id } }
     }
 
     @ViewBuilder

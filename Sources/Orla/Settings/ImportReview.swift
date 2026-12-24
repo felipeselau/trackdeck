@@ -19,13 +19,16 @@ struct ImportReview: View {
             PanelTitle(
                 title: L("Import “%@”?", layout.name),
                 detail: actions.isEmpty
-                    ? L("This layout only uses Orla’s built-in actions.")
+                    ? L("This layout only uses {app}’s built-in actions.")
                     : L("This layout can do the following on your Mac. Import it only if you trust where it came from.")
             )
             HStack(alignment: .top, spacing: 16) {
                 PadFace(layout: layout, detail: .symbols)
                     .aspectRatio(PadSurface.builtIn.ratio, contentMode: .fit)
-                    .frame(width: 200)
+                    .padding(12)
+                    .frame(width: 236)
+                    .background { Backdrop() }
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .accessibilityHidden(true)
                 if !actions.isEmpty { list }
             }
@@ -49,7 +52,7 @@ struct ImportReview: View {
             }
         }
         .padding(20)
-        .frame(width: 560, height: 400)
+        .frame(width: 580, height: 400)
     }
 
     private var actions: [PadAction] { layout.sensitiveActions }
@@ -71,8 +74,8 @@ struct ImportReview: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: action.symbol).frame(width: 20)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(action.kindTitle).font(.system(size: 13, weight: .medium))
-                            Text(action.fullDescription).font(.system(size: 12)).softText().textSelection(.enabled)
+                            Text(action.kindTitle).fontWeight(.medium)
+                            Text(action.fullDescription).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
                         }
                     }
                 }
@@ -80,6 +83,6 @@ struct ImportReview: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .sheetBox()
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }

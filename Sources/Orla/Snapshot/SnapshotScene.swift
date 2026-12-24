@@ -5,7 +5,8 @@ import SwiftUI
 struct SnapshotScene {
     let name: String
     let size: NSSize
-    var isFloating = false
+    var ground: SnapshotGround?
+    var hasToolbar = false
     var showsInContrast = false
     let prepare: (SnapshotStage) -> Void
     let view: (SnapshotStage) -> AnyView
@@ -16,7 +17,7 @@ struct SnapshotScene {
         _ name: String, small: Bool = false, contrast: Bool = false, prepare: @escaping (SnapshotStage) -> Void
     ) -> SnapshotScene {
         let size = small ? NSSize(width: 980, height: 600) : NSSize(width: 1120, height: 700)
-        return SnapshotScene(name: name, size: size, showsInContrast: contrast, prepare: prepare) { stage in
+        return SnapshotScene(name: name, size: size, hasToolbar: true, showsInContrast: contrast, prepare: prepare) { stage in
             AnyView(SettingsRoot(session: stage.session, model: stage.model, navigation: stage.navigation))
         }
     }
@@ -53,7 +54,10 @@ struct SnapshotScene {
                 stage.navigation.zone = .button(0)
             },
             window("settings-app-layout") { stage in
-                if let first = stage.model.configuration.appLayouts.first { stage.navigation.open(first.id) }
+                if let first = stage.model.configuration.appLayouts.first {
+                    stage.navigation.open(first.id)
+                    stage.navigation.renaming = first.id
+                }
             },
             window("settings-live") { $0.slide(.left) },
             window("settings-no-permission", small: true) { $0.session.status = .needsPermission },

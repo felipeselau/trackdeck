@@ -18,6 +18,8 @@ struct KeyChooser: View {
         _combines = State(initialValue: model.preferences.activationKeys.count > 1)
     }
 
+    private let cap = RoundedRectangle(cornerRadius: 11, style: .continuous)
+
     private var keys: Set<ActivationKey> { model.preferences.activationKeys }
 
     var body: some View {
@@ -32,8 +34,8 @@ struct KeyChooser: View {
                 key(.leftControl, width: 44)
                 key(.leftOption, width: 44)
                 key(.leftCommand, width: 54)
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .strokeBorder(Ice.hairline)
+                cap
+                    .strokeBorder(.primary.opacity(0.14))
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 key(.rightCommand, width: 54)
@@ -47,11 +49,10 @@ struct KeyChooser: View {
             HStack(spacing: 14) {
                 Button(recording == nil ? L("Record Key…") : L("Cancel")) { recording == nil ? record() : stopRecording() }
                 Toggle(L("Combine keys"), isOn: Binding { combines } set: { combine($0) })
-                .toggleStyle(IceCheckbox())
-                    .font(.system(size: 13))
+                    .toggleStyle(.checkbox)
                     .disabled(recording != nil)
             }
-            Text(summary).font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true)
+            Text(summary).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: 480)
         .onAppear(perform: listen)
@@ -82,10 +83,11 @@ struct KeyChooser: View {
         return Button { choose(key) } label: {
             Text(key.glyph)
                 .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(isHeld ? Ice.onLive : isOn ? Ice.onLine : Ice.ink)
+                .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                 .frame(width: width, height: 44)
-                .background(isHeld ? Ice.live : isOn ? Ice.line : Ice.sheet, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(isOn ? Ice.line : Ice.hairline))
+                .background(isOn ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.primary.opacity(0.07)), in: cap)
+                .overlay { cap.strokeBorder(.primary.opacity(isHeld ? 0.9 : 0.14), lineWidth: isHeld ? 2.5 : 1) }
+                .scaleEffect(isHeld ? 0.92 : 1)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

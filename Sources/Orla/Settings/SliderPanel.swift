@@ -9,47 +9,54 @@ struct SliderPanel: View {
     @State private var editsUp = true
     @State private var showsList = false
 
+    private enum Choice: Hashable { case off, function(SliderFunction), custom }
+
     private var function: SliderFunction? { layout.slider(on: edge) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 14) {
             PanelTitle(title: edge.title, detail: edge == .bottom
                 ? L("Slide a finger left or right along the bottom.")
                 : L("Slide a finger up or down along this edge."))
+                .padding(.horizontal, 16)
             if !showsList, case .custom(let up, let down) = function {
                 custom(up, down)
             } else {
                 functions
             }
         }
-        .belowTitleBar(20)
+        .padding(.top, 14)
     }
 
     private var functions: some View {
-        ScrollView {
-            VStack(spacing: 2) {
-                option(nil)
-                ForEach(SliderFunction.builtIns, id: \.self) { option($0) }
-                option(.custom(up: .system(.nextTab), down: .system(.previousTab)))
-            }
-            .padding(6)
+        List(selection: selection) {
+            row(.off, "circle.dashed", L("Off, keep it as trackpad"))
+            ForEach(SliderFunction.builtIns, id: \.self) { row(.function($0), $0.symbol, $0.title) }
+            row(.custom, blank.symbol, blank.title)
         }
-        .sheetBox()
+        .panelList()
     }
 
-    private func option(_ choice: SliderFunction?) -> some View {
-        let isSelected = choice == function || (choice?.isCustom == true && function?.isCustom == true)
-        return Button {
+    private func row(_ choice: Choice, _ symbol: String, _ title: String) -> some View {
+        PickerRow(symbol: symbol, title: title, isSelected: choice == current)
+            .tag(choice)
+    }
+
+    private var blank: SliderFunction { .custom(up: .system(.nextTab), down: .system(.previousTab)) }
+
+    private var current: Choice { function.map { $0.isCustom ? .custom : .function($0) } ?? .off }
+
+    private var selection: Binding<Choice?> {
+        Binding { current == .custom ? nil : current } set: { choice in
+            guard let choice else { return }
             showsList = false
-            if !isSelected { model.setSlider(choice, on: edge, in: layout.id) }
-        } label: {
-            PickerRow(
-                symbol: choice?.symbol ?? "circle.dashed",
-                title: choice?.title ?? L("Off, keep it as trackpad"), isSelected: isSelected
-            )
+            guard choice != current else { return }
+            switch choice {
+            case .off: model.setSlider(nil, on: edge, in: layout.id)
+            case .function(let next): model.setSlider(next, on: edge, in: layout.id)
+            case .custom: model.setSlider(blank, on: edge, in: layout.id)
+            }
         }
-        .buttonStyle(RowButtonStyle(isSelected: isSelected))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func custom(_ up: PadAction, _ down: PadAction) -> some View {
@@ -59,10 +66,12 @@ struct SliderPanel: View {
                 Text(edge == .bottom ? L("To the left") : L("Downwards")).tag(false)
             }
             .pickerStyle(.segmented)
-            .tint(Ice.control)
             .labelsHidden()
+            .padding(.horizontal, 16)
             picker(up, down, isUp: editsUp).id(editsUp)
             Button(L("Choose a Ready-Made Slider")) { showsList = true }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 14)
         }
     }
 
@@ -73,24 +82,5 @@ struct SliderPanel: View {
                 on: edge, in: layout.id
             )
         }
-    }
-}
-
-struct PickerRow: View {
-    let symbol: String
-    let title: String
-    var isSelected = false
-
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: symbol).frame(width: 22)
-            Text(title).lineLimit(1).truncationMode(.tail)
-            Spacer(minLength: 4)
-            if isSelected { Image(systemName: "checkmark").fontWeight(.semibold) }
-        }
-        .font(.system(size: 13))
-        .padding(.horizontal, 8)
-        .frame(height: 28)
-        .frame(maxWidth: .infinity)
     }
 }

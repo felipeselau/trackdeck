@@ -3,37 +3,58 @@ import SwiftUI
 
 struct LiveStroke: View {
     let live: PadLive
-    var isFitted = false
+
+    var body: some View {
+        if live.zone == .canvas, live.outcome == nil {
+            Canvas { context, size in
+                let points = live.stroke.map(PadGeometry(size: size).point)
+                context.trace(points, weight: size.width > 340 ? 6 : 5)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+struct FittedStroke: View {
+    let live: PadLive
+    var weight = 3.0
 
     var body: some View {
         Canvas { context, size in
-            let geometry = PadGeometry(size: size)
-            let weight = size.width > 320 ? 4.0 : 2.5
-            let room = CGRect(origin: .zero, size: size).insetBy(dx: weight * 2, dy: weight * 2)
-            let points = isFitted
-                ? Stroke(points: live.stroke).fitted(in: room, surface: live.surface)
-                : live.stroke.map(geometry.point)
+            let room = CGRect(origin: .zero, size: size).insetBy(dx: weight * 1.5, dy: weight * 1.5)
+            let points = Stroke(points: live.stroke).fitted(in: room, surface: live.surface)
             guard points.count > 1 else { return }
             let path = Path.tracing(points)
-            func line(_ width: Double, dash: [CGFloat] = []) -> StrokeStyle {
-                StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round, dash: dash)
-            }
             switch live.outcome {
             case .matched(let shape):
                 let bounds = path.boundingRect
                 for sample in shape.samples {
-                    let traced = Path.tracing(sample.fitted(in: bounds, surface: live.surface))
-                    context.stroke(traced, with: .color(Ice.line.opacity(0.4)), style: line(weight * 0.7))
+                    let taught = Path.tracing(sample.fitted(in: bounds, surface: live.surface))
+                    context.stroke(taught, with: .color(.primary.opacity(0.28)), style: .pen(weight * 0.6))
                 }
-                context.stroke(path, with: .color(Ice.line), style: line(weight))
+                context.trace(points, weight: weight * 1.25)
             case .unrecognised, .ambiguous:
-                context.stroke(path, with: .color(Ice.alert), style: line(weight, dash: [weight, weight * 2.6]))
+                context.stroke(path, with: .color(.red), style: .pen(weight, dash: [weight, weight * 2.4]))
             default:
-                context.stroke(path, with: .color(Ice.live), style: line(weight * 3))
-                context.stroke(path, with: .color(Ice.onLive), style: line(weight))
+                context.trace(points, weight: weight * 1.25)
             }
         }
-        .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+}
+
+extension GraphicsContext {
+    func trace(_ points: [CGPoint], weight: Double) {
+        guard points.count > 1 else { return }
+        let path = Path.tracing(points)
+        stroke(path, with: .color(.accentColor), style: .pen(weight))
+        if environment.colorScheme == .dark { stroke(path, with: .color(.white.opacity(0.85)), style: .pen(weight * 0.3)) }
+    }
+}
+
+extension StrokeStyle {
+    static func pen(_ width: Double, dash: [CGFloat] = []) -> StrokeStyle {
+        StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round, dash: dash)
     }
 }

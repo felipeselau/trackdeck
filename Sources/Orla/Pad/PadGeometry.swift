@@ -18,6 +18,10 @@ struct PadGeometry {
         )
     }
 
+    var gap: CGFloat { min(10, max(5, size.width * 0.018)) }
+
+    func piece(_ rect: CGRect) -> CGRect { rect.insetBy(dx: gap / 2, dy: gap / 2) }
+
     func point(_ point: PadPoint) -> CGPoint {
         CGPoint(x: point.x * size.width, y: (1 - point.y) * size.height)
     }

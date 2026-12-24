@@ -11,21 +11,21 @@ struct DrawingSheet: View {
     var body: some View {
         GeometryReader { proxy in
             let geometry = PadGeometry(size: proxy.size)
-            let corner = proxy.size.width * 0.045
+            let shape = PieceShape(corner: proxy.size.width * ZoneMap.sliderWidth / 2)
             ZStack {
-                Ice.sheet
                 Canvas { context, size in draw(context, size) }
                 if draft.samples.isEmpty, stroke.isEmpty {
                     VStack(spacing: 6) {
-                        Text(L("Draw the shape here")).font(.system(size: 15, weight: .medium))
-                        Text(L("Three times, one over another")).font(.system(size: 13)).softText()
+                        Text(L("Draw the shape here")).font(.title3.weight(.semibold))
+                        Text(L("Three times, one over another")).foregroundStyle(.secondary)
                     }
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipShape(shape)
+            .glass(in: shape)
             .overlay {
-                RoundedRectangle(cornerRadius: corner, style: .continuous)
-                    .strokeBorder(live.isActive ? Ice.live : Ice.line, lineWidth: live.isActive ? 5 : 2.5)
+                if live.isActive { shape.inset(by: -3).strokeBorder(Color.accentColor, lineWidth: 3) }
             }
             .overlay(alignment: .bottom) { problem }
             .contentShape(Rectangle())
@@ -48,9 +48,9 @@ struct DrawingSheet: View {
     @ViewBuilder
     private var problem: some View {
         if let text = draft.problem {
-            Label(text, systemImage: "exclamationmark.triangle")
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Ice.alert)
+            Label(text, systemImage: "exclamationmark.triangle.fill")
+                .symbolRenderingMode(.multicolor)
+                .fontWeight(.medium)
                 .multilineTextAlignment(.center)
                 .padding(16)
         }
@@ -58,18 +58,14 @@ struct DrawingSheet: View {
 
     private func draw(_ context: GraphicsContext, _ size: CGSize) {
         let geometry = PadGeometry(size: size)
-        let style = StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)
         for sample in draft.samples {
             let points = sample.points.map(geometry.point)
-            context.stroke(.tracing(points), with: .color(Ice.line.opacity(0.42)), style: style)
+            context.stroke(.tracing(points), with: .color(.accentColor.opacity(0.45)), style: .pen(3.5))
             if let start = points.first {
-                context.fill(Path(ellipseIn: CGRect(x: start.x - 5, y: start.y - 5, width: 10, height: 10)), with: .color(Ice.line))
+                context.fill(Path(ellipseIn: CGRect(x: start.x - 6, y: start.y - 6, width: 12, height: 12)), with: .color(.accentColor))
             }
         }
-        guard stroke.count > 1 else { return }
-        let path = Path.tracing(stroke.map(geometry.point))
-        context.stroke(path, with: .color(Ice.live), style: StrokeStyle(lineWidth: 12, lineCap: .round, lineJoin: .round))
-        context.stroke(path, with: .color(Ice.onLive), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+        context.trace(stroke.map(geometry.point), weight: 7)
     }
 }
 
@@ -77,12 +73,13 @@ struct SampleStrip: View {
     let draft: ShapeDraft
     let surface: PadSurface
 
+    private let tile = RoundedRectangle(cornerRadius: 14, style: .continuous)
+
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             ForEach(0 ..< max(ShapeDraft.needed, draft.samples.count), id: \.self) { index in
                 if draft.samples.indices.contains(index) { taken(index) } else { waiting(index) }
             }
-            Spacer(minLength: 0)
         }
         .frame(height: 56)
     }
@@ -91,12 +88,12 @@ struct SampleStrip: View {
         TracingView(samples: [draft.samples[index]], surface: surface)
             .padding(6)
             .frame(width: 56, height: 56)
-            .sheetBox()
+            .background(.background.opacity(0.8), in: tile)
             .overlay(alignment: .topTrailing) {
                 Button { draft.remove(at: index) } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 14))
-                        .foregroundStyle(Ice.sheet, Ice.softInk)
+                        .symbolRenderingMode(.hierarchical)
                         .frame(width: 20, height: 20)
                         .contentShape(Rectangle())
                 }
@@ -108,9 +105,9 @@ struct SampleStrip: View {
     }
 
     private func waiting(_ index: Int) -> some View {
-        RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .strokeBorder(Ice.softInk.opacity(0.7), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-            .overlay(Text("\(index + 1)").font(.system(size: 13)).softText())
+        tile
+            .strokeBorder(.primary.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [4, 5]))
+            .overlay(Text("\(index + 1)"))
             .frame(width: 56, height: 56)
             .accessibilityHidden(true)
     }

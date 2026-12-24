@@ -35,7 +35,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         }
         menu.addItem(.separator())
         menu.addItem(command(L("Settings…"), #selector(settings), ","))
-        menu.addItem(command(L("Quit Orla"), #selector(quit), "q"))
+        menu.addItem(command(L("Quit {app}"), #selector(quit), "q"))
     }
 
     private func label(_ title: String) -> NSMenuItem {
@@ -53,7 +53,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private func refreshIcon() {
         withObservationTracking {
             item.button?.image = StatusIcon.image(isReady: session.status == .ready)
-            item.button?.setAccessibilityLabel("Orla, \(session.status.title)")
+            item.button?.setAccessibilityLabel("\(AppIdentity.name), \(session.status.title)")
         } onChange: { [weak self] in
             Task { @MainActor in self?.refreshIcon() }
         }

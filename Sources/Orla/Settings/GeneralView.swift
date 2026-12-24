@@ -13,80 +13,58 @@ struct GeneralView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                Text(L("General")).font(.system(size: 20, weight: .semibold)).accessibilityAddTraits(.isHeader)
-                group(L("Key to hold")) { KeyChooser(session: session, model: model) }
-                group(L("On-screen pad")) { indicator }
-                group(L("Feel")) { feel }
-                group(L("Mac")) { system }
-            }
-            .tint(Ice.control)
-            .belowTitleBar(24)
-            .frame(maxWidth: 640, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        Form {
+            Section(L("Key to hold")) { KeyChooser(session: session, model: model).padding(.vertical, 6) }
+            Section(L("On-screen pad")) { indicator }
+            Section(L("Feel")) { feel }
+            Section(L("Mac")) { system }
         }
+        .formStyle(.grouped)
         .onAppear { login.refresh() }
     }
 
-    private func group(_ title: String, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title)
-            content()
-        }
-    }
-
+    @ViewBuilder
     private var indicator: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
-                ForEach([IndicatorStyle.fullPad, .minimal, .hidden], id: \.self) { style in
-                    IndicatorChoice(
-                        style: style, layout: model.configuration.base,
-                        isSelected: model.preferences.indicatorStyle == style
-                    ) { model.setPreferences { $0.indicatorStyle = style } }
-                }
+        HStack(spacing: 14) {
+            ForEach([IndicatorStyle.fullPad, .minimal, .hidden], id: \.self) { style in
+                IndicatorChoice(
+                    style: style, layout: model.configuration.base,
+                    isSelected: model.preferences.indicatorStyle == style
+                ) { model.setPreferences { $0.indicatorStyle = style } }
             }
-            Picker(L("Where it appears"), selection: preference(\.indicatorPlacement)) {
-                Text(L("Bottom of the screen")).tag(IndicatorPlacement.bottomOfScreen)
-                Text(L("Beside the pointer")).tag(IndicatorPlacement.besidePointer)
-            }
-            .fixedSize()
-            .disabled(model.preferences.indicatorStyle == .hidden)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 6)
+        Picker(L("Where it appears"), selection: preference(\.indicatorPlacement)) {
+            Text(L("Bottom of the screen")).tag(IndicatorPlacement.bottomOfScreen)
+            Text(L("Beside the pointer")).tag(IndicatorPlacement.besidePointer)
+        }
+        .disabled(model.preferences.indicatorStyle == .hidden)
     }
 
+    @ViewBuilder
     private var feel: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
-                Text(L("Slider sensitivity"))
-                Slider(value: preference(\.sensitivity), in: 0.5 ... 2, step: 0.25) {
-                    Text(L("Slider sensitivity"))
-                } minimumValueLabel: {
-                    Text(L("Slow")).font(.system(size: 12)).softText()
-                } maximumValueLabel: {
-                    Text(L("Fast")).font(.system(size: 12)).softText()
-                }
-                .labelsHidden()
-                .frame(maxWidth: 320)
-            }
-            Toggle(L("Tap my finger at each step"), isOn: preference(\.isHapticsEnabled)).toggleStyle(IceCheckbox())
+        Slider(value: preference(\.sensitivity), in: 0.5 ... 2, step: 0.25) {
+            Text(L("Slider sensitivity"))
+        } minimumValueLabel: {
+            Text(L("Slow")).font(.callout).foregroundStyle(.secondary)
+        } maximumValueLabel: {
+            Text(L("Fast")).font(.callout).foregroundStyle(.secondary)
         }
-        .font(.system(size: 13))
+        Toggle(L("Tap my finger at each step"), isOn: preference(\.isHapticsEnabled))
     }
 
+    @ViewBuilder
     private var system: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Toggle(L("Open Orla when I log in"), isOn: Binding { login.isOn } set: { login.set($0) }).toggleStyle(IceCheckbox())
-            if let problem = login.problem { Note(text: problem, kind: .problem) }
-            if login.needsApproval {
-                HStack {
-                    Note(text: L("macOS is waiting for you to allow Orla in Login Items."), kind: .warning)
-                    Button(L("Open Login Items")) { login.openSettings() }.fixedSize()
-                }
+        Toggle(L("Open {app} when I log in"), isOn: Binding { login.isOn } set: { login.set($0) })
+        if let problem = login.problem { Note(text: problem, kind: .problem) }
+        if login.needsApproval {
+            HStack {
+                Note(text: L("macOS is waiting for you to allow {app} in Login Items."), kind: .warning)
+                Button(L("Open Login Items")) { login.openSettings() }.fixedSize()
             }
-            Note(text: L("Orla uses the language of your Mac. It never connects to the internet."))
         }
-        .font(.system(size: 13))
+        Note(text: L("{app} uses the language of your Mac. It never connects to the internet."))
     }
 
     private func preference<Value>(_ path: WritableKeyPath<Preferences, Value>) -> Binding<Value> {

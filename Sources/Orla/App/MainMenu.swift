@@ -4,14 +4,14 @@ import AppKit
 enum MainMenu {
     static func make(target: AppDelegate) -> NSMenu {
         let menu = NSMenu()
-        menu.addItem(submenu("Orla", [
-            item(L("About Orla"), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
+        menu.addItem(submenu(AppIdentity.name, [
+            item(L("About {app}"), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
             .separator(),
             item(L("Settings…"), #selector(AppDelegate.openSettings(_:)), ",", target: target),
             .separator(),
-            item(L("Hide Orla"), #selector(NSApplication.hide(_:)), "h"),
+            item(L("Hide {app}"), #selector(NSApplication.hide(_:)), "h"),
             .separator(),
-            item(L("Quit Orla"), #selector(NSApplication.terminate(_:)), "q"),
+            item(L("Quit {app}"), #selector(NSApplication.terminate(_:)), "q"),
         ]))
         menu.addItem(submenu(L("Edit"), [
             item(L("Undo"), Selector(("undo:")), "z"),

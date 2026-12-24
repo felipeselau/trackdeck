@@ -20,4 +20,4 @@ rm -f "$folder/signing.p12"
 security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
 identity="$(security find-identity -p codesigning "$keychain" | awk '/^ *1\)/ { print $2; exit }')"
 [[ -n "$identity" ]] || { echo "error: the certificate has no signing identity" >&2; exit 1; }
-echo "ORLA_SIGN_IDENTITY=$identity" >> "${GITHUB_ENV:?}"
+echo "APP_SIGN_IDENTITY=$identity" >> "${GITHUB_ENV:?}"

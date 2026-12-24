@@ -6,22 +6,22 @@ struct StatusBanner: View {
     let model: SettingsModel
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 8) {
             if let problem = model.saveProblem {
-                row("exclamationmark.triangle", L("Your changes are not saved. %@", problem), isProblem: true) {
+                row("exclamationmark.triangle.fill", L("Your changes are not saved. %@", problem), isProblem: true) {
                     Button(L("Try Again")) { model.flush() }
                 }
             }
             if let file = model.recoveredFrom {
-                row("exclamationmark.triangle", L("The settings file could not be read, so Orla started fresh. The old file was kept."), isProblem: true) {
+                row("exclamationmark.triangle.fill", L("The settings file could not be read, so {app} started fresh. The old file was kept."), isProblem: true) {
                     Button(L("Show File")) { NSWorkspace.shared.activateFileViewerSelecting([file]) }
                     Button(L("Dismiss")) { model.recoveredFrom = nil }
                 }
             }
             statusRow
         }
-        .padding(.top, isShowing ? 24 : 0)
-        .background(Ice.panel)
+        .padding(.horizontal, 16)
+        .padding(.top, isShowing ? 10 : 0)
     }
 
     private var isShowing: Bool {
@@ -47,7 +47,7 @@ struct StatusBanner: View {
                 Button(L("Turn On")) { model.setPreferences { $0.isEnabled = true } }
             }
         case .inputUnavailable:
-            row(session.status.symbol, L("macOS is not sharing key presses with Orla. Quit and open it again."), isProblem: true) {
+            row(session.status.symbol, L("macOS is not sharing key presses with {app}. Quit and open it again."), isProblem: true) {
                 Button(L("Try Again")) { session.refreshAccess() }
             }
         case .noTrackpad:
@@ -58,16 +58,17 @@ struct StatusBanner: View {
     private func row(
         _ symbol: String, _ text: String, isProblem: Bool = false, @ViewBuilder actions: () -> some View
     ) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: 15, weight: .medium)).foregroundStyle(isProblem ? Ice.alert : Ice.line)
-            Text(text).font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 12)
+        HStack(spacing: 10) {
+            Image(systemName: symbol).font(.system(size: 15, weight: .medium)).foregroundStyle(isProblem ? .red : .accentColor)
+            Text(text).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 10)
             actions()
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 10)
-        .background(Ice.panel)
-        .overlay(alignment: .bottom) { Rectangle().fill(Ice.hairline).frame(height: 1) }
+        .padding(.leading, 14)
+        .padding(.trailing, 10)
+        .padding(.vertical, 9)
+        .background(.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.primary.opacity(0.1)) }
         .accessibilityElement(children: .contain)
     }
 }
@@ -78,18 +79,17 @@ struct RemovalBar: View {
     var body: some View {
         if let removal = model.removal {
             HStack(spacing: 12) {
-                Text(removal.message).font(.system(size: 13)).lineLimit(1)
-                Button(L("Undo")) { model.undoRemoval() }
+                Text(removal.message).lineLimit(1)
+                Button(L("Undo")) { model.undoRemoval() }.buttonStyle(.borderless).fontWeight(.semibold)
                 Button { model.dismissRemoval() } label: { Image(systemName: "xmark") }
                     .buttonStyle(.borderless)
                     .accessibilityLabel(L("Dismiss"))
             }
-            .padding(.leading, 16)
-            .padding(.trailing, 12)
-            .padding(.vertical, 9)
-            .background(Ice.sheet, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Ice.hairline))
-            .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+            .padding(.leading, 18)
+            .padding(.trailing, 14)
+            .frame(height: 40)
+            .glass(in: PieceShape())
+            .padding(.bottom, 18)
             .task(id: removal) {
                 try? await Task.sleep(for: .seconds(8))
                 if !Task.isCancelled { model.dismissRemoval() }

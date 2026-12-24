@@ -7,7 +7,7 @@ enum LayoutFiles {
     static func export(_ layout: PadLayout, _ navigation: SettingsNavigation) {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "\(layout.displayName).orla.json"
+        panel.nameFieldStringValue = "\(layout.displayName).\(AppIdentity.name.lowercased()).json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try ConfigurationStore.exportLayout(layout).write(to: url, options: .atomic)
@@ -26,7 +26,7 @@ enum LayoutFiles {
             guard size < 20_000_000 else { throw CocoaError(.fileReadTooLarge) }
             navigation.sheet = .importReview(try ConfigurationStore.importLayout(Data(contentsOf: url)))
         } catch {
-            navigation.problem = L("“%@” is not a layout Orla can read.", url.lastPathComponent)
+            navigation.problem = L("“%@” is not a layout {app} can read.", url.lastPathComponent)
         }
     }
 }

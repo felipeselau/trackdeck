@@ -8,10 +8,9 @@ extension SnapshotScene {
         }
         return [
             SnapshotScene(name: "sheet-add-layout", size: NSSize(width: 520, height: 480), prepare: { _ in }) { stage in
-                AnyView(AddLayoutView(source: nil, model: stage.model, navigation: stage.navigation, apps: apps)
-                    .foregroundStyle(Ice.ink).background(Ice.panel))
+                AnyView(AddLayoutView(source: nil, model: stage.model, navigation: stage.navigation, apps: apps))
             },
-            SnapshotScene(name: "sheet-import", size: NSSize(width: 560, height: 400), prepare: { _ in }) { stage in
+            SnapshotScene(name: "sheet-import", size: NSSize(width: 580, height: 400), prepare: { _ in }) { stage in
                 var layout = stage.base
                 layout.name = "Studio"
                 layout.buttons = [
@@ -19,8 +18,7 @@ extension SnapshotScene {
                     PadButton(action: .openLink("https://example.com/board")),
                     PadButton(action: .runShortcut(name: "Resize images")),
                 ]
-                return AnyView(ImportReview(layout: layout, model: stage.model, navigation: stage.navigation)
-                    .foregroundStyle(Ice.ink).background(Ice.panel))
+                return AnyView(ImportReview(layout: layout, model: stage.model, navigation: stage.navigation))
             },
         ]
     }
@@ -42,14 +40,15 @@ extension SnapshotScene {
             ("matched", { $0.play($0.base.shapes.first?.samples.first?.points ?? [], lifts: true) }),
             ("no-match", { $0.play(zigzag, lifts: true) }),
         ]
+        let grounds: [String: [SnapshotGround]] = ["slider": SnapshotGround.allCases, "idle": SnapshotGround.allCases, "stroke": [.plain, .page, .photo]]
         return [IndicatorStyle.fullPad, .minimal].flatMap { style in
-            states.map { state in
+            states.flatMap { state in (grounds[state.0] ?? [.plain]).map { ground in
                 SnapshotScene(
-                    name: "pad-\(style == .minimal ? "line" : "full")-\(state.0)",
+                    name: "pad-\(style == .minimal ? "line" : "full")-\(state.0)-\(ground.rawValue)",
                     size: IndicatorView.size(for: style, surface: .builtIn),
-                    isFloating: true, showsInContrast: state.0 == "slider" || state.0 == "matched", prepare: state.1
+                    ground: ground, showsInContrast: state.0 == "slider" || state.0 == "matched", prepare: state.1
                 ) { AnyView(IndicatorView(live: $0.session.live, style: style)) }
-            }
+            } }
         }
     }
 

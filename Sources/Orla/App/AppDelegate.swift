@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeReal() -> PadSession {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let directory = support.appendingPathComponent("Orla", isDirectory: true)
+        let directory = support.appendingPathComponent(AppIdentity.settingsFolder, isDirectory: true)
         let haptics = Haptics()
         return PadSession(
             model: SettingsModel(store: ConfigurationStore(directory: directory)),

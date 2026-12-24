@@ -4,16 +4,22 @@ enum StatusIcon {
     static func image(isReady: Bool) -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
             NSColor.black.set()
-            let pad = NSBezierPath(roundedRect: NSRect(x: 1.75, y: 3.25, width: 14.5, height: 11.5), xRadius: 2.5, yRadius: 2.5)
-            pad.lineWidth = 1.5
-            pad.stroke()
+            let slider = piece(NSRect(x: 2, y: 2.5, width: 4.5, height: 13), radius: 2.25)
+            outline(slider)
             if isReady {
-                line(from: NSPoint(x: 5, y: 3.5), to: NSPoint(x: 5, y: 14.5), width: 1.3)
-                let loop = Figure.orla(in: NSRect(x: 7.7, y: 5.4, width: 5.8, height: 5.8))
-                loop.lineWidth = 1.3
-                loop.stroke()
+                NSGraphicsContext.saveGraphicsState()
+                slider.addClip()
+                NSRect(x: 2, y: 2.5, width: 4.5, height: 8).fill()
+                NSGraphicsContext.restoreGraphicsState()
+            }
+            let button = piece(NSRect(x: 8.5, y: 11.5, width: 7.5, height: 4), radius: 2)
+            let canvas = piece(NSRect(x: 8.5, y: 2.5, width: 7.5, height: 7), radius: 2.25)
+            if isReady {
+                button.fill()
+                canvas.fill()
             } else {
-                line(from: NSPoint(x: 5.5, y: 6), to: NSPoint(x: 12.5, y: 12), width: 1.5)
+                outline(button)
+                outline(canvas)
             }
             return true
         }
@@ -21,12 +27,15 @@ enum StatusIcon {
         return image
     }
 
-    private static func line(from start: NSPoint, to end: NSPoint, width: CGFloat) {
-        let path = NSBezierPath()
-        path.move(to: start)
-        path.line(to: end)
-        path.lineWidth = width
-        path.lineCapStyle = .round
+    private static func piece(_ rect: NSRect, radius: CGFloat) -> NSBezierPath {
+        NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius)
+    }
+
+    private static func outline(_ path: NSBezierPath) {
+        NSGraphicsContext.saveGraphicsState()
+        path.addClip()
+        path.lineWidth = 2.4
         path.stroke()
+        NSGraphicsContext.restoreGraphicsState()
     }
 }

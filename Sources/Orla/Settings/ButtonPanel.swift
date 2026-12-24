@@ -9,7 +9,7 @@ struct ButtonPanel: View {
     let navigation: SettingsNavigation
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 PanelTitle(
                     title: L("Button %d of %d", index + 1, layout.buttons.count),
@@ -17,10 +17,11 @@ struct ButtonPanel: View {
                 )
                 controls
             }
-            if layout.buttons.count > 1, layout.buttons.count <= 3 { width }
+            .padding(.horizontal, 16)
+            if layout.buttons.count > 1, layout.buttons.count <= 3 { width.padding(.horizontal, 16) }
             picker(layout.buttons[index])
         }
-        .belowTitleBar(20)
+        .padding(.top, 14)
     }
 
     private func picker(_ button: PadButton) -> some View {
@@ -47,13 +48,16 @@ struct ButtonPanel: View {
     }
 
     private var width: some View {
-        Picker(L("Width"), selection: weight) {
-            Text(L("Normal")).tag(1.0)
-            Text(L("Wide")).tag(2.0)
-            Text(L("Widest")).tag(3.0)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(L("Width")).font(.callout).foregroundStyle(.secondary).accessibilityHidden(true)
+            Picker(L("Width"), selection: weight) {
+                Text(L("Normal")).tag(1.0)
+                Text(L("Wide")).tag(2.0)
+                Text(L("Widest")).tag(3.0)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
         }
-        .pickerStyle(.segmented)
-        .tint(Ice.control)
     }
 
     private var weight: Binding<Double> {

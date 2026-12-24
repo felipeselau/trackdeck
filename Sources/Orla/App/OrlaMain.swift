@@ -12,6 +12,7 @@ enum OrlaMain {
         case .normal: run(app, AppDelegate(isDemo: false))
         case .demo: run(app, AppDelegate(isDemo: true))
         case .icon(let directory): AppIcon.export(to: directory)
+        case .identity(let directory): AppIcon.exportIdentity(to: directory)
         case .snapshot(let directory): run(app, SnapshotDelegate(directory: directory))
         }
     }

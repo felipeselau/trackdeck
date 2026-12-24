@@ -31,7 +31,7 @@ struct PadEditor: View {
                         .accessibilityHidden(true)
                 }
             }
-            .overlay { focusRing(proxy.size.width * 0.045) }
+            .overlay { focusRing(proxy.size.width * ZoneMap.sliderWidth / 2) }
         }
         .coordinateSpace(name: "pad")
         .focusable()

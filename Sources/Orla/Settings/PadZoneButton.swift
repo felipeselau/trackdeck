@@ -10,8 +10,9 @@ struct PadZoneButton: View {
 
     var body: some View {
         Button(action: action) {
-            Rectangle()
-                .fill(isHovered && !isSelected ? Ice.line.opacity(0.1) : .clear)
+            PieceShape(corner: region.zone == .canvas ? 24 : nil)
+                .fill(.primary.opacity(isHovered && !isSelected ? 0.07 : 0))
+                .padding(5)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -51,10 +52,10 @@ struct ButtonDragging: ViewModifier {
     func body(content: Content) -> some View {
         if case .button(let index) = zone, isOn {
             content
-                .draggable("orla.button.\(index)")
+                .draggable("pad.button.\(index)")
                 .dropDestination(for: String.self) { items, _ in
-                    guard let text = items.first, text.hasPrefix("orla.button."),
-                          let source = Int(text.dropFirst(12)) else { return false }
+                    guard let text = items.first, text.hasPrefix("pad.button."),
+                          let source = Int(text.dropFirst(11)) else { return false }
                     move(source, index)
                     return true
                 }

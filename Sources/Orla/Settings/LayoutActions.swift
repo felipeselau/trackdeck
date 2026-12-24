@@ -18,6 +18,7 @@ struct LayoutActions: View {
         Button(L("Export Layout…")) { LayoutFiles.export(layout, navigation) }
         if !model.isBase(layout.id) {
             Divider()
+            Button(L("Rename…")) { navigation.renaming = layout.id }
             Button(L("Delete Layout"), role: .destructive) { model.deleteLayout(layout.id) }
         }
     }

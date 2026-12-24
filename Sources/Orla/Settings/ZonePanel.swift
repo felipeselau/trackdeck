@@ -30,19 +30,6 @@ struct ZonePanel: View {
     }
 }
 
-struct PanelTitle: View {
-    let title: String
-    let detail: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.system(size: 15, weight: .semibold)).accessibilityAddTraits(.isHeader)
-            Text(detail).font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
 struct EmptyPanel: View {
     let title: String
     let text: String
@@ -52,9 +39,9 @@ struct EmptyPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             PanelTitle(title: title, detail: text)
-            if let action { Button(action, action: perform) }
+            if let action { Button(action, action: perform).buttonStyle(.borderedProminent) }
             Spacer()
         }
-        .belowTitleBar(20)
+        .padding(16)
     }
 }

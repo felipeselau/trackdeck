@@ -1,31 +1,15 @@
 import SwiftUI
 
-struct SheetBox: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .background(Ice.sheet, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Ice.hairline))
-    }
-}
+struct PanelTitle: View {
+    let title: String
+    let detail: String
 
-extension View {
-    func sheetBox() -> some View { modifier(SheetBox()) }
-
-    func belowTitleBar(_ inset: CGFloat) -> some View {
-        padding([.horizontal, .bottom], inset).padding(.top, 36)
-    }
-
-    func softText() -> some View { foregroundStyle(Ice.softInk) }
-}
-
-struct SectionTitle: View {
-    let text: String
-    init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(Ice.ink)
-            .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text(detail).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -36,39 +20,58 @@ struct Note: View {
 
     var body: some View {
         Label {
-            Text(text).fixedSize(horizontal: false, vertical: true)
+            Text(text).foregroundStyle(kind == .plain ? .secondary : .primary).fixedSize(horizontal: false, vertical: true)
         } icon: {
-            Image(systemName: symbol)
+            Image(systemName: symbol).foregroundStyle(color)
         }
-        .font(.system(size: 12))
-        .foregroundStyle(kind == .problem ? Ice.alert : Ice.softInk)
+        .font(.callout)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var symbol: String {
         switch kind {
         case .plain: "info.circle"
-        case .warning: "exclamationmark.triangle"
-        case .problem: "xmark.octagon"
+        case .warning: "exclamationmark.triangle.fill"
+        case .problem: "xmark.octagon.fill"
+        }
+    }
+
+    private var color: Color {
+        switch kind {
+        case .plain: .secondary
+        case .warning: .orange
+        case .problem: .red
         }
     }
 }
 
-struct RowButtonStyle: ButtonStyle {
-    var isSelected = false
-    @State private var isHovered = false
+struct SearchField: NSViewRepresentable {
+    let prompt: String
+    @Binding var text: String
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(isSelected ? Ice.onLine : Ice.ink)
-            .background(fill(configuration.isPressed), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .onHover { isHovered = $0 }
+    func makeNSView(context: Context) -> NSSearchField {
+        let field = NSSearchField()
+        field.placeholderString = prompt
+        field.setAccessibilityLabel(prompt)
+        field.delegate = context.coordinator
+        field.focusRingType = .default
+        return field
     }
 
-    private func fill(_ isPressed: Bool) -> Color {
-        if isSelected { return Ice.line }
-        if isPressed { return Ice.line.opacity(0.24) }
-        return isHovered ? Ice.line.opacity(0.1) : .clear
+    func updateNSView(_ field: NSSearchField, context: Context) {
+        context.coordinator.text = $text
+        if field.stringValue != text { field.stringValue = text }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    final class Coordinator: NSObject, NSSearchFieldDelegate {
+        var text: Binding<String>
+        init(text: Binding<String>) { self.text = text }
+
+        func controlTextDidChange(_ notification: Notification) {
+            guard let field = notification.object as? NSSearchField else { return }
+            text.wrappedValue = field.stringValue
+        }
     }
 }

@@ -13,7 +13,7 @@ struct ShortcutRecorder: View {
         HStack(spacing: 8) {
             Button(action: toggle) {
                 Text(title)
-                    .font(.system(size: 13, weight: isRecording ? .regular : .semibold))
+                    .fontWeight(isRecording ? .regular : .semibold)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 20)
             }

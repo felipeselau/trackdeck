@@ -36,7 +36,7 @@ extension Stroke {
 struct TracingView: View {
     let samples: [Stroke]
     var surface = PadSurface.builtIn
-    var color = Ice.line
+    var color = Color.accentColor
     var width = 2.0
     var showsStart = true
 
@@ -44,7 +44,7 @@ struct TracingView: View {
         Canvas { context, size in
             let inset = width * 2 + 1
             let rect = CGRect(origin: .zero, size: size).insetBy(dx: inset, dy: inset)
-            let style = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
+            let style = StrokeStyle.pen(width)
             for (index, sample) in samples.enumerated() {
                 let points = sample.fitted(in: rect, surface: surface)
                 let isLast = index == samples.count - 1
