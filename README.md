@@ -2,6 +2,10 @@
 
 Segure uma tecla e o trackpad vira um painel de controle. Solte e ele volta a ser um trackpad.
 
+[![Painel do Trackdeck com um dedo desenhando o infinito, a tecla ⌘ pressionada e a frase "Desenhe uma forma que você ensinou."](docs/media/trackdeck-pt.jpg)](https://felipeselau.github.io/trackdeck/media/trackdeck-pt.mp4)
+
+[Assista ao vídeo (18 segundos, sem som)](https://felipeselau.github.io/trackdeck/media/trackdeck-pt.mp4)
+
 - Bordas: controles deslizantes. O padrão é brilho à esquerda e volume à direita.
 - Alto: de 1 a 8 botões. O padrão é faixa anterior, tocar ou pausar e próxima faixa.
 - Meio: desenhos de um traço que você ensina, cada um com uma ação.
