@@ -43,7 +43,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         demo?.stop()
-        NSApp.keyWindow?.makeFirstResponder(nil)
         session?.shutDown()
         guard let problem = session?.model.saveProblem else { return .terminateNow }
         return confirmQuit(problem) ? .terminateNow : .terminateCancel

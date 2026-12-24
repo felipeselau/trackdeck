@@ -18,11 +18,15 @@ struct ButtonPanel: View {
                 controls
             }
             if layout.buttons.count > 1, layout.buttons.count <= 3 { width }
-            ActionPicker(action: layout.buttons[index].action, session: session) {
-                model.setButtonAction($0, at: index, in: layout.id)
-            }
+            picker(layout.buttons[index])
         }
         .belowTitleBar(20)
+    }
+
+    private func picker(_ button: PadButton) -> some View {
+        ActionPicker(action: button.action, session: session) {
+            model.replaceAction(button.action, with: $0, ofButton: button.id, in: layout.id)
+        }
     }
 
     private var controls: some View {

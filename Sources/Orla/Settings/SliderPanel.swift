@@ -7,6 +7,7 @@ struct SliderPanel: View {
     let session: PadSession
     let model: SettingsModel
     @State private var editsUp = true
+    @State private var showsList = false
 
     private var function: SliderFunction? { layout.slider(on: edge) }
 
@@ -15,7 +16,7 @@ struct SliderPanel: View {
             PanelTitle(title: edge.title, detail: edge == .bottom
                 ? L("Slide a finger left or right along the bottom.")
                 : L("Slide a finger up or down along this edge."))
-            if case .custom(let up, let down) = function {
+            if !showsList, case .custom(let up, let down) = function {
                 custom(up, down)
             } else {
                 functions
@@ -37,8 +38,11 @@ struct SliderPanel: View {
     }
 
     private func option(_ choice: SliderFunction?) -> some View {
-        let isSelected = choice == function
-        return Button { model.setSlider(choice, on: edge, in: layout.id) } label: {
+        let isSelected = choice == function || (choice?.isCustom == true && function?.isCustom == true)
+        return Button {
+            showsList = false
+            if !isSelected { model.setSlider(choice, on: edge, in: layout.id) }
+        } label: {
             PickerRow(
                 symbol: choice?.symbol ?? "circle.dashed",
                 title: choice?.title ?? L("Off, keep it as trackpad"), isSelected: isSelected
@@ -57,12 +61,17 @@ struct SliderPanel: View {
             .pickerStyle(.segmented)
             .tint(Ice.control)
             .labelsHidden()
-            ActionPicker(action: editsUp ? up : down, session: session) { next in
-                let changed = editsUp ? SliderFunction.custom(up: next, down: down) : .custom(up: up, down: next)
-                model.setSlider(changed, on: edge, in: layout.id)
-            }
-            .id(editsUp)
-            Button(L("Choose a Ready-Made Slider")) { model.setSlider(.volume, on: edge, in: layout.id) }
+            picker(up, down, isUp: editsUp).id(editsUp)
+            Button(L("Choose a Ready-Made Slider")) { showsList = true }
+        }
+    }
+
+    private func picker(_ up: PadAction, _ down: PadAction, isUp: Bool) -> some View {
+        ActionPicker(action: isUp ? up : down, session: session) { next in
+            model.replaceSlider(
+                .custom(up: up, down: down), with: isUp ? .custom(up: next, down: down) : .custom(up: up, down: next),
+                on: edge, in: layout.id
+            )
         }
     }
 }

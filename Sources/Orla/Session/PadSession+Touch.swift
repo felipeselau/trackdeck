@@ -7,7 +7,7 @@ extension PadSession {
             live.surface = surface
             prepareEngine()
         }
-        if onStrokeCaptured != nil { return capture(frame) }
+        if isCapturing { return capture(frame) }
         let events = engine.handle(frame)
         holdPointer(engine.ownsPointer)
         events.forEach(handle)

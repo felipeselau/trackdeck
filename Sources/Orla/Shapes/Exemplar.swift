@@ -17,6 +17,8 @@ enum Exemplar {
         ]
     }
 
+    @MainActor static var tourShapes: [ShapeBinding] { Array(shapes.prefix(3)) }
+
     private static let drifts = [0.0, 0.035, -0.03]
 
     private static func drifting(_ curve: (Double) -> (Double, Double)) -> [Stroke] {

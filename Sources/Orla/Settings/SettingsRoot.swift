@@ -18,6 +18,7 @@ struct SettingsRoot: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Ice.ground)
+        .environment(model)
         .foregroundStyle(Ice.ink)
         .overlay(alignment: .bottom) { RemovalBar(model: model).padding(.bottom, 16) }
         .sheet(item: $navigation.sheet) { sheet in

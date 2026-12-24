@@ -1,4 +1,5 @@
 "%@ already has a layout. This one will replace it. You can undo." = "%@ já tem um layout. Este vai substituí-lo. Dá para desfazer.";
+"%@ is the first. Click the second key." = "A primeira é %@. Clique na segunda tecla.";
 "%d of %d samples drawn" = "%d de %d amostras desenhadas";
 "%d taught" = "Ensinadas: %d";
 "About Orla" = "Sobre a Orla";
@@ -9,6 +10,7 @@
 "Add Layout…" = "Adicionar Layout…";
 "Add a button" = "Adicionar um botão";
 "Add a layout for an app" = "Adicionar um layout para um app";
+"Add a slider" = "Adicionar controle";
 "Add button" = "Adicionar botão";
 "Add layout" = "Adicionar layout";
 "Allow %@…" = "Permitir %@…";
@@ -63,10 +65,10 @@
 "Dismiss" = "Dispensar";
 "Do nothing" = "Não fazer nada";
 "Downwards" = "Para baixo";
-"Draw a shape in the middle of the trackpad to run an action." = "Desenhe uma forma no meio do trackpad para fazer uma ação.";
+"Draw a shape in the middle of the trackpad to run an action." = "Desenhe uma forma no meio do trackpad para executar uma ação.";
 "Draw it %d more times to save." = "Desenhe mais %d vezes para salvar.";
 "Draw it once more to save." = "Desenhe mais uma vez para salvar.";
-"Draw on the pad at the left to try them. Nothing runs while you try." = "Desenhe no pad à esquerda para testar. Nenhuma ação é feita durante o teste.";
+"Draw on the pad at the left to try them. Nothing runs while you try." = "Desenhe no pad à esquerda para testar. Nenhuma ação é executada durante o teste.";
 "Draw shapes here" = "Desenhe formas aqui";
 "Draw the shape here" = "Desenhe a forma aqui";
 "Drawing" = "Desenhando";
@@ -81,6 +83,7 @@
 "Empty pad" = "Pad vazio";
 "Every app" = "Todos os apps";
 "Everyday" = "Dia a dia";
+"Examples of shapes" = "Exemplos de formas";
 "Export Layout…" = "Exportar Layout…";
 "Fast" = "Rápida";
 "Feel" = "Sensação";
@@ -94,8 +97,8 @@
 "Hold %@ and draw on the trackpad, or draw here with the pointer. One stroke, in the same direction each time." = "Segure %@ e desenhe no trackpad, ou desenhe aqui com o ponteiro. Um traço só, sempre na mesma direção.";
 "Hold %@ and slide one finger along the edge of the trackpad. Then let go." = "Segure %@ e deslize um dedo pela borda do trackpad. Depois solte.";
 "Hold %@ and slide one finger along the edge of the trackpad. This is practice: nothing changes on your Mac until you allow %@." = "Segure %@ e deslize um dedo pela borda do trackpad. É um treino: nada muda no seu Mac até você permitir %@.";
-"Hold %@ together." = "Segure %@ ao mesmo tempo.";
-"Hold %@. Click another key to ask for both together." = "Segure %@. Clique em outra tecla para exigir as duas juntas.";
+"Hold %@ to open the pad." = "Segure %@ para abrir o pad.";
+"Hold %@ together to open the pad." = "Segure %@ ao mesmo tempo para abrir o pad.";
 "Hold %@. You use this key a lot, so the pad may appear when you did not mean it." = "Segure %@. Você usa muito essa tecla, então o pad pode aparecer sem querer.";
 "Hold a key and your trackpad becomes a control pad" = "Segure uma tecla e o trackpad vira um painel de controle";
 "Import Layout" = "Importar Layout";
@@ -121,7 +124,7 @@
 "Lock screen" = "Bloquear a tela";
 "Mac" = "Mac";
 "Media" = "Mídia";
-"Minimise window" = "Minimizar janela";
+"Minimize window" = "Minimizar janela";
 "Mission Control" = "Mission Control";
 "Move button" = "Mover botão";
 "Move left" = "Mover para a esquerda";
@@ -185,6 +188,7 @@
 "Rename layout" = "Renomear layout";
 "Reopen tab" = "Reabrir aba";
 "Replace layout" = "Substituir layout";
+"Require two keys" = "Exigir duas teclas";
 "Rest a finger here, then lift." = "Pouse um dedo aqui e levante.";
 "Right edge" = "Borda direita";
 "Run a Shortcut" = "Executar um Atalho";
@@ -234,7 +238,7 @@
 "That was too small to read. Draw it larger, in one stroke." = "Ficou pequeno demais para ler. Desenhe maior, em um traço só.";
 "The disk is full." = "O disco está cheio.";
 "The layout could not be exported. %@" = "Não foi possível exportar o layout. %@";
-"The pad is off in other apps until you allow %@. You can set it up and practise here." = "O pad fica desligado nos outros apps até você permitir %@. Você pode montar e treinar aqui.";
+"The pad is off in other apps until you allow %@. You can set it up and practice here." = "O pad fica desligado nos outros apps até você permitir %@. Você pode montar e treinar aqui.";
 "The pad is turned off." = "O pad está desligado.";
 "The pad now works in every app." = "O pad já funciona em todos os apps.";
 "The pad switches to this layout whenever that app is in front." = "O pad usa este layout sempre que esse app está na frente.";
@@ -299,7 +303,7 @@
 "left ⌃" = "⌃ esquerda";
 "left ⌘" = "⌘ esquerda";
 "left ⌥" = "⌥ esquerda";
-"macOS asks for the permission called %@. Orla uses it to notice your key and run your actions. What you type is not stored or sent." = "O macOS pede a permissão chamada %@. A Orla a usa para perceber a sua tecla e fazer as suas ações. O que você digita não é guardado nem enviado.";
+"macOS asks for the permission called %@. Orla uses it to notice your key and run your actions. What you type is not stored or sent." = "O macOS pede a permissão chamada %@. A Orla a usa para perceber a sua tecla e executar as suas ações. O que você digita não é guardado nem enviado.";
 "macOS is not sharing key presses" = "O macOS não informa as teclas";
 "macOS is not sharing key presses with Orla. Quit and open it again." = "O macOS não está informando as teclas à Orla. Encerre e abra o app de novo.";
 "macOS is waiting for you to allow Orla in Login Items." = "O macOS espera que você permita a Orla em Itens de Início.";

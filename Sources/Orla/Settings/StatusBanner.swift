@@ -35,7 +35,7 @@ struct StatusBanner: View {
         case .needsPermission:
             row(
                 session.status.symbol,
-                L("The pad is off in other apps until you allow %@. You can set it up and practise here.", PermissionName.current)
+                L("The pad is off in other apps until you allow %@. You can set it up and practice here.", PermissionName.current)
             ) {
                 Button(L("Allow…")) {
                     Accessibility.prompt()

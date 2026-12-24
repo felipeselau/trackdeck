@@ -16,6 +16,7 @@ final class SettingsModel {
 
     @ObservationIgnored let undoManager = UndoManager()
     @ObservationIgnored var onChange: ((Configuration, Configuration) -> Void)?
+    @ObservationIgnored var pendingEdit: (() -> Void)?
     @ObservationIgnored private let store: ConfigurationStore?
     @ObservationIgnored private var pendingSave: Task<Void, Never>?
     @ObservationIgnored private var hasUnsavedChanges = false
@@ -60,6 +61,14 @@ final class SettingsModel {
     }
 
     func dismissRemoval() { removal = nil }
+
+    var isRehearsal: Bool { store == nil }
+
+    func commitPendingEdit() {
+        let edit = pendingEdit
+        pendingEdit = nil
+        edit?()
+    }
 
     func flush() {
         pendingSave?.cancel()

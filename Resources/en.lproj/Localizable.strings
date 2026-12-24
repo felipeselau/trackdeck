@@ -1,4 +1,5 @@
 "%@ already has a layout. This one will replace it. You can undo." = "%@ already has a layout. This one will replace it. You can undo.";
+"%@ is the first. Click the second key." = "%@ is the first. Click the second key.";
 "%d of %d samples drawn" = "%d of %d samples drawn";
 "%d taught" = "%d taught";
 "About Orla" = "About Orla";
@@ -9,6 +10,7 @@
 "Add Layout…" = "Add Layout…";
 "Add a button" = "Add a button";
 "Add a layout for an app" = "Add a layout for an app";
+"Add a slider" = "Add a slider";
 "Add button" = "Add button";
 "Add layout" = "Add layout";
 "Allow %@…" = "Allow %@…";
@@ -81,6 +83,7 @@
 "Empty pad" = "Empty pad";
 "Every app" = "Every app";
 "Everyday" = "Everyday";
+"Examples of shapes" = "Examples of shapes";
 "Export Layout…" = "Export Layout…";
 "Fast" = "Fast";
 "Feel" = "Feel";
@@ -94,8 +97,8 @@
 "Hold %@ and draw on the trackpad, or draw here with the pointer. One stroke, in the same direction each time." = "Hold %@ and draw on the trackpad, or draw here with the pointer. One stroke, in the same direction each time.";
 "Hold %@ and slide one finger along the edge of the trackpad. Then let go." = "Hold %@ and slide one finger along the edge of the trackpad. Then let go.";
 "Hold %@ and slide one finger along the edge of the trackpad. This is practice: nothing changes on your Mac until you allow %@." = "Hold %@ and slide one finger along the edge of the trackpad. This is practice: nothing changes on your Mac until you allow %@.";
-"Hold %@ together." = "Hold %@ together.";
-"Hold %@. Click another key to ask for both together." = "Hold %@. Click another key to ask for both together.";
+"Hold %@ to open the pad." = "Hold %@ to open the pad.";
+"Hold %@ together to open the pad." = "Hold %@ together to open the pad.";
 "Hold %@. You use this key a lot, so the pad may appear when you did not mean it." = "Hold %@. You use this key a lot, so the pad may appear when you did not mean it.";
 "Hold a key and your trackpad becomes a control pad" = "Hold a key and your trackpad becomes a control pad";
 "Import Layout" = "Import Layout";
@@ -121,7 +124,7 @@
 "Lock screen" = "Lock screen";
 "Mac" = "Mac";
 "Media" = "Media";
-"Minimise window" = "Minimise window";
+"Minimize window" = "Minimize window";
 "Mission Control" = "Mission Control";
 "Move button" = "Move button";
 "Move left" = "Move left";
@@ -185,6 +188,7 @@
 "Rename layout" = "Rename layout";
 "Reopen tab" = "Reopen tab";
 "Replace layout" = "Replace layout";
+"Require two keys" = "Require two keys";
 "Rest a finger here, then lift." = "Rest a finger here, then lift.";
 "Right edge" = "Right edge";
 "Run a Shortcut" = "Run a Shortcut";
@@ -234,7 +238,7 @@
 "That was too small to read. Draw it larger, in one stroke." = "That was too small to read. Draw it larger, in one stroke.";
 "The disk is full." = "The disk is full.";
 "The layout could not be exported. %@" = "The layout could not be exported. %@";
-"The pad is off in other apps until you allow %@. You can set it up and practise here." = "The pad is off in other apps until you allow %@. You can set it up and practise here.";
+"The pad is off in other apps until you allow %@. You can set it up and practice here." = "The pad is off in other apps until you allow %@. You can set it up and practice here.";
 "The pad is turned off." = "The pad is turned off.";
 "The pad now works in every app." = "The pad now works in every app.";
 "The pad switches to this layout whenever that app is in front." = "The pad switches to this layout whenever that app is in front.";

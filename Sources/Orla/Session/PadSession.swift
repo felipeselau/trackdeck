@@ -14,6 +14,11 @@ final class PadSession {
     @ObservationIgnored var previewLayoutID: UUID?
     @ObservationIgnored var mirrorsInWindow = false
     @ObservationIgnored var onStrokeCaptured: ((Stroke) -> Void)?
+    @ObservationIgnored var isWindowFront: () -> Bool = { NSApplication.shared.isActive }
+    @ObservationIgnored var isSettingsKey: () -> Bool = { false }
+    @ObservationIgnored let isAccessGranted: @MainActor () -> Bool
+    @ObservationIgnored private(set) var isCapturing = false
+    @ObservationIgnored private var focusObservers: [NSObjectProtocol] = []
     @ObservationIgnored var isRecordingKeys = false {
         didSet { if isRecordingKeys { end() } }
     }
@@ -21,8 +26,8 @@ final class PadSession {
     @ObservationIgnored let performer: PadPerformer
     @ObservationIgnored let practice = PracticePerformer()
     @ObservationIgnored let touch: TouchSource
-    @ObservationIgnored let monitor: InputMonitor?
-    @ObservationIgnored let frontmost: FrontmostApp?
+    @ObservationIgnored let monitor: KeyMonitor?
+    @ObservationIgnored let frontmost: FrontAppSource?
     @ObservationIgnored let tick: () -> Void
     @ObservationIgnored let indicator: PadIndicator?
     @ObservationIgnored let localKeys = LocalKeys()
@@ -35,8 +40,9 @@ final class PadSession {
     @ObservationIgnored var needsLift = false
 
     init(
-        model: SettingsModel, performer: PadPerformer, touch: TouchSource, monitor: InputMonitor?,
-        frontmost: FrontmostApp?, indicator: PadIndicator?, tick: @escaping () -> Void
+        model: SettingsModel, performer: PadPerformer, touch: TouchSource, monitor: KeyMonitor?,
+        frontmost: FrontAppSource?, indicator: PadIndicator?,
+        isAccessGranted: @escaping @MainActor () -> Bool = { Accessibility.isGranted }, tick: @escaping () -> Void
     ) {
         self.model = model
         self.performer = performer
@@ -45,6 +51,7 @@ final class PadSession {
         self.frontmost = frontmost
         self.indicator = indicator
         self.tick = tick
+        self.isAccessGranted = isAccessGranted
         let layout = model.configuration.layout(forBundleID: frontmost?.bundleID)
         live = PadLive(layout: layout)
         currentLayoutName = layout.displayName
@@ -52,13 +59,17 @@ final class PadSession {
         engine = GestureEngine(layout: layout, surface: .builtIn, sensitivity: model.preferences.sensitivity)
         recognizer = StrokeRecognizer(shapes: layout.shapes, surface: .builtIn)
         connect()
+        watchFocus()
     }
+
+    deinit { focusObservers.forEach(NotificationCenter.default.removeObserver) }
 
     var activePerformer: PadPerformer { monitor != nil && !isMonitoring ? practice : performer }
 
     func shutDown() {
         permissionTimer?.invalidate()
         end()
+        model.commitPendingEdit()
         monitor?.stop()
         localKeys.stop()
         model.flush()
@@ -67,19 +78,20 @@ final class PadSession {
     func begin() {
         guard !live.isActive else { return }
         live.clean()
+        isCapturing = onStrokeCaptured != nil && isSettingsKey()
         live.layout = layoutForNow()
         currentLayoutName = live.layout.displayName
         prepareEngine()
         needsLift = true
         live.isActive = true
-        if !(mirrorsInWindow && NSApp.isActive) { indicator?.show(live, preferences: model.preferences) }
+        if !(mirrorsInWindow && isWindowFront()) { indicator?.show(live, preferences: model.preferences) }
         do {
             try touch.start()
             hasTouchProblem = false
         } catch {
             hasTouchProblem = true
         }
-        if monitor != nil { setStatus(isGranted: Accessibility.isGranted) }
+        if monitor != nil { setStatus(isGranted: isAccessGranted()) }
     }
 
     func end() {
@@ -90,6 +102,7 @@ final class PadSession {
         monitor?.isPointerHeld = false
         live.isActive = false
         live.zone = nil
+        isCapturing = false
         if !hadOutcome { live.clean() }
         indicator?.hide(afterOutcome: hadOutcome)
         refreshLayoutName()
@@ -113,8 +126,21 @@ final class PadSession {
         recognizer = StrokeRecognizer(shapes: live.layout.shapes, surface: live.surface)
     }
 
+    private func watchFocus() {
+        for name in [NSApplication.didResignActiveNotification, NSWindow.didResignKeyNotification] {
+            focusObservers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in
+                MainActor.assumeIsolated { self?.loseFocus() }
+            })
+        }
+    }
+
+    private func loseFocus() {
+        isRecordingKeys = false
+        if isCapturing { end() }
+    }
+
     private func layoutForNow() -> PadLayout {
-        if NSApp.isActive, let previewLayoutID, let preview = model.layout(previewLayoutID) { return preview }
+        if isWindowFront(), let previewLayoutID, let preview = model.layout(previewLayoutID) { return preview }
         return model.configuration.layout(forBundleID: frontmost?.bundleID)
     }
 }

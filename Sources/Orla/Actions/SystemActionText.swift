@@ -39,7 +39,7 @@ extension SystemAction {
         case .back: L("Back")
         case .forward: L("Forward")
         case .reload: L("Reload")
-        case .minimize: L("Minimise window")
+        case .minimize: L("Minimize window")
         case .fullScreen: L("Full screen")
         case .nextApp: L("Next app")
         case .previousApp: L("Previous app")

@@ -4,7 +4,13 @@ import SwiftUI
 struct GeneralView: View {
     let session: PadSession
     let model: SettingsModel
-    @State private var login = LoginItem()
+    @State private var login: LoginItem
+
+    init(session: PadSession, model: SettingsModel) {
+        self.session = session
+        self.model = model
+        _login = State(initialValue: LoginItem(isRehearsal: model.isRehearsal))
+    }
 
     var body: some View {
         ScrollView {
@@ -63,14 +69,14 @@ struct GeneralView: View {
                 .labelsHidden()
                 .frame(maxWidth: 320)
             }
-            Toggle(L("Tap my finger at each step"), isOn: preference(\.isHapticsEnabled))
+            Toggle(L("Tap my finger at each step"), isOn: preference(\.isHapticsEnabled)).toggleStyle(IceCheckbox())
         }
         .font(.system(size: 13))
     }
 
     private var system: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Toggle(L("Open Orla when I log in"), isOn: Binding { login.isOn } set: { login.set($0) })
+            Toggle(L("Open Orla when I log in"), isOn: Binding { login.isOn } set: { login.set($0) }).toggleStyle(IceCheckbox())
             if let problem = login.problem { Note(text: problem, kind: .problem) }
             if login.needsApproval {
                 HStack {

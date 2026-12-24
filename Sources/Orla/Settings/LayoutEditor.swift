@@ -71,7 +71,7 @@ struct LayoutHeader: View {
                 if model.isBase(layout.id) {
                     Text(L("Every app")).font(.system(size: 20, weight: .semibold)).accessibilityAddTraits(.isHeader)
                 } else {
-                    CommittedField(text: layout.name, prompt: L("Layout name")) { model.rename(layout.id, to: $0) }
+                    CommittedField(text: layout.displayName, prompt: L("Layout name")) { model.rename(layout.id, to: $0) }
                         .font(.system(size: 20, weight: .semibold))
                         .textFieldStyle(.plain)
                         .id(layout.id)
@@ -91,28 +91,5 @@ struct LayoutHeader: View {
     private var explanation: String {
         guard let bundleID = layout.bundleID else { return L("Used in every app that has no layout of its own") }
         return L("Used when %@ is in front", AppInfo.name(for: bundleID) ?? bundleID)
-    }
-}
-
-struct CommittedField: View {
-    let text: String
-    let prompt: String
-    let commit: (String) -> Void
-    @State private var value = ""
-    @FocusState private var isFocused: Bool
-
-    var body: some View {
-        TextField(prompt, text: $value)
-            .focused($isFocused)
-            .onAppear { value = text }
-            .onChange(of: text) { value = text }
-            .onChange(of: isFocused) { if !isFocused { finish() } }
-            .onSubmit(finish)
-            .onDisappear(perform: finish)
-    }
-
-    private func finish() {
-        guard value != text else { return }
-        commit(value)
     }
 }

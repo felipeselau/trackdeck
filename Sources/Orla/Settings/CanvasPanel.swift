@@ -22,7 +22,6 @@ struct CanvasPanel: View {
             if layout.isCanvasEnabled {
                 if layout.shapes.isEmpty { empty } else { list }
                 Button { navigation.draft = ShapeDraft() } label: { Label(L("Teach a Shape"), systemImage: "scribble") }
-                    .controlSize(.large)
                     .buttonStyle(.borderedProminent)
                     .tint(Ice.control)
             } else {

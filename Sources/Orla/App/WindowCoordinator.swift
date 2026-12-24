@@ -12,6 +12,8 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     init(session: PadSession, model: SettingsModel) {
         self.session = session
         self.model = model
+        super.init()
+        session.isSettingsKey = { [weak self] in NSApplication.shared.isActive && self?.settings?.isKeyWindow == true }
     }
 
     func showSettings() {
@@ -30,6 +32,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else { return }
+        model.commitPendingEdit()
         window.makeFirstResponder(nil)
         window.contentView = nil
         if window === settings { settings = nil }
@@ -80,7 +83,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             self?.showSettings()
         }
         return makeWindow(
-            size: NSSize(width: 800, height: 480), minimum: NSSize(width: 800, height: 480),
+            size: NSSize(width: 880, height: 500), minimum: NSSize(width: 880, height: 500),
             title: L("Welcome to Orla"), content: view
         )
     }

@@ -10,6 +10,7 @@ struct PadFace: View {
     var detail = Detail.names
     var showsOffZones = false
     var showsShapes = true
+    var examples: [ShapeBinding] = []
 
     var body: some View {
         GeometryReader { proxy in
@@ -26,7 +27,7 @@ struct PadFace: View {
                 ForEach(regions) { region in
                     PadRegionLabel(
                         region: region, layout: layout, detail: detail,
-                        tone: tone(region.zone), showsShapes: showsShapes && !isBusy
+                        tone: tone(region.zone), showsShapes: showsShapes && !isBusy, examples: examples
                     )
                     .placed(region.rect)
                 }

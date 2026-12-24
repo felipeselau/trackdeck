@@ -19,11 +19,12 @@ extension PadSession {
 
     func refreshAccess() {
         guard let monitor else { return }
-        let isGranted = Accessibility.isGranted
+        let isGranted = isAccessGranted()
         let shouldMonitor = isGranted && model.preferences.isEnabled
         if shouldMonitor {
-            if !isMonitoring { end() }
-            isMonitoring = monitor.start()
+            let hasStarted = monitor.start()
+            if hasStarted != isMonitoring { end() }
+            isMonitoring = hasStarted
         } else if isMonitoring {
             end()
             monitor.stop()
@@ -60,7 +61,7 @@ extension PadSession {
     }
 
     private var swallowsClick: Bool {
-        if live.isActive, onStrokeCaptured != nil { return !live.stroke.isEmpty }
+        if isCapturing { return !live.stroke.isEmpty }
         return engine.shouldSwallowClick(at: ProcessInfo.processInfo.systemUptime)
     }
 

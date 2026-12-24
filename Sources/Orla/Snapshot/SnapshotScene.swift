@@ -105,7 +105,7 @@ struct SnapshotScene {
     private static func step(
         _ name: String, _ step: OnboardingFlow.Step, prepare: @escaping (SnapshotStage) -> Void
     ) -> SnapshotScene {
-        SnapshotScene(name: name, size: NSSize(width: 800, height: 480), prepare: { stage in
+        SnapshotScene(name: name, size: NSSize(width: 880, height: 500), prepare: { stage in
             stage.flow.step = step
             stage.model.editLayout(stage.base.id, "") { $0.shapes = [] }
             prepare(stage)

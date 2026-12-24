@@ -13,6 +13,11 @@ extension SettingsModel {
         edit(name) { $0.mutateLayout(id, change) }
     }
 
+    func replaceSlider(_ old: SliderFunction?, with new: SliderFunction?, on edge: PadEdge, in id: UUID) {
+        guard let layout = layout(id), layout.slider(on: edge) == old else { return }
+        setSlider(new, on: edge, in: id)
+    }
+
     func setSlider(_ function: SliderFunction?, on edge: PadEdge, in id: UUID) {
         editLayout(id, L("Change slider")) { $0.setSlider(function, on: edge) }
     }
@@ -35,6 +40,11 @@ extension SettingsModel {
             guard $0.buttons.indices.contains(index), $0.buttons.indices.contains(target) else { return }
             $0.buttons.insert($0.buttons.remove(at: index), at: target)
         }
+    }
+
+    func replaceAction(_ old: PadAction, with new: PadAction, ofButton buttonID: UUID, in id: UUID) {
+        guard let index = layout(id)?.buttons.firstIndex(where: { $0.id == buttonID && $0.action == old }) else { return }
+        setButtonAction(new, at: index, in: id)
     }
 
     func setButtonAction(_ action: PadAction, at index: Int, in id: UUID) {
@@ -69,7 +79,7 @@ extension SettingsModel {
 
     func deleteLayout(_ id: UUID) {
         guard let layout = layout(id), !isBase(id) else { return }
-        remove(L("Layout “%@” deleted", layout.name)) { $0.appLayouts.removeAll { $0.id == id } }
+        remove(L("Layout “%@” deleted", layout.displayName)) { $0.appLayouts.removeAll { $0.id == id } }
     }
 
     func rename(_ id: UUID, to name: String) {

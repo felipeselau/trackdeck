@@ -22,6 +22,8 @@ struct ShortcutRecorder: View {
             if isRecording { Button(L("Cancel"), action: stop) }
         }
         .onDisappear(perform: stop)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in stop() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in stop() }
     }
 
     private var title: String {

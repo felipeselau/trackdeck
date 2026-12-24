@@ -50,13 +50,13 @@ struct TeachView: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(L("Name"))
-                TextField(L("Circle, arrow, letter M…"), text: $draft.name).textFieldStyle(.roundedBorder)
+                TextField(L("Circle, arrow, letter M…"), text: $draft.name).iceField()
             }
             if let other = draft.conflict(in: layout, surface: surface) {
                 Note(text: L("Very close to “%@”. Orla may mix them up. Try a different shape or direction.", other.name), kind: .warning)
             }
             SectionTitle(L("Action")).padding(.bottom, -8)
-            ActionPicker(action: draft.action, session: session) { draft.action = $0 }
+            picker(draft.action)
             if let missing { Text(missing).font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true) }
             HStack {
                 Button(L("Cancel"), role: .cancel) { navigation.draft = nil }.keyboardShortcut(.cancelAction)
@@ -70,6 +70,12 @@ struct TeachView: View {
         .belowTitleBar(20)
     }
 
+    private func picker(_ current: PadAction) -> some View {
+        ActionPicker(action: current, session: session) { next in
+            if draft.action == current { draft.action = next }
+        }
+    }
+
     private var missing: String? {
         if draft.samples.count < ShapeDraft.needed {
             let left = ShapeDraft.needed - draft.samples.count
@@ -81,6 +87,7 @@ struct TeachView: View {
     }
 
     private func save() {
+        model.commitPendingEdit()
         model.saveShape(draft.binding, in: layout.id)
         navigation.draft = nil
         navigation.zone = .canvas

@@ -24,17 +24,17 @@ struct ActionDetailEditor: View {
         case .keystroke(let combo):
             ShortcutRecorder(combo: combo, session: session) { choose(.keystroke($0)) }
         case .typeText(let text):
-            CommittedField(text: text, prompt: L("Text to type")) { choose(.typeText($0)) }.textFieldStyle(.roundedBorder)
+            CommittedField(text: text, prompt: L("Text to type")) { choose(.typeText($0)) }.iceField()
         case .openFile(let path):
             file(path)
         case .openLink(let link):
-            CommittedField(text: link, prompt: "https://") { choose(.openLink($0.withScheme)) }.textFieldStyle(.roundedBorder)
+            CommittedField(text: link, prompt: "https://") { choose(.openLink($0.withScheme)) }.iceField()
             if !link.isEmpty, URL(string: link)?.scheme == nil {
                 Note(text: L("This link does not look complete."), kind: .problem)
             }
         case .runShortcut(let name):
             CommittedField(text: name, prompt: L("Name in the Shortcuts app")) { choose(.runShortcut(name: $0)) }
-                .textFieldStyle(.roundedBorder)
+                .iceField()
             Note(text: L("Write the name exactly as it appears in Shortcuts."))
         }
     }

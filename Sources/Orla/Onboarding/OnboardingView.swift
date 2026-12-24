@@ -21,7 +21,7 @@ struct OnboardingView: View {
                 }
                 .frame(maxWidth: flow.step == .key ? .infinity : 300, alignment: .leading)
                 if flow.step != .key {
-                    PadFace(layout: model.configuration.base, live: session.live, detail: .names)
+                    PadFace(layout: model.configuration.base, live: session.live, detail: .names, examples: flow.step == .practice ? [] : Exemplar.tourShapes)
                         .aspectRatio(session.live.surface.ratio, contentMode: .fit)
                         .accessibilityElement()
                         .accessibilityLabel(L("Drawing of your trackpad with its sliders, buttons and shape area"))
@@ -92,8 +92,7 @@ struct OnboardingView: View {
                     Accessibility.prompt()
                     Accessibility.openSettings()
                 }
-                .controlSize(.large)
-                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
                 .tint(Ice.control)
                 Text(L("Turn on Orla in the list, then come back. This page updates by itself."))
                     .font(.system(size: 12)).softText().fixedSize(horizontal: false, vertical: true)
@@ -107,11 +106,14 @@ struct OnboardingView: View {
                 .font(.system(size: 12)).monospacedDigit().softText()
             Spacer()
             if flow.step != .welcome { Button(L("Back"), action: { flow.move(-1) }) }
-            Button(nextTitle) { flow.step == .practice ? finish() : flow.move(1) }
-                .keyboardShortcut(.defaultAction)
-                .tint(Ice.control)
+            if flow.step == .permission, !isAllowed {
+                Button(L("Later")) { flow.move(1) }
+            } else {
+                Button(nextTitle) { flow.step == .practice ? finish() : flow.move(1) }
+                    .keyboardShortcut(.defaultAction)
+                    .tint(Ice.control)
+            }
         }
-        .controlSize(.large)
         .padding(.horizontal, 36)
         .frame(height: 68)
         .background(Ice.panel)
@@ -119,10 +121,6 @@ struct OnboardingView: View {
     }
 
     private var nextTitle: String {
-        switch flow.step {
-        case .permission where !isAllowed: L("Later")
-        case .practice: L("Set Up My Pad")
-        default: L("Continue")
-        }
+        flow.step == .practice ? L("Set Up My Pad") : L("Continue")
     }
 }

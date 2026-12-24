@@ -8,8 +8,14 @@ struct PadLines: View {
     var body: some View {
         Canvas { context, size in
             let weight = size.width > 320 ? 2.5 : 1.5
-            for region in regions where region.zone != .canvas {
+            for region in regions where region.zone != .canvas && region.isOn {
                 context.stroke(Path(region.rect), with: .color(Ice.line), lineWidth: weight)
+            }
+            for region in regions where !region.isOn && region.zone != selection {
+                context.stroke(
+                    Path(region.rect.insetBy(dx: 5, dy: 5)), with: .color(Ice.line),
+                    style: StrokeStyle(lineWidth: 1.5, dash: [6, 5])
+                )
             }
             for region in regions where region.isOn {
                 guard case .slider(let edge) = region.zone else { continue }

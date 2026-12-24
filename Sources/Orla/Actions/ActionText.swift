@@ -99,7 +99,7 @@ extension PadEdge {
 
 @MainActor
 extension PadLayout {
-    var displayName: String { bundleID == nil ? L("Every app") : name }
+    var displayName: String { bundleID.map { AppInfo.localized(name, for: $0) } ?? L("Every app") }
 }
 
 extension KeyCombo {

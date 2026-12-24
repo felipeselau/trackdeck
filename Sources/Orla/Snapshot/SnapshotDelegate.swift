@@ -5,12 +5,18 @@ import SwiftUI
 final class SnapshotDelegate: NSObject, NSApplicationDelegate {
     private let directory: URL
 
+    private var languages: [String] {
+        let all = ["en", "pt-BR"]
+        guard let chosen = UserDefaults.standard.string(forKey: "snapshotLanguage") else { return all }
+        return all.filter { $0 == chosen }
+    }
+
     init(directory: URL) { self.directory = directory }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Task {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            for language in ["en", "pt-BR"] {
+            for language in languages {
                 L10n.use(language)
                 for look in SnapshotLook.allCases {
                     for scene in SnapshotScene.all() where look.isEveryday || scene.showsInContrast {

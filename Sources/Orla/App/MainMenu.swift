@@ -24,7 +24,7 @@ enum MainMenu {
         ]))
         let window = submenu(L("Window"), [
             item(L("Close"), #selector(NSWindow.performClose(_:)), "w"),
-            item(L("Minimise window"), #selector(NSWindow.performMiniaturize(_:)), "m"),
+            item(L("Minimize window"), #selector(NSWindow.performMiniaturize(_:)), "m"),
             item(L("Zoom"), #selector(NSWindow.performZoom(_:)), ""),
         ])
         menu.addItem(window)

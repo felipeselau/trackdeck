@@ -11,6 +11,7 @@ let package = Package(
         .executableTarget(name: "Orla", dependencies: ["OrlaCore", "OrlaSystem"]),
         .testTarget(name: "OrlaCoreTests", dependencies: ["OrlaCore"]),
         .testTarget(name: "OrlaSystemTests", dependencies: ["OrlaSystem"]),
+        .testTarget(name: "OrlaTests", dependencies: ["Orla", "OrlaCore", "OrlaSystem"]),
     ],
     swiftLanguageModes: [.v5]
 )
