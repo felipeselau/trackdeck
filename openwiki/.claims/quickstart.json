@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6b043fb8cc99e34b2b608187811715d9be10eea29a3eabffb30639076533d3ed",
+  "claims": [
+    {
+      "id": "claim_00ef680e9411493da74ae746ec011cb9",
+      "statement": "O layout inicial tem brilho à esquerda, volume à direita e botões de faixa anterior, tocar ou pausar e próxima.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Templates.swift#L30-L34",
+          "version": "repo-lines-v1:sha256:611c2d33ce05883f55b7c345a2fdad17cbdbca3cacfa91dfa7430e6f2bbe9ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY1NzYyMGJlMmQ1ZmUwMDBkZjYyN2YzZWNlYTY3OGNlMzQ1MjE3ZTcyMmI4YTdkNmFiZjY3YmYzYWU1YzkwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhiOGQ0ZWVjYWY0ZDY3MDc1ZGVkNGIzNmE2MDVkOGJlNTg5MGM1ZWVmNDczYzM0YzE5YjU1ZDE2YzIzZTJiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE2NTE0YjI5Zjc3YzVkM2M1ZDdiZGNkZTY1ODk4ODdkZDE2Mzc5ZTg1MWQwYTczZTU4MjEwNWE0N2IxZGI5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

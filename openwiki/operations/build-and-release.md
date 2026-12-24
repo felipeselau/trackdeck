@@ -1,0 +1,49 @@
+---
+type: operations
+title: Compilar, testar e lançar
+description: Scripts locais, identidade do app, imagens de teste e geração do .dmg no GitHub.
+tags: [build, release, testing]
+verified:
+  - by: openwiki/0.11.0
+    at: 2026-12-24T16:09:17.457Z
+sources:
+  - id: openwiki-source-4d1d392666be6dfdd7a91a2e
+    resource: repo://.github/workflows/release.yml
+  - id: openwiki-source-076e33a1f88a1c927a772c19
+    resource: repo://identity.env
+  - id: openwiki-source-16a6a536c0a5303df5e05c6c
+    resource: repo://Package.swift
+  - id: openwiki-source-cb0f48698229910e3c22e879
+    resource: repo://scripts/bundle.sh
+  - id: openwiki-source-cb5ef5effdd063633ae06f7a
+    resource: repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift
+generated: { by: "claude-code", at: "2026-12-24T16:09:17.457Z" }
+---
+
+# Compilar, testar e lançar
+
+| Tarefa | Comando |
+| --- | --- |
+| Testar | `scripts/test.sh` |
+| Montar e assinar o app | `scripts/bundle.sh` |
+| Gerar o `.dmg` | `scripts/dmg.sh` |
+| Refazer o ícone | `scripts/icon.sh` |
+| Gerar imagens das telas | `Trackdeck --snapshot <pasta>` |
+
+O app exige macOS 14 ou mais novo.
+
+## Identidade
+
+`identity.env` guarda o nome, o bundle id e a pasta de ajustes. `bundle.sh` grava esses valores no app. Trocar o bundle id faz o macOS tratar o app como novo; veja `docs/IDENTITY.md`.
+
+## Assinatura
+
+`bundle.sh` usa `APP_SIGN_IDENTITY` ou, se ela faltar, o certificado "Apple Development" do Mac. Sem nenhum, assina de forma provisória, e o macOS pede Acessibilidade outra vez a cada compilação.
+
+## Imagens das telas
+
+O modo `--snapshot` gera PNGs em inglês e português, nos visuais claro, escuro e de alto contraste. As opções `-snapshotOnly`, `-snapshotLook` e `-snapshotLanguage` reduzem o conjunto.
+
+## Lançamento
+
+Uma tag `v*` precisa ter o mesmo número da versão em `Resources/Info.plist`. O GitHub testa, assina, monta o `.dmg` e cria um **rascunho**; publicar é um passo manual. Iniciado à mão, sem tag, o fluxo só guarda o `.dmg` por 7 dias. O passo a passo está em `docs/RELEASING.md`.

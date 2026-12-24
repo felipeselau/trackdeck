@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:11de203f68d33c4514e8cd4e05ba94c4834d546a5d09fc84b147ed30d026ed0a",
+  "claims": [
+    {
+      "id": "claim_b9f74a2e8f3b427eae18441f33768ff5",
+      "statement": "O painel ativa somente quando todas as teclas configuradas estão pressionadas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ActivationTracker.swift#L13-L18",
+          "version": "repo-lines-v1:sha256:f55cccac7b2c83a1d4f1ae8f3fce080bba5a313c4fbb5671bf4fd7db962a8757:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM5ZjJkMGM5Yjg4Njk2Y2MzYmU1NTQyYmNiMGI2MTg1MzM1NTQ0MmU5MjQ5ZTA3OTFlNmQ5YTFjMDNlZjc4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIwNzkyMGI0YTc5NTgxYTRkODNiOTdhNzg2NzlmYTMyNDYwNTYxNWUzMWJkMmMyZTUwNDU5ZDFmNzMwMTA2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU4NTlhZjZmZjQ4Y2MyNDM3MDY4OTBiNmI4ZTRjZjBlNmZkZTFjZjAxNjkwNThiMjA3OTk5NTYyOGVkMDdiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce727f95224749559678dd7555597d9e",
+      "statement": "Uma tecla comum desativa o painel até que todas as teclas de ativação sejam soltas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ActivationTracker.swift#L15-L15",
+          "version": "repo-lines-v1:sha256:e771c092583bcb9a5b5f51c3bf6696bb1320b448975906d514f196960b4534c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc3MWMwOTI1ODNiY2I5YTViNWY1MWMzYmY2Njk2YmIxMzIwYjQ0ODk3NTkwNmQ1MTRmMTk2OTYwYjQ1MzRjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc3MWMwOTI1ODNiY2I5YTViNWY1MWMzYmY2Njk2YmIxMzIwYjQ0ODk3NTkwNmQ1MTRmMTk2OTYwYjQ1MzRjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI4Yjg3MzZjNDhiZGRkNDE1NjFkMjY1YWQ3MmRmY2VlMzE3NTg3OGE1ZmY5MDljMmI3YjRkOGNjYzE3NjJiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjMmU4N2NiODc0MTQxMjkxMzhjZDFkNTQ4ZTFkM2I5N2FmZjQ1MGMzMjFlOTM4MGVjMDM2MWI0ZmFiZmI3NCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ActivationTracker.swift#L20-L23",
+          "version": "repo-lines-v1:sha256:6ef6632f870916a5f3d092a132daa0b8f44bce7e20bba6ce04652fb99fed4156:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI4YjIwMTBlMDk0MzkxZDY5OWI3N2QwYTllOTMzMGM4MjIyNDgxNDhlMmM5MjU1NmQyZjk1YTBmMjkwNzNkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY4ODJlYThiYjEwOWNjZWFiZDFlNTg1Y2I0NGFlNTM0OWE3ZTQxYjM3ZDQyMjgwMWY0OGU4MzJmMjZiMDRiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhhMWFhYzI3NmFmOTFiZjVlNTAwMmM1MWEyNzJhNWIyZmI0OGI5OTAwMGZiMDdiNmUwYzE2ZTc5OTE2ZDRkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2780766c3664b60b5efb818992bc85b",
+      "statement": "As opções any* aceitam o lado esquerdo ou o direito do modificador.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ActivationTracker.swift#L33-L40",
+          "version": "repo-lines-v1:sha256:540d3b21a784181e4ba0954c0fef72bf39bb841c5e808a7098a27cc2fcda364e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE1NjkwZTdmNzBkNTY2MzZhNTQxMzYzNzRiZmY5OWM2NDIyY2FiYzdhM2FmYTg2ZTExYWZkYzE2YjhmZjNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQxZDgxNzY4NzdhZDM1YjMzN2FiNTJjNzE2M2I0YjEyMGJjODdiNzRlZTFmZDEwNjU2YzZmMTUzOWE1NThiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_897ef5cb3f1c4418aa95edf62d37068a",
+      "statement": "A tecla de ativação padrão é Command direita.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L22-L22",
+          "version": "repo-lines-v1:sha256:5608a87b90db211e9a2090f31900c2adb9b40eef2154fdd2898c9bc245147a52:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYwOGE4N2I5MGRiMjExZTlhMjA5MGYzMTkwMGMyYWRiOWI0MGVlZjIxNTRmZGQyODk4YzliYzI0NTE0N2E1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYwOGE4N2I5MGRiMjExZTlhMjA5MGYzMTkwMGMyYWRiOWI0MGVlZjIxNTRmZGQyODk4YzliYzI0NTE0N2E1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q2MzkyMTAxYTU4NjkyODRmNTNhNjQxZDc3ZGQ5MzA1ZGM3ZjcyZjRiNmY3MTRiZWY3NGRlMTEzNjg1MWRiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDlmZGQzOTI0MjNiYWEzM2NmMTg2MDlkNTk0MjY1MDVkN2E4NjhlYzliOTg3MzFhNWY0YzJiMTkxZGI3YzQ2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5dfeab76cde4f9482111159fed3495e",
+      "statement": "Teclas de função são retidas só quando fazem parte das teclas de ativação.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L138-L143",
+          "version": "repo-lines-v1:sha256:b4eee6614724ba3a9ee200d6dc0984af5e4408e5d651dc851d2226477f5cb7b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNlMzM5NzkyY2I3MGZhZTZiZThiYWUzM2E3OGQzNDU2Y2JkNGMxYWNjN2NjNDU0MWNiYThkMTY3YzlmODFlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2MzNmE5MmQwZDg4YjY3Y2UzNGYyODBlOGZlZTgyY2ZmZjJmMGM0NWQzYzJhNzI0YmY1M2U2N2FhNzk4OWZlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNjNDYxODE3NjMwNWQyNTYzZTJlNjRmOGUwYzNhYmUwOWM5MzY5YWJiOTc3OGY2MDYxNTQyNmVlZGM3OWI2NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_422d897b29824e91a5ee6d3d13922f9d",
+      "statement": "Eventos de tecla são ignorados pela sessão durante a gravação de teclas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BInput.swift#L70-L78",
+          "version": "repo-lines-v1:sha256:2684c44c69e33f5041f8155c5dbdea524e744d00f38022bdd1c9a9b082d3ff92:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBlYzAzN2EwZjVlZWU3ZWE1MGY0MDMwY2U0MjExYzVkOTM4MzIyODQyYTBkZjkyNzg4Njk0Zjk5OGVlMmY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFjNWY3ODFiNWYyNzA1ZGE4NzE5ZGQ1M2I3NjVmNTQxMDU0M2IxY2EzMDUwZWI0MzkwYzhiNzEyNjU3NDRhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ2ODE0NmJlMTVmODZhMjk1NjM1Y2ZhNzE1MGNiNzYzMWFhODNlOTgxMjkxOTk0N2VmNjg3YWFiNTIxNTQyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa5d2b1bfe8149e1a1e3250eb455b938",
+      "statement": "InputMonitor não inicia sem a permissão Acessibilidade.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L72-L72",
+          "version": "repo-lines-v1:sha256:d175c2cbe357938fd3d44519158bbfb8210350154889f7dad10dcc2e51832559:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE3NWMyY2JlMzU3OTM4ZmQzZDQ0NTE5MTU4YmJmYjgyMTAzNTAxNTQ4ODlmN2RhZDEwZGNjMmU1MTgzMjU1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE3NWMyY2JlMzU3OTM4ZmQzZDQ0NTE5MTU4YmJmYjgyMTAzNTAxNTQ4ODlmN2RhZDEwZGNjMmU1MTgzMjU1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5NzA0YTczODk4ZmQ4YTc4NzlkMWU3YzM4ZjFmNGM1ODBkOWUwYzJhYzkxZDQ5OTM0MmE3YTE4NjA3ZmY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlkNWU4MGIxMTU4ZDdhOWRhZWZhYjYwYzRjNzk2ZTZmMTliNTQ1MmZhOWY4MDdiOTk0Zjg4YTRjODBmOTFiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5292119463ac46bfb17e7e92378e0125",
+      "statement": "A sessão confere a permissão a cada 1,5 segundo e usa LocalKeys quando não está monitorando.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BInput.swift#L12-L14",
+          "version": "repo-lines-v1:sha256:cad9a64e97fa7dcdf54bd66b18ef7c629197d9d0d170ad80f7713daeae68ef2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJhZjRhM2E3MzczZjBiNGI1MjZkY2YwMDllNTM5NjA5MWNmYjkyOTJjNmZlMTJlZjYzZTRkNDE0ZjhjY2ViNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjAzZmMwZTIzOTE1OWUzNzY1OTg4YzUwZWRlZDJiZDBhYzZmMDhiYWE1OWNiN2M0YWE5OTBhNTQ5MjEyYzUzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZhOTNlNDk2OTIzZTRlZDViZjIxZThlYTM0N2RlMzY1NGYwY2NmMTBiYmI0ODc5ODc3ZmEwY2E1MGEzYjc3ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BInput.swift#L33-L33",
+          "version": "repo-lines-v1:sha256:8e24d336330f051c4c91b277f86a92057178a6827a25578eade1cb6888fb9ac0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUyNGQzMzYzMzBmMDUxYzRjOTFiMjc3Zjg2YTkyMDU3MTc4YTY4MjdhMjU1NzhlYWRlMWNiNjg4OGZiOWFjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUyNGQzMzYzMzBmMDUxYzRjOTFiMjc3Zjg2YTkyMDU3MTc4YTY4MjdhMjU1NzhlYWRlMWNiNjg4OGZiOWFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQxZWZkODBlY2RhODcyMTE5ODJhMmRiNTk1MmYzM2IzN2ExZWM4ZmM5ZTlhMGZkMWFjMzY1NTRhYWQ2ZDdiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA0Njc0ZjAzNGRjZmNjYWE3ZTVhOWFmNGJlNWUxNTI3NDc2YmFjODA1ZmEwZDJmYWI3ZGRiYmRjNTQwN2NmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e7b3bd28d1d4a6a8dece1354f222ee5",
+      "statement": "Com um monitor presente mas inativo, a sessão usa o executor de treino.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession.swift#L70-L70",
+          "version": "repo-lines-v1:sha256:28af1738cf5bd60704ab3707aee1fd31560de8c7f7d6f7c7d10dbe0a042c0a9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhhZjE3MzhjZjViZDYwNzA0YWIzNzA3YWVlMWZkMzE1NjBkZThjN2Y3ZDZmN2M3ZDEwZGJlMGEwNDJjMGE5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhhZjE3MzhjZjViZDYwNzA0YWIzNzA3YWVlMWZkMzE1NjBkZThjN2Y3ZDZmN2M3ZDEwZGJlMGEwNDJjMGE5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM3NmZmZDE4NGE2MzAwM2FlYzIzMmRmYTkzOGU5ZmExZDgxOWMwMzFhNGRkNDAyYzUxZTNiODQ3ZTMyMmQ3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI0NjQ3NDRmYTIyNDBmZTE4M2M0ZWNiMDQyYTJkZmFjOGZmNGYyYTg1ZWIzZjRmYjA1MTRjOGEzMmUzZDRjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f6e75dd268c4061a04e1e234178cb93",
+      "statement": "PadStatus é escolhido na ordem: permissão, desligado, entrada indisponível, sem trackpad, pronto.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession%2BInput.swift#L37-L48",
+          "version": "repo-lines-v1:sha256:e81ed940c886d269da50400003b8a14d4557cf3ca5b7c3e3844ad76a4cc620e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMjlmYTQ2YzVhZmQ5YTNmZjhiYjFhMDA1ZTk4YTkwNmVhYzY1MTJjYmYwZDMxZDAxZjE1YjdhZjBmZjkzZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOThkM2U5NTQxMWU0OTU3OGI5Y2Y1YjlhZjljOWRmYzljNjNmZTMyYmVlN2Y3NjVjYTY2NmI3ZTg3Nzg3MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNDY3NGYwMzRkY2ZjY2FhN2U1YTlhZjRiZTVlMTUyNzQ3NmJhYzgwNWZhMGQyZmFiN2RkYmJkYzU0MDdjZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkODlhMWMzYzk5NDY3NmQ2ZmI4ZjBhZTBmZmMwOGQ1NWUzNzEzYzMwYjYwZWE5YzY1NDkxZTE1MDRlODBlZTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

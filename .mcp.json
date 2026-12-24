@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "openwiki": {
+      "command": "npx",
+      "args": ["-y", "openwiki@0.11.0", "mcp", "--host", "claude"],
+      "env": { "OPENWIKI_TELEMETRY_DISABLED": "1", "DO_NOT_TRACK": "1" }
+    }
+  }
+}

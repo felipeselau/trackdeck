@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dce506f74c2d4bb9acb31cc26f9da54bc8fa7d1afd95e2ad0186fdd91c757ca0",
+  "claims": [
+    {
+      "id": "claim_8741bfb279e64e8cb57729750e6a4a80",
+      "statement": "Repetições de uma ação por movimento são limitadas a 12.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L30-L30",
+          "version": "repo-lines-v1:sha256:062061e0a35fa33b8809d933e2608701ea78287b3b4d88daabcd001441f65db6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYyMDYxZTBhMzVmYTMzYjg4MDlkOTMzZTI2MDg3MDFlYTc4Mjg3YjNiNGQ4OGRhYWJjZDAwMTQ0MWY2NWRiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYyMDYxZTBhMzVmYTMzYjg4MDlkOTMzZTI2MDg3MDFlYTc4Mjg3YjNiNGQ4OGRhYWJjZDAwMTQ0MWY2NWRiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM2NzBlNWJmMDIyNjU5NWM2OGI2ODFiMGEyMzc3NDY2MTVmMWY3MTEyNGEyYzczZmQ3YWFkNzNjYWQzZGUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI1Zjg4MDJiM2ZjYjkwZTUwYTUwNDVmYjYzM2VkZWVmZGM1M2ZkMTY5ZGY0OGQzYTY2OTllYjYwZTAxZGYwYyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L68-L68",
+          "version": "repo-lines-v1:sha256:775f06ae6ccecb5d4d4cd146c0df08260d7b879e86ac587ba0f05a43a9c30794:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc1ZjA2YWU2Y2NlY2I1ZDRkNGNkMTQ2YzBkZjA4MjYwZDdiODc5ZTg2YWM1ODdiYTBmMDVhNDNhOWMzMDc5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc1ZjA2YWU2Y2NlY2I1ZDRkNGNkMTQ2YzBkZjA4MjYwZDdiODc5ZTg2YWM1ODdiYTBmMDVhNDNhOWMzMDc5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVkN2FhOWQxM2NiYzRlOGNjMWExMjYxZDIzZTFjODk2MTQ2MmY1MjNiZDMyYTRkYWUwZWQ4MDQ1MzA0OWMwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZkMTQxYzA4M2FlNGMyMDAyY2NhM2VmNGIzZWY3NDFmMTYzZTg0OWViNjVjNTNmYzJkNTFhZDE2OGVjMTQxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_58e4e001f2424da18653e752ebb409bd",
+      "statement": "Links só abrem com esquemas permitidos; sem esquema, recebem https, ou http para localhost.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L169-L172",
+          "version": "repo-lines-v1:sha256:4186e0f31f12109ae14f26a94c601c922c9577e043a14f14ae03fb5f32d59f21:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcxMTM4YThiNTEwMDY4NzFjNjAyNzBjZTU1ZGYwNDc3MTgxYjM0NzE5MDZmNTVlMGZmN2ExN2E3YmNmMzllNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRkMjQ0NTgyYjZmYjAzZDIzYjg0MTVhYmVjZDM0NmIwYzlmNDY2YjZmNzUyYjA2ODE4OWNlN2U5YTJkYzM1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUyOTI0NWNhOTA2NzFjMzE3Mzc0YWRmNzAxMWMxY2E4OTZjNDg0YTM2YWUzYzkwN2JjZDgzYTkxZmJjN2U4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYwNWUzNzZmNDQ5ZWZiY2Y5OGRiMmY0M2EwZjJmZTQ0NmIzZTA2ZTcyMDFmMzcxOGJjMzFlNTQ3OTllZDk1NiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L174-L184",
+          "version": "repo-lines-v1:sha256:178e980d4a4a1c0178ea4309c70c36b18454b6bb0397200b25992c7c983cf128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYWNjOGUxZThjZjhlZWFlYWNiYTAzMTQ4Y2RmMDhjMjVmOWJiNzRjYTJkZWIyNjEwZTkyMTBjMGNkYmY4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNWEyZGU3ZmY1ZjAyNzU4NTg4ZTJiM2EzN2ZjMDNkZDVlODVlMzE3M2QwY2Y5ODc3YjM3YzhhMjIwNTkwNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4b2eb0b980b41cf94883875c9b95d75",
+      "statement": "Arquivos exigem caminho absoluto após expandir o til e só abrem se existirem.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L53-L56",
+          "version": "repo-lines-v1:sha256:b0889edbeebd8b8505c032d1dd2225f7970d5f57a676f198d87abce17e0ed022:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVlN2Q2NTg5ODNhNDI4Zjk5ZjMzNWM3OTA0OWIzNmU3NjQ0MTg5ZWFkODgxZTUyYzc1YzU4OTAyYWFiNjhmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZkMWMzYzI5MDEyZDI2ZjkyMWY2YWRmZjNiMWY0MTk2N2ZkNDg3YWM1Y2U4NzkzMjNkNTEyNWM5YmZlOWE0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE2YzEwZDEwNzYwZjIwYjU1ZGZjMmE5ZTlmMWIyOGY2YjcyNzI1YWE5ZDhkZWE2Zjg3MGQxYTJmNzA4NTU2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDYyZGY0OWY5NzZhNDVlOTZiODA0ZjY4OTBmNDgyZDIyNmY1M2U5YmNjYzlmM2Y0Y2YwYTQ4ZWZiMjQ5NTE2YyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionRunner.swift#L52-L54",
+          "version": "repo-lines-v1:sha256:d2b2b23310d293f687e3363d7d1ab8684458e2f051aec9668033f04415d8c25b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwYWVlMzQ0N2U0YzUwZTJiYmI1YWNlODIyMGJiMGUzZDJlOGFjZWIwYTdhZWNiOTZiYTg2YTQ3NGQ2YjY3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QzYjlhNjg1MTIzOTZmYWExZDIzM2UyMWFkMTg0NGQ4ODkxNTEyZjk0ZDcxZmFiZGUxYTNmZDYyMmYyY2I0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRkN2RkZjRkNzY2NjJiNmI2YjllNmRkNWQ2OGJjMmJmNTI1ZDQ3NzFhMGVjODFkODM1MmJkZWU2YWM2OWM0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFjMDgwZGYzZTBmZGViZjAxY2E4MGNiMTdhMmVlZjlhMTZiZDhlZDU4YjVhNmMwMjAzZWU2ZmJjNzJhOGJmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93f4950d6ff44bc896b87bd6615cdbea",
+      "statement": "Códigos de tecla 54 a 63 são recusados como tecla de ação.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionPlanner.swift#L48-L50",
+          "version": "repo-lines-v1:sha256:997c8605222dc7cb45d26163f4f372d6eebb12fb73a1440a726e0da34aa37f49:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdiOGFkOTA5YjVhMDE4ODY2NTM3NGNhM2EwOWM3MTNhZTBhNDJlYzAwYzIyZDk2NjdlNzRkYjg2NmQwNTAwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ5ZGY0M2VlMGY0NTZlYjkzZDlkMjA2OGVjNTRjY2M1NjFhZWIyN2E0YjhlMzcwMTI2NTE1NzA3MDdhZDVhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQwMDgyZWQwOTg0ZjU2Y2ViNWFjM2QwZDg0NTIzMTYxOGQyZWJkYjg1ODJhNDhkOWRlOTlhYzhkY2QwMGZkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFmNWI4MGRjYmYzODczZGI0OGM5OTk2NTYyY2Y2ZTljMGM0MTQzNjVhOTcwMTg1ZjU0ODZjZTNiOGFkMTNjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f331a30c9fca48c79c45e54f7d30ccbf",
+      "statement": "Volume, brilho e luz do teclado têm 16 passos.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Catalog.swift#L32-L32",
+          "version": "repo-lines-v1:sha256:6d0a6557d65ab0e27df68740addd33ecaf3c398a001f34c19f430b27c81743a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQwYTY1NTdkNjVhYjBlMjdkZjY4NzQwYWRkZDMzZWNhZjNjMzk4YTAwMWYzNGMxOWY0MzBiMjdjODE3NDNhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQwYTY1NTdkNjVhYjBlMjdkZjY4NzQwYWRkZDMzZWNhZjNjMzk4YTAwMWYzNGMxOWY0MzBiMjdjODE3NDNhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc4NGQzNTVmNmNjMGViYTA1NzE3ZTVkMGZhMjUwNGYzM2RiNzY0MTk2YmFlOGVmOTk2NDM3Y2UyMDYwMWE1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc4YTRmMGMxMWU4ODRlNjI1MTkzZDE5MzZjNjE3ODgzMzllYzg5YTQ3NjIwZmNjMWZkMzdhMTNhZDQzNjVjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a10aaee6fdec4fc5a04407c9c50aa5e7",
+      "statement": "O próximo nível parte do último valor pedido por até 1 segundo, se o atual estiver a até 0,08 dele.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelStepper.swift#L11-L11",
+          "version": "repo-lines-v1:sha256:120c6a4b8589f3dce8063590414044b1ff6e15b8be99c66cb5caca1f2261c438:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIwYzZhNGI4NTg5ZjNkY2U4MDYzNTkwNDE0MDQ0YjFmZjZlMTViOGJlOTljNjZjYjVjYWNhMWYyMjYxYzQzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIwYzZhNGI4NTg5ZjNkY2U4MDYzNTkwNDE0MDQ0YjFmZjZlMTViOGJlOTljNjZjYjVjYWNhMWYyMjYxYzQzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI3N2M3NGRmZjMzMGVmOGE3YTEzNTFjMDYyM2E1NGRmZTFlZmYwODM1MGY1ZmY1MjQ2ODNhM2RmNDQ3YWRkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY3YTMxMGI3MDg3NDlmMDQwNDNhNDYyYTY2ODlmMTdlZGI1MjFmNjI5MWRhN2E3Njk2OGY5NGFiMjA3MjY1NSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelStepper.swift#L4-L4",
+          "version": "repo-lines-v1:sha256:57750d828aa0bc6f7ebf66a9a9cc929b9473c45b49fc19c0ba5c4469c81f2199:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3NTBkODI4YWEwYmM2ZjdlYmY2NmE5YTljYzkyOWI5NDczYzQ1YjQ5ZmMxOWMwYmE1YzQ0NjljODFmMjE5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3NTBkODI4YWEwYmM2ZjdlYmY2NmE5YTljYzkyOWI5NDczYzQ1YjQ5ZmMxOWMwYmE1YzQ0NjljODFmMjE5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ5OThhMmQ3YmQyNjFiODRmOTYwMTc1OTNlMGY1OWVkNGY4YzZhYTIwNzY0OGU0NThlM2VlMDg0M2E5MTkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM4N2Y2YTJlZDUyYTVmMTFhMDlhNzE5MTQ3ZjRlZDhjOTY4ZjQzMTJmMTYyMGFlNDQ3ZDcwNTAwZjAyZGY1YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_535370ddd9b14d4ab29a3ac7c2d0e9b3",
+      "statement": "Brilho usa DisplayServices e luz do teclado usa CoreBrightness, sem efeito quando faltam.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelControls.swift#L108-L113",
+          "version": "repo-lines-v1:sha256:1e5fed52d5511d1edf8bdb209d8244e06a25bb1dd1f9a711b70ce836692cc2b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJjYzYxMWFmMjNhOTFjM2I3MjdkMGFjZTRkZTIyMjQyZmM0OTA2YzcxOTRhNjM0OTE5YjY1ZDcwM2RkMDBiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNmZWRlMDdjNGZmMTk0ZjNhZTMyMjc3Zjc4MDMzOTY3NzUzNGQ4NjE1OTMyYjU1NDk4N2Q0MTZmODMwNWFlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2EzYWVlYWNhYTE3NGI2MjA0YTRhYmU4N2MxMTNhNGI5MDc1YWVjODkwODQ2NjA1ZTk4ZTQ3MDM2NzNjMTBhZiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelControls.swift#L122-L124",
+          "version": "repo-lines-v1:sha256:e39535e304b6fe9f138c9cd8eb2eb0c3f2c4989a9e64b1bc0c8467b9908d8c8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYyMWMzM2E2YTAzMzU1ZDlhM2NjYzA5ZjI1ZDU2ZmI2Y2M0N2FmMWM0OGYwMWRjN2YyNTc3ZjEyZmVkNDdmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcxODQwYjAwNjI2ZThlNzMxOTc2NDY5MzgyNzMwZWUzZDMzYzk2ZjUwOTFhNzZmZmJlZmExYmM0ZWM0OGQ3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdkMmQyMzJjMDNiMDBiOWYzNjZhM2MyMjQ0YjRjNjBlMGZiNjRjOTk5MDgwOTk3YTU3M2ZjZDliY2Q0NjM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FiY2Y5NzFmOTVjMjM1YWZlOGY2MjMxYjI2MWI4OTFiZTk3NTU4YmEwYWUzMWVlMjExNDY3MTgzMGJjNjk1MCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelControls.swift#L148-L153",
+          "version": "repo-lines-v1:sha256:70b6bc9324e54979b92da66e9519cbbccef26cfd7326cf52138820ee04ca5cf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJjYzYxMWFmMjNhOTFjM2I3MjdkMGFjZTRkZTIyMjQyZmM0OTA2YzcxOTRhNjM0OTE5YjY1ZDcwM2RkMDBiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMyZmY2YThkOGJiMWEzYzNjOGJhOGYyYmU5NWYxOGJmMmU3Y2JlYmYxYzI2MDRmYmNmNGExYzVjZDMwYzM0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUzNjJkYjEyYzcyMzdjYWQ0NDM1ZTY3ZGVmODJmY2MzMTkyMDNhMDBkOTBlMWZjMDJiMmEzNDZiNGVhYzM1NSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/LevelControls.swift#L161-L162",
+          "version": "repo-lines-v1:sha256:6b4306482e019d31bb8d9d4cd1ff3086d3c77d26ed949582519f3e1b6c44ddd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYyMWMzM2E2YTAzMzU1ZDlhM2NjYzA5ZjI1ZDU2ZmI2Y2M0N2FmMWM0OGYwMWRjN2YyNTc3ZjEyZmVkNDdmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFlNDFkMTVmOGIyYWY0NDVjZmM3ZGNkNzk0NjQxYzkyNWUyZjcwN2U3NjFlY2RiZDJhZDAyNjYxODgzNDRiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNmYThmN2YxNTYzZTBkMzA4MjQ4MTIyMTBhM2Y4OTcwNjU3OGRhOGEyYWI0YWE2ZGJiNmE5MGJkMjFmM2EyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjExMGQwMmM5NmU4NjAzNzg5NmFlYjYxNTYyMWEyNDBiNDY5ZTZlM2VmYjA5MDc2OTYwZjhkZDlhNzYxN2FmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49aca6b08cc04ca688f183d3ed16aed7",
+      "statement": "Bloqueio de tela e comandos do Dock usam um atalho de teclado se o caminho direto falhar.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Actions/ActionRunner.swift#L44-L47",
+          "version": "repo-lines-v1:sha256:ef98188a5c51bbc232f31f86ad9d0f6e55a17b4f6866d533b67c3495e348f582:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzZmVjMjNkZjU1ODRhYWI1ODE5MGU5N2Q0MzUzNjBlYmFlMTBlZDM0NTVjYzMzNjc3ZWFmODlkMDdkMDM1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRkNThlMTU5ZGI1ZDg4NzM1MjA3ZDdiNDE3Y2UzYmIyOGFhODhjZjdlNTVlZjFhMTI3NjkwYTI4NzFiZjYxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ1MjMyZjc3OWNkZmQ5NGNkN2Y4MjIzOWZhMDllNmY1ZDljNjVhYmY1N2I4ZmZlMmEyZjViYjk1N2E5Nzc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg0YjU5ZDZhYWQ3ZGQyNTA5ZmNmNWRlYTU3OTljMmI0YThlNzkwMTdiNjIxZDJiNGUzYzY5MGQ1NjgwMWJkNCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

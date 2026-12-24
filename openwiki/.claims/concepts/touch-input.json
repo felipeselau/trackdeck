@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6de1bff42956595cb527c725316908f360e4a89d38d9b92165d388f65283eda7",
+  "claims": [
+    {
+      "id": "claim_52e9ea72047c46688ed862b67e62de20",
+      "statement": "A leitura de toques usa o framework privado MultitouchSupport e fica indisponível se um símbolo obrigatório faltar.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/MultitouchLibrary.swift#L40-L50",
+          "version": "repo-lines-v1:sha256:206689958a4af26c1aa7e9441dd1e1d22c932ec67c0524cee7d9cca345775e96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNzE2ZTllMTViYjM5N2M5MmQ5ZDBkMTUxNGM0ZWFkZjMwMDY2ZTZmMTNhMGM2NzU4OGViOTY4NTg0YjYwZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMjNkOWQ5NzIyZTUzNWFkZTI2ZGMzNWQ2MWRjNTRjOTUyNmEwMjczODE4MGZmODgyODJmMGM4M2FhNDcyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNWI5OTIxYTkwMjdlZTA3MjNjZTVhODRlNmQxNzI5ZTU0OWI2OTZiNTM1YmM5ZWEzYTQ5YjgxY2Y3NzdiZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NTJlMWQ1NDQ3NWQwYmMwYzc4OWEzOWQ4YmJiMWNiY2Q2M2QyMmM4YmFhMmY4YTQyNGJiYmZmMjA2ZGVlNTcifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/MultitouchTouchSource.swift#L51-L51",
+          "version": "repo-lines-v1:sha256:7f435cbdae1180f41dd00d8e1b9c8f516a7d5bf2274313eec21fd3054a1ac82d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0MzVjYmRhZTExODBmNDFkZDAwZDhlMWI5YzhmNTE2YTdkNWJmMjI3NDMxM2VlYzIxZmQzMDU0YTFhYzgyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0MzVjYmRhZTExODBmNDFkZDAwZDhlMWI5YzhmNTE2YTdkNWJmMjI3NDMxM2VlYzIxZmQzMDU0YTFhYzgyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA4MGQ4YjdmODI5ZWNmMTU4MjgxMjIxYWU2YTk0NDhiMzI0OWYwMmY5NzE0YjAzZjFiZGVhNDE4MjFlNWU0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM5ZjkwMTk4N2IxMDExMTA2MTQyN2I0ODJhMGVhOTMwZTJjMzIzOTViOWFlNTA1YzY0MzNkNDJmNjI4NDdkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_911f12ee9ec3493681a9f48231a1230e",
+      "statement": "Famílias de mouse 112 e 113 e superfícies fora de 70 a 400 mm por 40 a 400 mm são descartadas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/MultitouchLibrary.swift#L95-L103",
+          "version": "repo-lines-v1:sha256:9c6e12bec096983b53ec8b0d2bc3f457a0313576d7e8fb2cd51023f7a654c3b9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVhMDQ0ZTU4YmNhY2E5MzA5MmVjNmQzNjJmMDQ1NDMzMjAxZThmMzk5Y2IyODIzYmM3NWRjYWM3YWE2ZmIzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMzdlMGE0MzZmMTg4MTg2N2MyMDBhYjU0NzFmOTM2MDM1M2NiMzI5MTc2NWQ1NjhjNmY5N2U4MGFhYTE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM4M2ZlMDJhN2Y0OWUxM2M2OWQ0MmQ3NjRiYTBkODI3ZTMyNzlkZDA2MjYzNmJkODI5NDVlZmY2MDJkZjJlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a11c8145ff6c4bbf8db5712c2d79d7df",
+      "statement": "A fila de quadros junta quadros seguidos do mesmo dispositivo e dedos ao chegar a 8 pendentes.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/FrameMailbox.swift#L11-L11",
+          "version": "repo-lines-v1:sha256:6f373fe852ada001e26eea2524993d9bff79e59f7253b68e7f8c1ae34766c240:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzNzNmZTg1MmFkYTAwMWUyNmVlYTI1MjQ5OTNkOWJmZjc5ZTU5ZjcyNTNiNjhlN2Y4YzFhZTM0NzY2YzI0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzNzNmZTg1MmFkYTAwMWUyNmVlYTI1MjQ5OTNkOWJmZjc5ZTU5ZjcyNTNiNjhlN2Y4YzFhZTM0NzY2YzI0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg4OTM5ZjYwNThkYmY3YzUzMDYwZDkxMGVmNzdjOGRiYTFjYjUzNDgxZjI2Mjg5NDZiZjRkZDdlN2YwNGZjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNmOWY5OTRhNjhlOGQwODQ5ZGQyNWJhNWJlMDE5OWMzMmFiZGQzZmM3ZTU0OWQ5NjM4NGNjMDUwMGU4YzE0YyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/FrameMailbox.swift#L32-L38",
+          "version": "repo-lines-v1:sha256:0058773d2488776ddc24ce0c32b3b70f1a1aa9e9ecaaaa9d2ba982695b5b4a5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU3MjdiMTEyNjQxMmI5Y2FkMjI2Yzg0Mzg5OTljMDQ5NjQwYjVhMTExMmFlNTE1MGQ1YmZkZWIwMjgxZmI1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzllYTIzMTkwYjJmOGExMDY4OTNmYzk2MGQzMjk5ODYxNTY0ODJiNTE2OTk4NTU5Zjk5YTFlZWNiMzc5YzhiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc2YzdjNjJiZjYyNGFlMWQ4MGY2YWIxOWFkMGRmYThlNGZkY2MwYzA3ZTYzMjQ1ZGNjZmZmMDNkM2UzOTE2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRjNjBjYTliYjZhY2IxYzc2YTE3MzhjYjRiNTgzOTYxMDU3NjA3YmJiOGQ0MTM4OGY2YTUzYTA5ODEzMTk3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8aa4620a59d24c4984bc97f962f3bab0",
+      "statement": "Só um dispositivo é dono dos toques por vez; os outros são ignorados até levantar o dedo.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/DeviceArbiter.swift#L15-L22",
+          "version": "repo-lines-v1:sha256:6585ea470288ca840963886fe11b7e5aa0b4d54be837df7e63c3ce01b1bfda72:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ3NGFiNGNkMTA2MTBiMzM1MzkwN2UzNzRiNTMzMWE0MmUyM2Q3MmQzYWI1YTcwNmVhZjczNmYyNjY5YTViOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODliNGY5NDM4NGY3ODQyYmRhZDE5OGZiMmYzMmQ3ZmQ5MzgxNjNmNTdiNDM3YmY1YzMwOWI4YWVhMTI3MzcyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA1YTEwNDk3NGIxY2Y2OWM2YjBlYTBjNjg3ZTcxZWM0ODEwOWY5MTBkYTI2MzdjMDBkMzcxNWNlMzI4YTg3ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/DeviceArbiter.swift#L41-L41",
+          "version": "repo-lines-v1:sha256:0a023a7f4762f4b2acd9970660a924eb47c1c54bb3a0680cf082e6fe06ab61d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEwMjNhN2Y0NzYyZjRiMmFjZDk5NzA2NjBhOTI0ZWI0N2MxYzU0YmIzYTA2ODBjZjA4MmU2ZmUwNmFiNjFkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEwMjNhN2Y0NzYyZjRiMmFjZDk5NzA2NjBhOTI0ZWI0N2MxYzU0YmIzYTA2ODBjZjA4MmU2ZmUwNmFiNjFkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZiMDcyOTIxOGIwZTI2MWEyZmJlYzRjNzVkZGM1MmU4MDQ4MWNhNTU1MzRlNjVkYTczOGEyOWM2ZTA3MTRjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxOTkwZTZiNGVkMTE5NzYxMDM5ZTA3MGJkZmVlNmRjZTk4YTE4N2MxYTJjNDNiZDAzNWY4YWMzNmZhYjI4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_97180084bc864c9cb4f8d3b93c38316f",
+      "statement": "Mudança de dispositivos e retorno do repouso agendam nova busca, que interrompe o toque em andamento.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/MultitouchTouchSource.swift#L118-L122",
+          "version": "repo-lines-v1:sha256:ca4b12ca09dd0e00af8a30fa9d8dc6f6b7b8a960cb7f278bd83990e1b8588553:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQwMjYzZTNlNjg5MWIxYzEzYWVjNzg4YjBlYTUyNzg5OTMyY2I1ZThhZDllMTgxM2Y4MmU1OTkxYmU4YzYwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIwZTI2MWJmMjAwYzJkMWZlYmQ4YjEyYWY4NmFkZTJhNmUxNmM1NGU5ZWJmNDgxNzEwYWE1N2U1ZjMwYTk3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc5NDNiNGZkN2ZiYWFiZmQwM2MwMGUzOGRhNjEyYTBiYjk3Zjg1ZmFhMmQwYWE4NTllZTc2MDljOThhOWIyMiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Touch/MultitouchTouchSource.swift#L134-L158",
+          "version": "repo-lines-v1:sha256:cd063ee4387666e2b0b43f5f2791b6cf695e53c6bb431c1015b645c795dcae67:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMTJjMmE0MDI3YjE0NWU3MjllNDhmNmM3YTQzYzRiYWQxYmI5YTc1NWEzODIyY2RjYzk0NTE4YzE4ZWM3Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZWJlYzRkYmQ1ZDVmNDM0NWZiMzRkYjVmZDdjNzMwMTExMGQwY2MzNmIzM2I3ODJkZGFkNmQxNjFmODAwNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZGQyNDdlNDFhYThlMGE5NmVhYzMyNDVlOGUzY2VmNGEyNmE5MDY5MTA4M2ZhNGVmMDJkNjgwOTI0YWUxM2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3c938a334e44169b89a95ad634b86b8",
+      "statement": "O ponteiro é solto após 1 segundo sem renovação nem toque, conferido a cada 0,25 segundo.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/PointerHold.swift#L21-L21",
+          "version": "repo-lines-v1:sha256:8911580b04121d6fa648873fab495748174984e94055773f824a64832e8ab780:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxMTU4MGIwNDEyMWQ2ZmE2NDg4NzNmYWI0OTU3NDgxNzQ5ODRlOTQwNTU3NzNmODI0YTY0ODMyZThhYjc4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxMTU4MGIwNDEyMWQ2ZmE2NDg4NzNmYWI0OTU3NDgxNzQ5ODRlOTQwNTU3NzNmODI0YTY0ODMyZThhYjc4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NlNGQxOWM3ZTQzYTk2ZjIxYjU5ZDZiZDc3ZWRiNmRiYjNkOWQ1NWNhNDMzOGI2Yzc5ZWQ1YjI2Y2VmNmVhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ3YWJmYWU2YTM0M2JlNTZjNjhhMzdkNDI3N2Q2MjI0MzNjYWNmNzE3OGRhZmJjNjZlMjRmNDdiZGQ0MGQwMSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/PointerHold.swift#L66-L73",
+          "version": "repo-lines-v1:sha256:0ed980905901e83b0bff1e80bdbc7e19cbd9501fe225ff05835a0269e05cc9df:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU0NDBiYTQzOWI5MGUwZWEyOTBiNTRkOTQxZWMxYWU5MDExZDIwYjQ1NTc1YmU0YjBjMzUxZmQyYWU0YTY1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY1YTIxYmQ4ZWNkZTJjMDBhYzFhOTQ0ZDZkYTg3OTE5ZjczM2U1ZDM5YWE1MDBmMDcwZmY2MWVmZTFlM2E4OCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/PointerHold.swift#L84-L90",
+          "version": "repo-lines-v1:sha256:ffe3e70bf5468e4f580c9e5e5b879a5c0ac47867c8bdbab8e326086a96c8e83b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU0NTFkNWE0MGRlOTIyYzNjMzRhNzYwYWViYTdhNjI0Yjg2NzU3YzI3NGNjM2Y0MDdlOGU4OWU4YzM3MTg2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFmYzQwYzJlNDMyYWY4Y2QyMjYyYTRkYTQ5ZDEyZTVlNTJiMTI4NTQwMjI4MzY5Njc5YTk5YTBjNDQxZmRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e828392d6814450af3646a7c7c03b6a",
+      "statement": "Parar o monitor ou interromper um event tap solta o ponteiro.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L174-L178",
+          "version": "repo-lines-v1:sha256:fbf2806541811d45cc11b344441faaa99a348a34ce5f9d8f893fff45f069dee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4MDhjZGUzYjllZjQ2MzY1NzI4Y2RmMjA4YzhkNDMxOWE4MTczNzhlZWM3NTc2OWVhYWFmN2NjN2VkMTIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlhZWM4MWYxODMxMzMxMjZkYWQzMjBlZWZhNWQ3YWNiYjRkOWJkMzNmYTc3OGEzMmIyNDY3NjlhMzcwMzEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyMjU0MWM2ZmEwYzAwZjU4NGI0Mjc2NWM3MWIyNmQyNzNkYzhmNWZmMDQ0ZjZkMmU0ZTU0MjdkNDQ2NTgyOCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L99-L100",
+          "version": "repo-lines-v1:sha256:5f1d249cb11a109911cb8f72a4e720521e4b1b29af40d5e9933a2fdbcbe5c62c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjZTFkNTRhNjY5N2NhN2EzYTk4Y2QxNWMwMjZkYjJmMzUzZTkzMTA3MThkZWM2YThkMDczMmYzN2ZhMjQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdmMTA3YWM5ZmViYjc2ZTllMzk1ODYzODBkMjU2NjhkYmEzODQwYTQ5NWZiOTljYmRhMzhhY2QzZTZjMmRhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAxZDA2NzU1Yjg1MWY2Njc2ZmY4NTg1ZWI0MzAxZmY4YzUyZTNhZGFhNmM5OWE5MTE1ODk5NTExZjVlYjAzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFlNmFhZjZlYzY0NjQ5Y2MwZDcwODM0YmJmMzUzMTg4MTc4ZmNhMDUzNmRjNTNhNTg0ZWRkMmRhNWFiMmQwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45dd60fdd6ac43fd98800fbd976da4b6",
+      "statement": "Um botão retido ao descer também é retido ao subir.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/ClickPairing.swift#L8-L20",
+          "version": "repo-lines-v1:sha256:9787badb83c8125324ea126051214aff534c87ca79e6f164af327cd52829d7c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZTlmZDM0ZDBhYjRkNjJhZWY0YTY2YmUzZmMwZGMzNmJkMGNjZGQ5M2M0ZTdlZDZhMjg1YzE0MGYyYjBmNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1MWQyMTE4ZDNjZDkwMDFiOGE2ZTNjMDRlZjE2ZDdlODdmYzQxNWQzYzUxNTBmNmIwNzVjNDZkZWVhOGFlODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3eeb8d724ce4052aadaba7b5f888bf8",
+      "statement": "Cliques que passam com o painel aberto perdem os modificadores de ativação.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/InputMonitor.swift#L131-L134",
+          "version": "repo-lines-v1:sha256:a68c8a5036bb9f06dcc8fd90af989be6d6e5989af639f98e88683fc76193f68f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiNzcxYmE1ODhmYTlmMThkNjljMmQ2ZTA1YmQ0YzA4MzVjYmZjMWVlYThiYmZlNTdiNzUwODc4YWEwMWVjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MzNmE5MmQwZDg4YjY3Y2UzNGYyODBlOGZlZTgyY2ZmZjJmMGM0NWQzYzJhNzI0YmY1M2U2N2FhNzk4OWZlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d39c33f5de254cc69bd742a226a7058d",
+      "statement": "Eventos marcados pelo próprio app não passam pelo tratamento da captura.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckSystem/Input/EventTap.swift#L59-L59",
+          "version": "repo-lines-v1:sha256:4ac99d50bf8e3e861f166b97c9fda55b4a2d53cd8242fbadf862fd48fea0da5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjOTlkNTBiZjhlM2U4NjFmMTY2Yjk3YzlmZGE1NWI0YTJkNTNjZDgyNDJmYmFkZjg2MmZkNDhmZWEwZGE1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjOTlkNTBiZjhlM2U4NjFmMTY2Yjk3YzlmZGE1NWI0YTJkNTNjZDgyNDJmYmFkZjg2MmZkNDhmZWEwZGE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU1ZjNkODM4N2ZkYTE3NDAwMjY4Y2ZlYTYzMDFjNmQxODUzNDQxNmMzZTg0NTA2OWE3MjI2ZTE2NGUyYWZlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI3ODBhNzE1MmVjM2FlYmM3MDdlN2U4NDAyMDEwODJjZmUxMTdhMGY3NGUyYzdjZGY1M2VlNGY3Y2NiY2RmYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

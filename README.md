@@ -17,7 +17,7 @@ scripts/bundle.sh
 scripts/test.sh
 ```
 
-Veja `docs/CONTRACT.md` para a arquitetura e `DESIGN.md` para o visual.
+Comece por [`openwiki/quickstart.md`](openwiki/quickstart.md). As assinaturas entre módulos estão em `docs/CONTRACT.md` e o visual, em `DESIGN.md`.
 
 ## Licença
 

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e4045664ff0c9746a0bf5fb5bad802fdb909e0fc18c42108e237c1fb7dcbfb2f",
+  "claims": [
+    {
+      "id": "claim_1fdf6da94ac1475c890899ff78fad3d0",
+      "statement": "identity.env define nome, bundle id e pasta de ajustes, que bundle.sh grava no Info.plist do app.",
+      "evidence": [
+        {
+          "resource": "repo://identity.env#L1-L3",
+          "version": "repo-lines-v1:sha256:74fd97c0959b3e2f86801681cadb877a33a5ed8ba2451b85729eb517fac1b5ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmViN2FkMTc3NmM5NzczMTI2YzViNGNiZWQ1MzBkNTE3NjA5MWQxNzcwMzNjNGRlNDJjYzNhYjRmZjE2NmM0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjViYTM2ZGUxYmE3MzY3MWRlOWYyNjFlNzU0ZmFmOTliNjRmZTBkMzMwMDQ2ZmUxODdlZjgxY2M4Y2VkZDE3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/bundle.sh#L17-L21",
+          "version": "repo-lines-v1:sha256:e6480f8a250700b1160f13020d158627cb8ca1240ec5bdb1aa140ce83990dd10:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM2YjAzMTJiOGYzYTE0MTFkZWU1NzRmZDdlMzQxNmQ2Yzc0MzlmM2QyZGRmNDUxMDJjMzAzOGViZGJkYWE5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVmYWFkMjgwMzZmZWRkYzgxOGQ3YjA3N2EwYjNiMDc5NTE3ODE3NzM3NDNmMGQwM2U1MWQ3N2M0NWU1MGMyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlhOWU5YTUxODg3YjIxNjhjNzQ4N2VjM2I0MTlhZjgzYTYyNzBkOWQwNGZlMDU3OGQxMTU1ZDI1N2MxODcwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJkN2YwOTljMGE0MTRkODhhZDRkMmEyZTczZmIwOWEzMGUxZTA3ZmEwZDJkNDQ4N2E1MTlkNzE4NzBlZDdlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7720a7790d17498ab3daa6b763c8af47",
+      "statement": "O app exige macOS 14.",
+      "evidence": [
+        {
+          "resource": "repo://Package.swift#L6-L6",
+          "version": "repo-lines-v1:sha256:e1922172ff63174c83da1ec04f2aa2a3bc9db2b7ef188c5d81a0b2329ecb0618:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE5MjIxNzJmZjYzMTc0YzgzZGExZWMwNGYyYWEyYTNiYzlkYjJiN2VmMTg4YzVkODFhMGIyMzI5ZWNiMDYxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE5MjIxNzJmZjYzMTc0YzgzZGExZWMwNGYyYWEyYTNiYzlkYjJiN2VmMTg4YzVkODFhMGIyMzI5ZWNiMDYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFiNzhlNDBmN2U0ZjEyNzY4OGE4NzkzMTVmMjQ4MWZjODBkNjdmMDc0YWNjYWVhOTExOTMwYWUyNDY1ZTYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRlMjY2OGI3MjhkOTNjMjFmMmExZmZiMmM2NzdkNGI2MWIxYzY4ZjU5MjYzNDExNGJhYmI4M2IxYmE3ODkxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31c04de71cab4d16be0918c37dc908e3",
+      "statement": "bundle.sh usa APP_SIGN_IDENTITY, depois um certificado Apple Development, e por fim assinatura ad hoc.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/bundle.sh#L37-L44",
+          "version": "repo-lines-v1:sha256:837c246026c10742193086617875a61fd032d13b3b005fb7679de9a5c7cb78e4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJkOGIyODAwYTBlM2JiZTUwYjcxZjE1ZjUwMDMxNTE5ODhlMTgzM2Q5MGI5MDM0ZDBhYTQ0Njg0MDNjZGE4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJjNjc2NjBmZmY0MWE5NWE2NWRjMGUwMjQ5ZjZkM2RiNTU4Yzg4NTI0Y2YxOGI2YWU0ZTE4NWMyMmEwMWU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBmYTIwY2ZlZWZjYjMyN2JkMTMxZGQ4OTNlZTMyYmRjNzQ1OTI0YzJmYjYyNDJhNTcxMTgxOWJiNWFlYjk1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE5ODljOThiMTJkM2E3MGVmMjIwMzMyYTg2NjE1NTE1ZWVkODllZDg1NzBjZjgzMTY3OWRlMWE0NjE3ODhlNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b51122bbb2a343d0b7978bc60c5a9500",
+      "statement": "O modo snapshot cobre inglês e português e os visuais claro, escuro e alto contraste, com filtros por opção.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift#L24-L28",
+          "version": "repo-lines-v1:sha256:1ff1befe49160bf79aa400c81b7d57edbf45c3ba800dd96236d248077e5ea409:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUzZjA5MzVlOTZiZTc2OGU2Yzc4ZjU0MzAyZjczMmMxYWU0NWM0NDdlYmJhYjIwMDQzOTdmNTJmYmJhYzY0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI5NjVjYTk3MDBiODE1NThhMmIwZTM1NDZlYzJjZWRhNDJjMWYyMzZjYTgzNWQ1ZWRjNWY1ZTRmNzViOGMwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTEyNTY0YTMyYjkwZDM5YjkyNzc3OWRiN2NlZWZjMTViYWRhM2U3OGViZWUwZGM4NzI1MmNhZTMxNmVjOWQ5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIzZTVhMDFjZjYwY2JjY2MyYzJkMDlmNmM0NTQ1Nzk4YmFkNmRlNTgzZTRmMjM2MjRhODdiZTkzOWFkOWU5NyJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift#L8-L17",
+          "version": "repo-lines-v1:sha256:2d319170046b3acf10617224c7323d1fc01a65dc75f827036ee124c95d6f85ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZDc0ZjdiZDJjY2NmOWI0YTFkYzI0NjlmYWU1NGZlZjE3YmZkN2FhODJjZGQ5NTJmYjI3MzQ5YTRjNWIwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZTMxN2E1OWZlYmViZTY1Nzg4ZGI5NjlkMGI0OWMyNTczZmY5MGQ3NmQwZWE4MTU1MWE5YmQ4Y2RhZDEzZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMjdmZGJiMGE3Y2Y1NTdlM2Y1MGQ4NWM5NzRlZTM1YzgxZjcwZjk3NTQ4MWFkN2U3ZmE1MjJjNDIyODEyMGEifQ"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift#L93-L94",
+          "version": "repo-lines-v1:sha256:e7ceffa30dfb16223d71b1ff6f65b5d7b9829d921b836e7aa4bd6ce10a06f305:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ2Njc5MmQ1OTY4MzJlYjQ4OTExNDAxMDYxN2UwODRjMmExMDY3NTUyZTIxNDllZDI5YzEwN2JhNmNlNGM1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI2ODQ1ZDE5OTg3ZjdiZWQ0NjhjOWUyMDY2MjM1OGZjODQyYjUzZjMyZjhiMjA5NmE3MzE3OWRiNTA3YzQ5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTU1ZDA0MmI0ODg5MmI4Y2IzNTJhNTI2Y2VmMWNhZGU3NGJlMzFiODRjMzY0NDM3ZjI1ZDVlNzQyZjEwNzA2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7593e6ca300b4ec097a82d9fe06084bd",
+      "statement": "A tag precisa ser igual a v mais a versão do Info.plist.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:904d8e68b9a019f177027638bc34048584766f7992279537431a83613ba2f60e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkzNjUxYjQyZTAzMmY5ZWQ5NjM2MDlmZGE3NjYyZjQ3NDdiZmU0YTBjNzcyODQ1NGM2NDJmY2IyNjU0NjNlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMyNDVkZGQ1NWQ5YTc4NzEyNzVmMGFkYzY5MWUxMzYyYjJlZjA3MzcyOGIwZGIyYzQzNGM3NzcyZjhmNGIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk0ZDUzZDY3MTRjOGU4NDMwMmZmMGU2MGNiZGM5ODgzM2M0NmU1ZTI0MWJkZTkzYmEyNTUyYTcwYzkxMTBkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU3ZDM2ZDEyMTNhZDI2ZDMxMDNiYjE5ZTc4NmFjNzk2NDlkOTlmMGUxZDg2YjUzNTc5MzgyMjc2ZmU3ZTg1OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c2e2448a3034bbaa8d92f96bdec15be",
+      "statement": "Uma tag cria um rascunho de release; sem tag, o dmg fica guardado por 7 dias.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L33-L40",
+          "version": "repo-lines-v1:sha256:0873c9fd470669a11fb145f0ec1cc9ce744f6a0d631016e3cc1b323cadca7a76:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkxMTRhMTFiNDJmMDM3YWNlZTI4NGNmZjMxNTIwYzM5NGViMzA0Zjc3MGU3NWQ3YWI3ZThhYzBjY2NlYmUxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY3ZjExYThhMWViNTEzNWFmNWJmMjMzMGQzYTcxMzI3MDFlMjJiODg1MGE2ZTRmOTIxMDJmMjRjY2I2NzdhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg1ZWI3ZGY5NDI2YzNlZjhkODdlZTVkZWI4MTMzMTFlMGIyNWNjZjUxNmRlMzJmMjgyMjcwMmRmZDMzMDFiYiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release.yml#L41-L45",
+          "version": "repo-lines-v1:sha256:3b1400651fcf1200eeb59dd1d94425e420d01e03ff51f46e0c19ebec5016c97f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzZDE0ZTQyMDhmYTBlYjBjZWQ1OWY4NTAxNzE5ZDFhMDQ1NzNhYTM0MmI3ZmUwZDA0ZGY3Y2I5ZWRhNGIxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EzYjkzYThlZjJhZmZhNWUzMjk4MzA1MjNkZmE1MTc2MzU0MjlhMzE4ZGFiZDNkZTg0MDk0NDMyOGIwZmM0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM2NzcyM2Q3MGFkY2JhMTkxODFjZDJmMDg2ZDNmYzIxNjI2MzY1YmE3YWRjZmMxYTI1OWI3NjcxZmUxZWMxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

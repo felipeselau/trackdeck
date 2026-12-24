@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:29a9a0c9456fcf5fb427e7d0546e6dbd5a04b7a16f0498da0f5ee7c50a848422",
+  "claims": [
+    {
+      "id": "claim_ffc35bf3f426491fb4431ff3a906077a",
+      "statement": "Os ajustes ficam em configuration.json na pasta de suporte com o nome definido na identidade do app.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/App/AppDelegate.swift#L66-L71",
+          "version": "repo-lines-v1:sha256:611e4782c5905841dc5b683de28fdc5f63091d5515ee7bcba5dfb4f41a8cab2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FlMGUzOTU3YzdkNGFjNDJiNzI1MjY2MGM2NmMzOTFkODdjOTJhOWJkMTYzODEzMGVmYmM2ZGM4MjE2YzZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZmZjAwZmQyMzA4MjVjMjk5YzNhYWQ2N2JiZTYzODY4NGMwNDM2MjA0MzMzYmIyYjRlNmYyNGMxM2E5NmI2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQzZDlkNTU0ZjAyZGYzNTA2ZGIxNjg1Y2U2OTcyNjRlZGNkYjM5MTRlNmE3NTAzZDYwYzc2NjY2MmQyOGJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQwNzU5N2Y0ODZhYzI3YTA4ZmU4MGMwYjE0N2U4ZmEzOGU5OTAyZWM2ZGY4NDFmYjU1YWVkZjQ4OTU3Y2E2ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ConfigurationStore.swift#L19-L19",
+          "version": "repo-lines-v1:sha256:51d2bc7a87dc7d0b3ba0ba382ef7f11f10a307426003ea0a43761dc9abf27c76:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkMmJjN2E4N2RjN2QwYjNiYTBiYTM4MmVmN2YxMWYxMGEzMDc0MjYwMDNlYTBhNDM3NjFkYzlhYmYyN2M3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkMmJjN2E4N2RjN2QwYjNiYTBiYTM4MmVmN2YxMWYxMGEzMDc0MjYwMDNlYTBhNDM3NjFkYzlhYmYyN2M3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg4ZGFiMmI2ZWU0NTFhNjY2ZjdiYjZhOTAxYmM5YzZlMDk2ZTI0MWI5ZGIzNjdjNDZjMjU3ZmNmZTUwOWUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdmMDk3NmE2YTRhYmFkZjY3MDZlZmYyNDQ0ODBlMzM0MGI4NGJlZjU4OTczOGZmMTBkOGM2NDg5Mzc3MDRjMyJ9"
+        },
+        {
+          "resource": "repo://identity.env#L3-L3",
+          "version": "repo-lines-v1:sha256:25ba36de1ba73671de9f261e754faf99b64fe0d330046fe187ef81cc8cedd175:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjViYTM2ZGUxYmE3MzY3MWRlOWYyNjFlNzU0ZmFmOTliNjRmZTBkMzMwMDQ2ZmUxODdlZjgxY2M4Y2VkZDE3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjViYTM2ZGUxYmE3MzY3MWRlOWYyNjFlNzU0ZmFmOTliNjRmZTBkMzMwMDQ2ZmUxODdlZjgxY2M4Y2VkZDE3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I5YTlmYzAxYzA2YTgwYTM4MGI2NDQ3NDkxYTU0YzNlYWI4MzMyYWRlZThiMzA0NTBjYWExZWQ1ZGI0MzcwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2fe21db372d4ce09c72945ff3d7ca6e",
+      "statement": "O layout do app em uso é escolhido pelo bundle id, e o base é o padrão.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Configuration.swift#L63-L66",
+          "version": "repo-lines-v1:sha256:421d22f8f0a457fac41919762c9bbb6dd6755d21d1702520ec5a126be4a3c287:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyYzVjZjI5ZmY5NDg2YjczNjRjODg3OTE0ZTcwNWY1ZTZhOTFjNjE5OGVhOGY1NTAwZTY0YjZmYjBmMjU1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVlZjUzOGJiMmQ3NzgxOTEzYjYwMGI3N2U3YTMyZDQ2MGExYmI5OTU4YmNiMjc5NWRjMjc4YmRmZWVmNGQ2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf78085d1a324f499f2406548e770a7d",
+      "statement": "Mudanças são gravadas 400 ms após a última, com escrita atômica.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/SettingsModel.swift#L106-L110",
+          "version": "repo-lines-v1:sha256:cd93134c994a92a752804479e0257c8fb821bc883cb25729c4e4dc10049231fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFmYjQ3ZDU3ZGVjMmM0MTM1NGNkYTg5NTYzNTM4NDRlNzU1NjRiM2Q1YzViZjY3NjgzNWFiZTU3OGQ1NWJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY4OTI1YjNmNDRlMTgxZTlhNGFiNGQwNjkyZmE5YWIyYTM3NWQ3NmRlYTJkMjlkOGFhODdmZGQ5ZTYxZTU2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ConfigurationStore.swift#L41-L41",
+          "version": "repo-lines-v1:sha256:85155e1b3a235dd7cc93b4589a4947f6628e19a44354696e8f6c4ee0ef34979c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxNTVlMWIzYTIzNWRkN2NjOTNiNDU4OWE0OTQ3ZjY2MjhlMTlhNDQzNTQ2OTZlOGY2YzRlZTBlZjM0OTc5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxNTVlMWIzYTIzNWRkN2NjOTNiNDU4OWE0OTQ3ZjY2MjhlMTlhNDQzNTQ2OTZlOGY2YzRlZTBlZjM0OTc5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwZGQ1NzU0Nzg3OTdkNGM1NmM3MDEzN2I2MjJkMzJjOTMxOWMxNzMyOTRlYjAxYjYwYjkwOGIwOWI1YWZkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdjY2U1YzBkOGIwOWZmY2U4YjJlMWZlMGQ0MDE3MmQxYWFlZDNhNmM4YjUxMWJmNmIzMzQ2MjQ0ZTIxOGJkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_164ecf9f8df747d2a4372ea11a7afb88",
+      "statement": "Ao sair com falha de gravação, o app pede confirmação.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/App/AppDelegate.swift#L44-L49",
+          "version": "repo-lines-v1:sha256:816143c576b59c6563361b6b23d453bd06c59ab071e876154544e8fd1b04bb0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkMGZlMmM4MjU2ZTQ1YmY2ZjQ0MTE2MzJjMGNjNTBjYWJkZTY2NTFiZGY2ZGIxZGM3MjY4YzFmOTdmZWNlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgwNTU1MjI3YjE0YzVmYTBhNDQ1MDU2OGYzZTQ3ZGY3MDEwODU2MWVkNTg2MzdlNmI4OWRkNzlmZWE4YTc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVmYjQ0MWFhZGZmNTZmOTI2MGRkZmM5MmE3NjM2MzU1OTcxM2E5OGZkMzM1M2YwNDMzYTc2NDZjY2ZhMmY4YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28389a175b304ee690630c82f3555d50",
+      "statement": "Desfazer restaura layouts, mas mantém as preferências atuais.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/SettingsModel.swift#L95-L97",
+          "version": "repo-lines-v1:sha256:bc719e80d609f6e636ec67b826d1c387097a234a589cb99d2af282263d899b29:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ3NjRhMGQ1YjM4YjQ4ZmE5NzcxN2Q0YTI5MzZlMTYwNmM0YTMwMGU3YmJkYjBlZTgwNDVkMTEyODg1ZjJjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZmNzQxZTUxYzI4ZWI3M2IwOTdmOWU3OGQ1NDczZDAyNDA1NWZjMDk2NzBkNDk1ZGU4ZDg2NjRkNDg1MmMzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFjMWJkMDg5MzIzN2M1OTg3YmI2ODVmODkxNmUzYzBlYzU3ZGZjNjFjOTc3Y2U3YzljMzgzMTM5YmJhZWU1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY3Y2M4NTA4MmRiNzA2YWM2ZDY3NWQyMzhjZWI3ZDFlM2FhYTllMTA5ZTczYTM0M2Q0ZmE1MjAwYjY4OTdjNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cbde0cd1f094757b87e5312cae3b311",
+      "statement": "Um arquivo ilegível ou de versão mais nova é posto de lado e o app usa a configuração inicial.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ConfigurationStore.swift#L21-L30",
+          "version": "repo-lines-v1:sha256:3e899044ef89ba21e2a088a19b5797a31cad8d35db9393e068e07e322ba33557:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNDZkNTYzYTUzMTAyYmZjN2I0NGUzMzk0YWU4Y2ExOTI4ZTQ4OWQxNWZmZjFlZWZiY2U4NmVmYTBhYjVlYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NzQ4ZTdlNjc5Y2I2ZGJkZGQ4Zjg0ZTBmNzUxZjc3YjIwZDU2M2Q5MWMyMTc2MjExNTVmYmY3ZTY3MmNkYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNWE0ZmEyYTc0MjIwODNiNGI0ZWFmNjEwNDhkMmI5MDFiOGQwOWM1MzY5YTBlNTcwM2IxODA5MGU3ZGJlOTYifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ConfigurationStore.swift#L48-L59",
+          "version": "repo-lines-v1:sha256:c362b40cb69212b7ba217b6866d1aecf3f8547806d6e3f0fd6c70a9f2c50905d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZWZjYjI0NjM1MjZjN2UzZGNmMjc3YTBkMTE4OGFmNDE4YWQ2NzcyYjhiYjI4ZjRlZmMyNThlNDVlZDFiYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlOGI5MDBkMGVhNjE5OTE1OTY2N2Y5YTc4ODRmZGE0MWZiNTVhOWQ4NTkzYjlkNjFjNDk2ZTdjNWY2MGE2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_679280c00a3d4709bdfcbfdda879c5b9",
+      "statement": "A migração copia a configuração da pasta Orla só quando a pasta nova não existe.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/SettingsMigration.swift#L11-L16",
+          "version": "repo-lines-v1:sha256:33c5516e54ff72c16978972a00304c67737baa1ece1526a58d37197d7bf13a8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ5ZmZiYjQ3MTc5MTkwNWY1YTdhNzVkMTUzZjNjOTNjMDA5NDZjMDFmNGRkN2ZjMTQyOWZmNGE4NTdhYzVhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViY2I1MTEwOTYxMzlhNDMyZmEyNWQxZDBhNmY2ZDMzZDA5NDUzZjBiN2JhMTE4NTI4NmYyZTFiNjYzOWE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNhOGVhYzVlM2VlNTU1NDY2ZTgyNjE0YzA3YTc0M2ZlZjg4ZmZkNjMxOTNiZWUwZTBiM2NjNzkzOWI1MzM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNiYjA5MTEwYjBlN2UzOGFjM2FmNjQwMGI1NWEyM2IxYTExNDk1NzIwMjQyMTY5OTIyZjU3MDQxOTU3NzhhMyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/SettingsMigration.swift#L4-L4",
+          "version": "repo-lines-v1:sha256:f375a9c9435c0bc9c97568abd3bacd12dcf0542304f82aac9c9bccf3a3f4530e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM3NWE5Yzk0MzVjMGJjOWM5NzU2OGFiZDNiYWNkMTJkY2YwNTQyMzA0ZjgyYWFjOWM5YmNjZjNhM2Y0NTMwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM3NWE5Yzk0MzVjMGJjOWM5NzU2OGFiZDNiYWNkMTJkY2YwNTQyMzA0ZjgyYWFjOWM5YmNjZjNhM2Y0NTMwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTEwNWNmZDBlODE3NWIxOGEyOTM3ODAwZmFjMDZjZjM2ZjY1Y2IyMmJlZmQzYTk2YjZiMTk0ZTBkMjYwOWQ2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMxZmM5M2Q3M2JhZDE3MGVkOTBmOGIyNzdmZGU5MDI3ZDE2NmMxZjg5OTkwYTI1M2Y1MjBmOGZjNmM1YzQ4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4668a9367ef34dd999eb775e6e0986af",
+      "statement": "A importação aceita os formatos trackdeck-layout e orla-layout, até 5 MB, e troca os identificadores.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/LayoutFile.swift#L11-L14",
+          "version": "repo-lines-v1:sha256:c61002db023b8e0cc536e0d528e047ad14a8194c2247543c055c7244b9dba60c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QwZDAwYzYyNTFlYjhlMzU2N2U2ZjJhMmM4MGVhMjM0ZjdjOGMwYjAyYTJiNWFhNDlkMjAxODc5YWE5NGM4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4MDc5MTcyYTg1ODFmYzgyNzcwZmM1ZTI5YWQ1N2EyODkzNjgyYWNiMjlhNmQ5Y2Y3NjE0NzM0ZjY2ODk5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I4MzUwOGQ2YWFlMDk1OWJjZjgyNmQ3YWUyYjllYTI0ZGNjZmIyM2ZjMjNhMmY4YjE0YWQzODRhNDNmNDcxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNiNTY4YjRmNTk1YWEyYzQ5NjU2NzYwN2Y4YzBlMTQ5MTFjNGRiMTNjNjYxMjAxYjIyNmY1Y2E4OTJiYzU5ZSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/LayoutFile.swift#L34-L43",
+          "version": "repo-lines-v1:sha256:f316a6ee35438e4f8cc168ad365dc19698a38690a8bb9aae3f001b0f70fd3d98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYzRmZjFhYTZiMTg2ZWQ5MzI5MjU2YmUyNWQwYmJlYWU5NzY3OGFmNzZmOTRkOGRiZThmNzk1MzYxMGJiZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MzcwNmMxYWNiOGRlY2E4YTMwOWUxNTVmNTUyYmM3MzNmYWMyOWFhY2ZiMDI2ZDlmYjYxYjBmZGZkNjc3NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1ZGMwZGVjMWU1MmNlOGM0YzY5N2FkMzkxMmRiNWZhYmZjZWRkMGM1YWViODdmODZmZTViYzVkNTQ5NTBhNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ccdf5ed7852459daa2568f9cc659836",
+      "statement": "Links importados com file, javascript, data ou vbscript são recusados.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/LayoutFile.swift#L108-L110",
+          "version": "repo-lines-v1:sha256:54f4e5a7bfdbe371497b07da107273f8089ab331873f419bdc0f69e624bb8b85:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhNDQyOTRkMjgwYmQ0MmY0NjI4YzM3M2ZkZWRmM2UzMDEzYzQ1MDUyN2RiY2JlMjY0MjdkZTc5ZTA1ZjY0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZkNTk3OTYyMjQzMjY1Y2I1ODdlNGQ1ZWExZDE4ZDFiOWQ4MTUwNmM2MmFmMThlMDAwYjEyNzdkNGI2NDc1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE2NmMwZTRhYjc2NzlmNmZjODdjOTY5ZGIwMmMwMDZjNTRlNGEyZTI0OWVlYmYxNWJiNjQ1NzQxMmIzOTYxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjVjMWJiMWQwZDA2NmRjMGE4MDUxNGEwZDc1NWQwNDY2NWYxM2E1YTdkOGRjNjlmNzVhODBlNTVmMmI4Y2NhMyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/LayoutFile.swift#L116-L120",
+          "version": "repo-lines-v1:sha256:e5bd80396dd4a96364ee216a4fea143608b399cfef9a95f1847ce02b9cd80c69:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg2NmMzZGE5YmY0ZjhmOTg0ZWExZmM1YWMzMzBlNmUxOWMzZTVlNTRmNGEzNzUxNjVlODNmYTQyMWU1OTk4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE4NzYwM2ZmMjE4YTYxMjhlYjUzZmE0NWY1ZWZhYjgwYTU3YTg1OGE1NGYzNzFhMGRjMTQwY2FjOTNlZTViNiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/LayoutFile.swift#L56-L56",
+          "version": "repo-lines-v1:sha256:40cb3c6314c3da179075750957e11eced1ed76c12e3e120cd3231ca9097e5591:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBjYjNjNjMxNGMzZGExNzkwNzU3NTA5NTdlMTFlY2VkMWVkNzZjMTJlM2UxMjBjZDMyMzFjYTkwOTdlNTU5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBjYjNjNjMxNGMzZGExNzkwNzU3NTA5NTdlMTFlY2VkMWVkNzZjMTJlM2UxMjBjZDMyMzFjYTkwOTdlNTU5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE0NjFiZmQyMTdlNmFlNjNlMTA1N2Y3M2Q2OTlkMzdjMTYxMDZjN2EyZTQ0MGFlYmZjOTUyODI4ZDYzZjIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUyNjNkOTBkZTY4OTNmMzkyMWZiZDBmYWE3OTIxODVjMjlhY2Y1ZTcxODhhNmM0NWU0YWU0MmY0MWMxZTJjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c4f6b9fbddc4b609dc27d76eb4a40da",
+      "statement": "A revisão de importação mostra ações de tecla, texto, arquivo, link e atalho.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Settings/ImportReview.swift#L58-L58",
+          "version": "repo-lines-v1:sha256:fddcc3fcb25f479d223ec19c7e73b36e43d30a5f8e0eea68c0d385e539c8fa88:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRkY2MzZmNiMjVmNDc5ZDIyM2VjMTljN2U3M2IzNmU0M2QzMGE1ZjhlMGVlYTY4YzBkMzg1ZTUzOWM4ZmE4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRkY2MzZmNiMjVmNDc5ZDIyM2VjMTljN2U3M2IzNmU0M2QzMGE1ZjhlMGVlYTY4YzBkMzg1ZTUzOWM4ZmE4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNiYjQ2YTliYjdkMmU5ZGQwMDM2ZWFlMThkYWUzNTAyMDdmYWU5ZTM4NTI3YjdmODUzOTBiYTE5MDJlMTAwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ5MmI0MmExZWNlMzQzYmUxMzAwMDk2MjAzYzg3YTVkMmRhMmZhMmU5MjVkNGMzNDA0YjY0MDFkMmVlZjQ0NiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/Catalog.swift#L43-L52",
+          "version": "repo-lines-v1:sha256:d8d61d80d53eb2b2138a2f2160489ea8059c61d09a3a3dbca9d927779d67951e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzY3YWUzMWNiNGUxODk3YTI3ZDVlNGE0N2U4ZTA5NDJhZmQ5ZjJmZmIwOTgwODhhMDdhZmQxMzU5NDMzZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYWFkYjRlODMxNDRjYzdiOWZhZDM2NDE5N2VmOWVmZTYzZWM2Y2QzZDNhMjM5OWFjMmM4MzI4ZWVlYTY3NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzMzM2M2FhNDAyZTFhOWU2ZGU5M2U1MjQ3NDQ2MjdiMDVhMWFiMWEwNWRhZDU3MzM1YTY0OGZjYzA4ZGM4MzYifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/Catalog.swift#L56-L60",
+          "version": "repo-lines-v1:sha256:876600ced4584cfe4d61fdcdcdd7ef1aa10323c226e9628b3c85acd33ecbab98:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJmMDYyY2YzYWFkOWMwNTZiNjdlZDE2OTUzNjNhYWQ5MTM0ZTcyYTM5M2Q1MWY2M2UyMjg3ZDgzYTAyYzQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzMzYzYWE0MDJlMWE5ZTZkZTkzZTUyNDc0NDYyN2IwNWExYWIxYTA1ZGFkNTczMzVhNjQ4ZmNjMDhkYzgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

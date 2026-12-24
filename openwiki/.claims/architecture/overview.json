@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0c5d192e6fbd983a89c78a94363ea74b53442bc48e62f99317def49c2b13e214",
+  "claims": [
+    {
+      "id": "claim_707eada45fdb41ff98b20d4c328e5178",
+      "statement": "TrackdeckSystem depende só de TrackdeckCore; o executável Trackdeck depende dos dois.",
+      "evidence": [
+        {
+          "resource": "repo://Package.swift#L9-L11",
+          "version": "repo-lines-v1:sha256:d6b06b5825318dd6839d70e4431e04a5de17201fa5d184245f462636a252e535:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ3YTZmYzM4ZjNjNDE0NWFlYmI0ZGM5MTBjNDgzYjFlMmQyOTU0YTUyOGEyMWYzZjIwZmU1YzdhMDVhODYzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTljOGMyYWRlNTI3ZGM3NmMxNWQwOGY4ZmE4OGNlYWNlYTViNzEwNTliMGNiMjQzZWQ0ZTc5NTFjOWVlYmQ0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFlZTQ2ODFiNGNkY2U3YjA2MzlkMmRlNjAwM2MzZmNkNmU2ODJlYTg3NmMzMjEzYzQzMjkwMDRhNDhlMTNiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2EzOWY2ZTM5N2U3MjJiM2U4YjRjODkxZTJjNTQ5ZDY2NTVkY2RlN2I5NTY3NTg1NmNjMGIyM2U4YzA4MmY3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_617f264754a54dee9a60b8e17cc54497",
+      "statement": "No uso normal, a sessão usa MultitouchTouchSource, InputMonitor e ActionRunner; na demonstração, usa PracticePerformer e ScriptedTouchSource, sem monitor de teclas.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/App/AppDelegate.swift#L70-L74",
+          "version": "repo-lines-v1:sha256:34b0e617182da758f8163e295e20f4cc24e1bf561eead00425394672d6997532:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUxYTNjZmVkMGRmYzdiMTc5YzMyMjEwNTY4NjYzYmM4ZDYzN2E5M2VlOTUxOGNjMjUzMDBlN2QwZmRlOWJiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EzYzI5NGY2ZTEzMzliYmFmN2ViZDZlYWQzYzJmODc3MWJlNGI1ZjM4NGMxYzY0ZDg1MjQ1ZWVkNzc1NzcxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgyYmUyOGQ0YjU0MGNmYzliNjgzMGM2ZjM4MGE0M2UwMmExYWJmOWIwODJjYWEwMjhhN2IzNmQ5NmEyNjY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwMDEyNmFjZjFlOTBiNzg5M2VhNDkzM2M0OTljYmQyNTRhMDJlOWIyYWUyMDBkMjYyZjBjNzgzZTE5NGEzZCJ9"
+        },
+        {
+          "resource": "repo://Sources/Trackdeck/App/AppDelegate.swift#L80-L84",
+          "version": "repo-lines-v1:sha256:b5aca13bb411bcf8e43e4c9eb756fc56806d929066118583d23928f0f5d2a6d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUxYTNjZmVkMGRmYzdiMTc5YzMyMjEwNTY4NjYzYmM4ZDYzN2E5M2VlOTUxOGNjMjUzMDBlN2QwZmRlOWJiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY0YmQwOWE5MmQ3MjMzYjA0ZDFkZWQ4ZDg0MGE4NmM0M2E4Y2NkMGViMzBlZDNkMjYxNjYwODIyNzA5NjAzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY4YjM2OTM5ZmUyMDQyNjc2Njc1MDVhNWUyOTFhYTk5ZjBjMGEwNGEzMThmMTdkNWI5MzQ0OWQ0MDk3Yzc4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbca1bbd27aa49159f7a5fd412355206",
+      "statement": "PracticePerformer não executa ações e só altera níveis próprios em memória.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadPerformer.swift#L14-L25",
+          "version": "repo-lines-v1:sha256:cfe90c383a96ea4ac6b8bff71978acaf1ff7bf9950a3389d7cace2ed9a67ba46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZjUzODAyMGY0M2E4YWUxNTJmZmY1YTkwZDEyNDU0OWQ3ZjA0ODQyZDBjMDk2NmI1Y2EwN2I4NTkxZmNiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MWUyN2NlZjg1MjYwZjE1ZDkxYjBiZDIyODRmMDJkYmYwZTYxYzAxNDFkZjljZjgxMDk3OWIxNGVjN2Q2NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cde7a2950bf648c881d76ac81456faac",
+      "statement": "PadSession.begin escolhe o layout, prepara o motor, mostra o indicador e inicia a leitura de toques.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/Session/PadSession.swift#L81-L99",
+          "version": "repo-lines-v1:sha256:b7f8ee87547709e3677cbb22768c00d88dcb528fb5ec6d8d8b6ac2eaa02f5af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZmMxNTdiZjNkYjAxOTkzYTY2MTJjMWZmOTc5NjdjMmM1MmZmMDlkNTJiODc4MmRmM2U1MmIxM2Q3ZmI5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOTZmZDE3ODljNjVkNWZkMzdhN2I2OWJjYmZhNmRhOTk2MjZjOGM2YmMwODdjN2E2YWRlZTc4ZjQ1M2QxYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmRkZDY5NDExZTgzY2JjZTYwZWU0YzgxZDQ3YjA4Y2JlMmMzNDA0M2FkNjYxMDRiNzhjNDY4M2Q3MDRjOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e566a7161cbd49889da0fab8cdf85884",
+      "statement": "O executável reconhece os modos --snapshot, --icon, --identity e --demo; sem eles, abre normalmente.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/Trackdeck/App/LaunchMode.swift#L10-L19",
+          "version": "repo-lines-v1:sha256:26a1dbd98b63d990b52bd5f7089c3d9524b71589291887d53ddd90515d17ecc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjQ2ZGY2NWQzZTM0ZDY1M2Y4MDZiNmEwMzRiNzk5ZDg5NmFiYWViMTk5OWJkNmEzODNkNzc2OTBiY2RkMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlOGJlMzczNDdiZWE2MDZiY2I4NGEyMjRiODFlNTZhYTkyYzY2MjdiOTQzYjZhODY5ZmZkMWYxMzQ3OGZhM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}

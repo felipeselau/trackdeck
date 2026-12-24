@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7c2c968d073d174dfe393ca65c8282484139823902f37086bc44e66d1e7d0968",
+  "claims": [
+    {
+      "id": "claim_3bdb20ddd3ae4342acefb54ac21d8b63",
+      "statement": "Os controles laterais usam 12% da largura, o de baixo 16% da altura e os botões 24% da altura.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ZoneMap.swift#L35-L45",
+          "version": "repo-lines-v1:sha256:791681f4650bcd3fb551ef563aed43db9424406bab757f69155496bfc56d1428:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2N2YzMWQwZDI2MjMyOWNkMzI1MTAyYzBlZTEwZWQ5Nzk3NDM4YmVhZDczZWNjYTc1MzllODVkYjMyM2U1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmODc3ZjhiYmJhYWRmMTRmOTRiNjRiMzBiZTk0ZGU0NmMzZDhhN2FhNzdlNDAxZTIwMDk1ZTViMTZiMWFmMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZDU3MGFkMjc5NTk4ZTM4ZTQ2YmM0NzJhNDZiZDMxOGRjYzg2ODhiNjEzNDM2ZjVmZDk4ZThjYTBhNzJjZjAifQ"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ZoneMap.swift#L5-L7",
+          "version": "repo-lines-v1:sha256:4ae118a643b65bdf5ede88883f805d95b36b75d8043d162390fc3b6af45d5162:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U1NWFmOGFlZDJhNGY0OTMxMDI4MWYzOTc1ZWU3ODg3ODliYjg2MmJmODFmNjE2Nzk1Mjc0MjFmOTYxMmJhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI5NzU1ZThjNmE2M2VkNzBiNWFkYmU4YjFhZjQ2OWFkMzRhN2NhNzBkZmUyYzcyZTdkNDc0YzY4ZmE4YWFiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU3NjI2YzJlNzQxZDdkYmM2OGIxZTAxYzUzYjhlMDk0NjA2NTQ1OWY0Mzk5MjM1YzdhOGZiMWJjYTUyZWJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU1MDJiYTNiYzkzN2JhMWNiMDg5MzZiMDc5MDcwMTViZmMzZTA0ODU5YTI0YTg2YmJlMmRiNWI4NmVjZjhjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b31b1f0686f94042ab97ea6a6362b93a",
+      "statement": "Pesos de botões só valem com até 3 botões.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/ZoneMap.swift#L57-L60",
+          "version": "repo-lines-v1:sha256:3ecfd62eba4d1d3c562e880eead332d18155943466340a3c546ba1d4608cecce:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FiZjRmNGMzYjQ0MDZmYjU5Y2EyODZkMWZjOWVlMzU1ODNjZDQwZjExYzFiNjg2ZDU1ZTk0ZjdiYThjYTBjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMjA2NjEzODM1ZjJhMWQyYmIwMTFlOGRjZmJlZTQ2MDA1M2Y5MWUwZGVjOGIxNjM3OTZmMjgyZDhkMmVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI5ZGMxMjdhYmViMjc3NWIxN2U1OGExMmY3OTYyMmFiZmJkNjg0MTRmNjhmMzI3ZGZjODQ1YjMxNzAyODRjMiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ZoneMap.swift#L9-L9",
+          "version": "repo-lines-v1:sha256:1cf43607d4cc7ca51d43db7366fc20ffc710eff027331e91495b1646cbc03fab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNmNDM2MDdkNGNjN2NhNTFkNDNkYjczNjZmYzIwZmZjNzEwZWZmMDI3MzMxZTkxNDk1YjE2NDZjYmMwM2ZhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNmNDM2MDdkNGNjN2NhNTFkNDNkYjczNjZmYzIwZmZjNzEwZWZmMDI3MzMxZTkxNDk1YjE2NDZjYmMwM2ZhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDUwNzIyOWM5NTI4MzI4MTE3YmY3M2JkOWU5YzhhNzI3ODc5ZmEwYjg4NzcwMjI4M2U1YTVkYjVkMTQxM2E1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRhMzg1MWUzMWE2YzhiNjhiZGIzNmJiMTNkM2RiZGFiZmQyZDU3NjlkNjQ0N2M3ZjNkYzEyMDE4MjNjMTE1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5754fc49f14e4e8e94974006ff341bf5",
+      "statement": "Um layout usa no máximo 8 botões.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/Layout.swift#L28-L28",
+          "version": "repo-lines-v1:sha256:8b3beff4c8601cc58ddf01858549d6855779cfe51afb485018964e914510a83f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIzYmVmZjRjODYwMWNjNThkZGYwMTg1ODU0OWQ2ODU1Nzc5Y2ZlNTFhZmI0ODUwMTg5NjRlOTE0NTEwYTgzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIzYmVmZjRjODYwMWNjNThkZGYwMTg1ODU0OWQ2ODU1Nzc5Y2ZlNTFhZmI0ODUwMTg5NjRlOTE0NTEwYTgzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNmZWVlZjg0MDg5MzEzMGIwNzI3ZDZlMTI5M2EwMTdmYjE4MDY1NDk3OWY4ZDhkMWZjY2I1MDg4Zjc1ZjgwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2QzZGI0OTJhYTA5ZGM0NjIwYWY0Y2JlYzM1NmI4ZjZkODcwYjdlMDIzZmIxMTc5NWNhNjE5NzRmYTg2NzM3NiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/ZoneMap.swift#L18-L18",
+          "version": "repo-lines-v1:sha256:2f8ced97bc7ac26e947866905c3ed86094cdc9086d32b634a0d1b5029fb0f0d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY4Y2VkOTdiYzdhYzI2ZTk0Nzg2NjkwNWMzZWQ4NjA5NGNkYzkwODZkMzJiNjM0YTBkMWI1MDI5ZmIwZjBkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY4Y2VkOTdiYzdhYzI2ZTk0Nzg2NjkwNWMzZWQ4NjA5NGNkYzkwODZkMzJiNjM0YTBkMWI1MDI5ZmIwZjBkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY0OGM1NGJkZmZhZjNlNTBkYmQwZGQ4MDZhY2RlZjA0OGQ2ZjlhNWVjOGM0N2E4OTMwMjkyZjI5NGUxMzgzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQwOTRhZjRjZDdiMzI4MGI4MDhjMzU5N2VhZmQzNjFlNTk4ODEyYWNkOGMzMmQyMDhmZTg1MDg5NTRhNzk2OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3f82b9972f64024872978ea9efd851c",
+      "statement": "Dois ou mais dedos cancelam o gesto e o motor espera todos saírem.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L65-L68",
+          "version": "repo-lines-v1:sha256:d6ab861c69a50f6ec9dbe5a68a20ebda955a20072a3b914c06cd093c9835f3f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyMmU1YjVjOGU3NmVjNDRjNTJlOGQ5NjI3NTE4NDczMDE1NGMwYWQzNDRkODNhYjU3MWVmOTc5NmY1MmZhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzhhNzhiYTRmZGYxYmJmYWNmOGY0NzE2YzNiNTU5ZGQyZmUxMTViOGExOWY2OTgzNzE4MTE0OGYxYWFiMmMzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU3YWQ4ZWYzZGRjNjI4NGU3N2MyNzJkZmMzYzZjYzgwYTg0ZDkyNmMzZTFmMmYzZDI2OTczY2ZkNmQ1MGQ2ZSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L73-L74",
+          "version": "repo-lines-v1:sha256:09b09693ca21683c90787e284cd480f0d99d089d0280ab9e8809fbf53632b5b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU0NWQ0ZmUyMzc4NjMwZWU1Y2RkMDk4ZGJmNWEzMDQ4ZDU4MWRkMTY3MzQ5MzQ4MjgwYzRhMTE3ZDk1MWUzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmMTBmNzk0MjI3MTY3MmY3ZjM5YmY4ZmE4Njk3NWZmMWIzZjNjMjRhNGYxNjFlMTdjNjYxNGFiYWU3NzY1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JiNzhiMWVhMmMwNmU0MzgyZGRmOGU1YzViN2ZmYmQ1YWIwYmViYjI3NDE5YjllMjU5MzM4Y2QwZGQzZjQzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVlMzRhZGFkZWNmYzYyZjI2MGVhNGFhOTIyMmRjZTEyODk0ZmU5ZGMxNWI5OTc3NDIxN2QzNjMzNGM4ZTgzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ea10a1013014516a4a0edb872aeb19b",
+      "statement": "O motor começa esperando a saída de dedos já presentes.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L39-L39",
+          "version": "repo-lines-v1:sha256:725b56b7ddd13958add67fe6a3ddc6d00262e92c46f4057e4c8594d29cc4ac36:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI1YjU2YjdkZGQxMzk1OGFkZDY3ZmU2YTNkZGM2ZDAwMjYyZTkyYzQ2ZjQwNTdlNGM4NTk0ZDI5Y2M0YWMzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI1YjU2YjdkZGQxMzk1OGFkZDY3ZmU2YTNkZGM2ZDAwMjYyZTkyYzQ2ZjQwNTdlNGM4NTk0ZDI5Y2M0YWMzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZhMmRjNzcwM2Q3OGE3ZWJjZDZlZDEzZjU4OTZiMTIxNjU0MGJiZWY4MmIzNWM0MjUxNDE1MGNlYTQ3NzJhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdjZGFkYTY1ZTczZWJiZmY3NDcyNTkzMjM2NTAzN2YxOGZlNzNkNzZmNGNiYzgzOWU5YmU2YTgzOGY0NjdlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecc31500a68f4c1d9858bea491bf9378",
+      "statement": "Botões disparam ao levantar; deslizar muda o botão e sair da fileira encerra o gesto.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L143-L150",
+          "version": "repo-lines-v1:sha256:46fe480372b9cbf082b1f598a12c5d4291d299bcc0537aaad87952a32795a521:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBmYjFmMzQ1M2JlZjY3MmIyYTE2MjAxMWJmZmI1MmFiMTdhMDI5OTI2ZGUyZjU1Y2M0YTUzYTFjNzYzMGQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJkNDE2ZDM1YzQzYjkxNDE0ZTZmNmM4NDYxMzQ0YzE0MGQ2ODczMDNiYTBkMTNmNDY0MTdlYmVlNDJlNWFhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWMxZGFiNzg0NjZhNTViNDhkNGFiNGM4ZGRlMzhjNjgwYzNkZWUwZmUwNWY3ZTY1YjJmNDY4ZDI1Yjc2M2RlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBiMjNkNGVhMTNmZGJlY2RhZWIzMTdiOTU2OWJkZTgxNjNhYmZkMTQ3Y2YyN2U0MmUzMTRmNjNkYzlmMWMwNSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L187-L189",
+          "version": "repo-lines-v1:sha256:c665e258c525b7637ffcb8919d257ac7cf0af4abfac4319c263fd2181c5c38b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBmYjFmMzQ1M2JlZjY3MmIyYTE2MjAxMWJmZmI1MmFiMTdhMDI5OTI2ZGUyZjU1Y2M0YTUzYTFjNzYzMGQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM0OGYyZGIyMTgzMzc0MTg5NTVhZjZiOWM5NzBkNzhmMDg4YTliYWViMjJlNWU0ODMxOTJmNDZhOTYzZjAxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE2NjYwZjM5OWUxMjgzNTM4YWFmMWM3YTdkMjk1NmQzNjcwMjQxZjFkNmYxM2FkMzkxODkzNTBjNzdiYjFlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUwMzVlNDZmMjIwMzA2MDQyMGFmNDQyMWY4MTRhMTNiNTVlMjFkMDJlMDlkMmZjOTljOWIzMDI3MjNmMTQ2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_269dc2b0ef8c438c85096092a36b4084",
+      "statement": "Um traço começa após 3 mm; antes disso o toque é um clique que não é retido.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L152-L159",
+          "version": "repo-lines-v1:sha256:158005e4b9ff32f057226e927fe14cbd68f6421918cca6ca811605fa5a861813:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzMzVjNjdjOTMyNDlkMDQ5MjkwYWE3OGJkYTFkZDg4N2FiMGEwZTIxYjA0ODkzZmRmNWM4MTNlYjJiYTViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM3YjYyYWVlYTg3ZjA3ZTViYzg4YjEyNDNjNjNjNDNiNWU1YzNhMjRkMzgyYWNlMWVhMGY3MmEzMzI2ZmFjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmE2OTNlZWRjY2E0YzI3ZTYwNjZlNmFkMDYwOTg5MGYzNzAyY2ZiZTI5NTU2MzQ3NzAwNzM0NWNhMGZlOTZlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNmMzZjYTE0ZDBlZmQ3ODFlZjE0MzU5YzJiMmFhYTY4NGEzMjJjNjY1Y2NhM2UxZTk4ODJkYmEyZGFhYTEwNSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L31-L31",
+          "version": "repo-lines-v1:sha256:72df266d887827246950d3159d2a0155b0d489be305b69415dffc86c2c50273d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJkZjI2NmQ4ODc4MjcyNDY5NTBkMzE1OWQyYTAxNTViMGQ0ODliZTMwNWI2OTQxNWRmZmM4NmMyYzUwMjczZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJkZjI2NmQ4ODc4MjcyNDY5NTBkMzE1OWQyYTAxNTViMGQ0ODliZTMwNWI2OTQxNWRmZmM4NmMyYzUwMjczZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRkZWIwZGU0NmZhMjBhZjA1MjViZDI1MTkxMTViNjNiYTQxZjc2MDg0MTc2ODc5MzhlYTQxMTY2OGZmYjIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU3NTFlNmM0M2JmZjUxNDBmZTc4MjliNDQ4YzliZDhjYmI5YWYxYmM1YzI0YzRiNTJkNjRkOGE1YzkyMDZmYiJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L95-L99",
+          "version": "repo-lines-v1:sha256:4f0db0784015348531ca2ae094646101aa83be9ccc02aa2e887bc09e17cfab0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNhYjgyNDJhN2U5ZTI2MDViZWIxMmY1ODg5MTYwMGZmMWJhMjAwNDk2MDhiYmRjYmNjODM1ZWIyODMyMDliNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI1ODA1NDM0NjE4MTVjZTE2ZmRlYTZlOGQ4ZjI5NDY4M2ZkMjAwOTgxZDI4ZWNjMDM2YzllZjg2ZTY4OTkwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGIzOTk2YTUyY2RkNTZkNGI4MDZiZTcxOWNhMjU3MjQwY2MzODRlYmI1MzIzZGZjZTYyOGI4ZDEyMzM0ODYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe6c4152ffbc4f51a18cdeffc88aea57",
+      "statement": "Cliques até 0,4 segundo após um toque do painel são retidos.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L33-L33",
+          "version": "repo-lines-v1:sha256:dc2bcb4577f939690c2e88980d206212dd5edd401e9c914d0ee67eadb6d657ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMyYmNiNDU3N2Y5Mzk2OTBjMmU4ODk4MGQyMDYyMTJkZDVlZGQ0MDFlOWM5MTRkMGVlNjdlYWRiNmQ2NTdlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMyYmNiNDU3N2Y5Mzk2OTBjMmU4ODk4MGQyMDYyMTJkZDVlZGQ0MDFlOWM5MTRkMGVlNjdlYWRiNmQ2NTdlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ0YjUyM2U2N2NkMjg1MzgzMGZkYWY3ZmM0ZmYxYTY5NDU5OGEyMzlhMDc1OTAzMzI3M2Q1NWY5MGQ3MGQwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FiYTExYzZhMzZjYWM0ZmM0YmMzZmJkOGUzNmM1YTY2MWIxNjIwYmY1NWI3MTE4YWE2YjViOWRiMWI0NDZjOSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L56-L61",
+          "version": "repo-lines-v1:sha256:f4f09661a7b5ddf8b5a8290e094ddbffd95c5e97a33738cfb0087b95bc218af1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc0NzQ5Nzg2ZDE2NWQwYTJjMzIxYzllMDM1MGViMTgxY2E3OTcwMGVjNzk0YTgyYTg0ZmUzYzg5NTZmZmRmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI4MWY3NmYwZDBkNDMxYWJlYWE1MWE4NGQxMjFkZmQ4NjI4MTBlMTlhNTY1MTZhZGJkYmI5MmU1ZjJlYWJjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhhNzhiYTRmZGYxYmJmYWNmOGY0NzE2YzNiNTU5ZGQyZmUxMTViOGExOWY2OTgzNzE4MTE0OGYxYWFiMmMzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2101fa7ae4494a5da6856ba88e22ab08",
+      "statement": "O passo do controle é 80 mm dividido por passos e sensibilidade, com mínimo de 1 mm, e a volta exige 60% de um passo.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L213-L215",
+          "version": "repo-lines-v1:sha256:7cc26697dfa9559249ed455bf04f82534c144c36af9f08eaad79942f6e57bd17:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmY2VkYWQzNDhmOGJkMjUxMWVlZThiODRlZDI5M2U4MzJiZWFlNGQ4NmUxMzZmMDI1ZDJkMjdiODI2ZDYxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAyZWEwZjdiOTI0YmJhMzUyMWI1OGExOTRjZWJiNGFmZmI5MDhlNTljYTFjM2EwNzEzZWNhOWExNDAyYmI0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU2MWQ2YTU4MWJjYTMwZWNkZDFlY2FjNTQyOGUwZDI1Yzk3MzU5OTAyOTZkYjA3ODlkYjgxMmJjZGU2M2VhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJkODk4M2U1MGI3ODdiY2E2YjRhOTExMWY1YjFkZTYyOGE4NmZkNTk0MjVhNmQ3NTVkNGY2ZDllZmYwMzlhNSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L236-L236",
+          "version": "repo-lines-v1:sha256:a34bb6d0598d5ddeaacc13cb39fe9f466d6522806c689a01ac75e1fd89ac4d82:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM0YmI2ZDA1OThkNWRkZWFhY2MxM2NiMzlmZTlmNDY2ZDY1MjI4MDZjNjg5YTAxYWM3NWUxZmQ4OWFjNGQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM0YmI2ZDA1OThkNWRkZWFhY2MxM2NiMzlmZTlmNDY2ZDY1MjI4MDZjNjg5YTAxYWM3NWUxZmQ4OWFjNGQ4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODEyNDkzNzc0ZmMwYTQxNjQ4YmJmZjFmNmJmYTVjZWIwODQ5MmYyZWI4MDI3YjM0NDdiNTU4MTc2NDYxOWM5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmMxZjE4MmRhOTMxMWUxZmZjNGMxM2JlN2E0YzYwM2QxOWM1YjgzMjhhNzQwZThmODAyYzg4YTVmMWU4ZTQ0ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/GestureEngine.swift#L248-L248",
+          "version": "repo-lines-v1:sha256:cc844d0103aedecdd1dc0bd1ae92d64635d9fbc5fdd7e0fe2c8103a4ddd93bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4NDRkMDEwM2FlZGVjZGQxZGMwYmQxYWU5MmQ2NDYzNWQ5ZmJjNWZkZDdlMGZlMmM4MTAzYTRkZGQ5M2JkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4NDRkMDEwM2FlZGVjZGQxZGMwYmQxYWU5MmQ2NDYzNWQ5ZmJjNWZkZDdlMGZlMmM4MTAzYTRkZGQ5M2JkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVlYmQ1YjRmNDU4MDk2OTFiMzIzZjhmY2Q4YjI5ODY4MjI1ZDg3YTRiZTM4YTczOTkzMGZlMTFlZDUxZjkyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk3YTU5ZGRmNzhjMjU2OTg1ZTQzYjNmMjBmZTYyMTA1MjY4YTc0ZjU0OWZmYzJkNzVjNTEzYzU5YzU3NDFiZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6e25ace81264e619d756cd826ed7c01",
+      "statement": "O reconhecimento exige 8 mm no lado maior, corrige até 15 graus e é ambíguo com margem menor que 0,15.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/TrackdeckCore/StrokeRecognizer.swift#L11-L11",
+          "version": "repo-lines-v1:sha256:324fedf4c8d7ca4f0116d97bbd11d39139d31d2eac0e3e827c935684dc220eb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI0ZmVkZjRjOGQ3Y2E0ZjAxMTZkOTdiYmQxMWQzOTEzOWQzMWQyZWFjMGUzZTgyN2M5MzU2ODRkYzIyMGViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI0ZmVkZjRjOGQ3Y2E0ZjAxMTZkOTdiYmQxMWQzOTEzOWQzMWQyZWFjMGUzZTgyN2M5MzU2ODRkYzIyMGViMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZiNDFmNTk5ODdlZTAzZDU0MGZkZmYwOTVkMGY4YzU3ZTQ2N2ZlMjMzMDlhMjY3ZDI3NDBiNzdkYzE5ZDI1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZkZDE5ZTZkNDNmYTQxYzFiYTkxMTM2MmUyZDg5ZDA2YWM4NGVjNmJiYTMzNzRiNWZkYWI5NDgyNzg3ZTQwYyJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/StrokeRecognizer.swift#L43-L43",
+          "version": "repo-lines-v1:sha256:f0eddbadb712d9b7f8e0c45f3ebf53229269b93330da24a6582ec38681f8c3be:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBlZGRiYWRiNzEyZDliN2Y4ZTBjNDVmM2ViZjUzMjI5MjY5YjkzMzMwZGEyNGE2NTgyZWMzODY4MWY4YzNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBlZGRiYWRiNzEyZDliN2Y4ZTBjNDVmM2ViZjUzMjI5MjY5YjkzMzMwZGEyNGE2NTgyZWMzODY4MWY4YzNiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ3M2RhNzQyYWRlMTA1YjgwODYzMTg2OTI4MGVlYjUxNjYxMjkzNDY1MWI0NjZhY2RiODY3MDQxMjZlY2M1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY4ODYyODU5MTMwMTQ3NzFlYWU0ODhmZmE5OTJmZWVhMTZiYTExMDE1MDVhYTMzZjA2MzQ3OWY5NzI5MTY5ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/StrokeRecognizer.swift#L68-L68",
+          "version": "repo-lines-v1:sha256:796901c255ba3bf2d2e49ffd7f9b58f5723f94965e6db025176fbd44a7ac4647:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk2OTAxYzI1NWJhM2JmMmQyZTQ5ZmZkN2Y5YjU4ZjU3MjNmOTQ5NjVlNmRiMDI1MTc2ZmJkNDRhN2FjNDY0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk2OTAxYzI1NWJhM2JmMmQyZTQ5ZmZkN2Y5YjU4ZjU3MjNmOTQ5NjVlNmRiMDI1MTc2ZmJkNDRhN2FjNDY0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVjMDA1ZjI1ZmE0NTgwNWNlMzhlMzQzZjJjOGNkZmYxOWM5ZWYwZTRkNmRiYjFkM2I3NzFiYTJjZmViNGE2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGNkMWU1ZmU0OTkyNjJkMmM3ZmRhYTFmZjM0MzhlMWU2ZWM5MzhjNWY0YWFjMmVmMzJkMDQ4N2U0ODBiYmNkNSJ9"
+        },
+        {
+          "resource": "repo://Sources/TrackdeckCore/StrokeRecognizer.swift#L72-L72",
+          "version": "repo-lines-v1:sha256:721ba5405a30f791eb2683f4a684f3661b939e50e7e7d642f95997db0bc7c0b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIxYmE1NDA1YTMwZjc5MWViMjY4M2Y0YTY4NGYzNjYxYjkzOWU1MGU3ZTdkNjQyZjk1OTk3ZGIwYmM3YzBiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIxYmE1NDA1YTMwZjc5MWViMjY4M2Y0YTY4NGYzNjYxYjkzOWU1MGU3ZTdkNjQyZjk1OTk3ZGIwYmM3YzBiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNkMWU1ZmU0OTkyNjJkMmM3ZmRhYTFmZjM0MzhlMWU2ZWM5MzhjNWY0YWFjMmVmMzJkMDQ4N2U0ODBiYmNkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc1YzE5ZDk1ZjAxYWZiOTk0ZTQ4MTAzMDFlZGY5MGJlZmQ2ZTBmZWJhZjU5ODY2NzU1NDI5YTc0Y2ZhNDcxZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T16:09:17.457Z"
+  }
+}
