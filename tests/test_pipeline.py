@@ -192,6 +192,34 @@ class Films(Case):
         ):
             self.assertIn(expected, self.gate(change))
 
+    def test_two_gates_at_once_keep_both_results(self):
+        run = self.run_pipeline("new", "social-preview").stdout.strip()
+        for letter, line in (("a", "Hold a key."), ("b", "Keep one key down.")):
+            data = {"language": "en", "angle": "x", "scenes": [scene(0, 1, "hold", "screens/pad-full-idle-light-en.png", line)]}
+            self.write(f"runs/{run}/story-{letter}.json", data)
+        self.assertEqual(self.run_pipeline("story", run).returncode, 0)
+        for letter, line in (("a", "Hold a key."), ("b", "Keep one key down.")):
+            self.run_pipeline("stage", run, letter)
+            page = self.root / f"runs/{run}/film-{letter}/index.html"
+            page.write_text(page.read_text().replace("</div>", f"<p>{line}</p></div>"))
+        fake = self.root / "fake.py"
+        fake.write_text(
+            "import subprocess, sys, time\nfrom pathlib import Path\n"
+            "if sys.argv[1] == 'snapshot':\n"
+            "    time.sleep(1.5)\n"
+            "    out = Path(sys.argv[sys.argv.index('-o') + 1])\n"
+            "    out.mkdir(parents=True, exist_ok=True)\n"
+            "    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=1280x640', '-frames:v', '1', str(out / 'frame.png')], check=True)\n"
+        )
+        environment = dict(os.environ, HYPERFRAMES_BIN=f"{sys.executable} {fake}")
+        gates = [subprocess.Popen([sys.executable, "scripts/pipeline.py", "gate", run, letter], cwd=self.root, env=environment,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for letter in "ab"]
+        for gate in gates:
+            out, err = gate.communicate(timeout=60)
+            self.assertIn("GATE PASSED", out, err)
+        films = json.loads((self.root / f"runs/{run}/state.json").read_text())["films"]
+        self.assertEqual([films[letter]["status"] for letter in "ab"], ["jury", "jury"])
+
     def test_story_changed_after_approval_is_refused(self):
         run = self.start()
         self.run_pipeline("story", run)

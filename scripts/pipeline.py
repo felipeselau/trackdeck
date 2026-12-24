@@ -1,4 +1,6 @@
 import argparse
+import contextlib
+import fcntl
 import fnmatch
 import hashlib
 import html.parser
@@ -46,6 +48,13 @@ def state_of(run):
 
 def keep(run, state):
     save(RUNS / run / "state.json", state)
+
+
+@contextlib.contextmanager
+def held(run):
+    with open(RUNS / run / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def run_tool(command, **options):
@@ -401,8 +410,13 @@ def cmd_gate(options):
     if found:
         fail("GATE FAILED\n- " + "\n- ".join(found))
     token = jury_folder(options.run, target, form, story, JUDGES)
-    film.update(token=token, render=target.name, sha256=digest(target), source=before, status="jury")
-    keep(options.run, state)
+    with held(options.run):
+        state = state_of(options.run)
+        film = state["films"][letter]
+        if film["status"] != "open":
+            fail(f"Film {letter} is {film['status']}.")
+        film.update(token=token, render=target.name, sha256=digest(target), source=before, status="jury")
+        keep(options.run, state)
     print(f"GATE PASSED\njury: runs/{options.run}/jury/{token}")
 
 
@@ -440,6 +454,12 @@ def cmd_decide(options):
         state["status"] = "duel"
         print("next: duel")
     keep(options.run, state)
+
+
+def held_decide(options):
+    state_of(options.run)
+    with held(options.run):
+        cmd_decide(options)
 
 
 def cmd_duel(options):
@@ -584,7 +604,7 @@ def main():
     command("story", cmd_story, run)
     command("stage", cmd_stage, run, film)
     command("gate", cmd_gate, run, film)
-    command("decide", cmd_decide, run)
+    command("decide", held_decide, run)
     command("duel", cmd_duel, run)
     command("deliver", cmd_deliver, run)
     command("status", cmd_status, run)
