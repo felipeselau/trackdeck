@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trackdeck: hold a key and your trackpad becomes a control pad</title>
+  <meta name="description" content="A free Mac app. Hold a key and use the trackpad as a control pad: brightness and volume on the edges, buttons on top, drawings in the middle.">
+  <meta name="theme-color" content="#f0f6fe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1b3c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://felipeselau.github.io/trackdeck/en/">
+  <link rel="alternate" hreflang="en" href="https://felipeselau.github.io/trackdeck/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://felipeselau.github.io/trackdeck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trackdeck: hold a key and your trackpad becomes a control pad">
+  <meta property="og:description" content="A free Mac app. Hold a key and use the trackpad as a control pad: brightness and volume on the edges, buttons on top, drawings in the middle.">
+  <meta property="og:url" content="https://felipeselau.github.io/trackdeck/en/">
+  <meta property="og:image" content="https://felipeselau.github.io/trackdeck/img/share-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../img/icon.png">
+  <link rel="apple-touch-icon" href="../img/icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="scene hero" data-held="false">
+      <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hsky" x2="0" y2="1"><stop style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient><linearGradient id="hfar" x2="0" y2="1"><stop style="stop-color:var(--far-a)"/><stop offset="1" style="stop-color:var(--far-b)"/></linearGradient><linearGradient id="hmid" x2="0" y2="1"><stop style="stop-color:var(--mid-a)"/><stop offset="1" style="stop-color:var(--mid-b)"/></linearGradient><linearGradient id="hnear" x2="0" y2="1"><stop style="stop-color:var(--near-a)"/><stop offset="1" style="stop-color:var(--near-b)"/></linearGradient></defs><path fill="url(#hsky)" d="M0 0H100V100H0Z"/><path fill="url(#hfar)" d="M0 40C40 40 56 0 100 0V100H0Z"/><path fill="url(#hmid)" d="M0 68C40 68 56 20 100 20V100H0Z"/><path fill="url(#hnear)" d="M0 92C40 92 56 52 100 52V100H0Z"/></svg>
+      <div class="dim"></div>
+      <header class="wrap bar">
+        <a class="brand" href="./"><img src="../img/icon.png" alt="" width="34" height="34">Trackdeck</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/felipeselau/trackdeck">GitHub</a>
+        <a href="../" lang="pt-BR" hreflang="pt-BR">Português</a>
+      </header>
+      <div class="wrap pitch">
+        <h1><span>Hold a key.</span> <span>Your trackpad becomes a control pad.</span></h1>
+        <div>
+          <p>Brightness and volume on the edges, buttons on top, drawings in the middle. Let go and it is a trackpad again.</p>
+          <a class="act" href="https://github.com/felipeselau/trackdeck/releases/latest/download/Trackdeck.dmg">Download free</a>
+          <p class="fine">For macOS 14 or later, on Macs with Apple silicon.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="desk">
+          <div class="keys">
+            <div class="cap still" aria-hidden="true"></div>
+            <button class="cap" type="button" aria-pressed="false" aria-label="Hold right ⌘ in the demo"><span aria-hidden="true">⌘</span><span aria-hidden="true">command</span></button>
+            <div class="cap still" aria-hidden="true"><span>⌥</span><span>option</span></div>
+          </div>
+          <div class="pad">
+            <div class="slab">An ordinary trackpad. Hold the key.</div>
+            <div class="pieces"></div>
+            <div class="finger" aria-hidden="true"></div>
+            <p class="unseen said" role="status"></p>
+          </div>
+        </div>
+        <p class="hint">Try it here: hold right ⌘ on your keyboard, or click the key above. On your Mac, this guide appears on screen while your finger uses the trackpad.</p>
+      </div>
+    </section>
+
+    <section class="wrap parts" id="how">
+      <div class="rail" aria-hidden="true"></div>
+      <div>
+        <h2>Each part of the trackpad does one thing</h2>
+        <div class="part">
+          <h3>Slide along the edges</h3>
+          <p>Left, right and, if you like, the bottom edge. Each one controls what you choose: volume, brightness, keyboard light, scrolling, zoom, tabs, apps, desktops, undo, or your place in a song.</p>
+        </div>
+        <div class="part">
+          <h3>Tap at the top</h3>
+          <p>From 1 to 8 buttons. The action runs when you lift your finger: a keyboard shortcut, some text, an app, a link, or a macOS Shortcut.</p>
+          <div class="row" aria-hidden="true"></div>
+          <div class="count">
+            <button type="button" aria-label="Fewer buttons"></button>
+            <output></output>
+            <button type="button" aria-label="More buttons"></button>
+          </div>
+        </div>
+        <div class="part">
+          <h3>Draw in the middle</h3>
+          <p>Teach it a stroke, such as a circle or a letter, and give it an action. If a drawing is unclear, Trackdeck tells you and does nothing.</p>
+          <div class="drawn" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="rail" aria-hidden="true"></div>
+    </section>
+
+    <section class="scene apps">
+      <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="asky" x2="0" y2="1"><stop style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient><linearGradient id="afar" x2="0" y2="1"><stop style="stop-color:var(--far-a)"/><stop offset="1" style="stop-color:var(--far-b)"/></linearGradient><linearGradient id="amid" x2="0" y2="1"><stop style="stop-color:var(--mid-a)"/><stop offset="1" style="stop-color:var(--mid-b)"/></linearGradient><linearGradient id="anear" x2="0" y2="1"><stop style="stop-color:var(--near-a)"/><stop offset="1" style="stop-color:var(--near-b)"/></linearGradient></defs><path fill="url(#asky)" d="M0 0H100V100H0Z"/><path fill="url(#afar)" d="M0 40C40 40 56 0 100 0V100H0Z"/><path fill="url(#amid)" d="M0 68C40 68 56 20 100 20V100H0Z"/><path fill="url(#anear)" d="M0 92C40 92 56 52 100 52V100H0Z"/></svg>
+      <div class="wrap">
+        <div class="top">
+          <h2>A layout for each app</h2>
+          <p>The pad changes with the app you are using. These are some of the ready-made layouts, and you can change anything in them.</p>
+        </div>
+        <fieldset class="pick" aria-label="Choose an app">
+          <label><input type="radio" name="app" value="safari" checked><span>Safari</span></label>
+          <label><input type="radio" name="app" value="music"><span>Music</span></label>
+          <label><input type="radio" name="app" value="figma"><span>Figma</span></label>
+          <label><input type="radio" name="app" value="vscode"><span>VS Code</span></label>
+          <label><input type="radio" name="app" value="terminal"><span>Terminal</span></label>
+        </fieldset>
+        <div class="pad" data-held="true" aria-hidden="true">
+          <div class="pieces"></div>
+        </div>
+        <p id="app-status" class="unseen" role="status"></p>
+        <figure class="window">
+          <picture>
+            <source type="image/avif" srcset="../img/settings-dark-en.avif" media="(prefers-color-scheme: dark)">
+            <source srcset="../img/settings-dark-en.png" media="(prefers-color-scheme: dark)">
+            <source type="image/avif" srcset="../img/settings-light-en.avif">
+            <img src="../img/settings-light-en.png" alt="Trackdeck settings window, with the pad in the centre and the list of actions on the right" width="1120" height="700" loading="lazy">
+          </picture>
+          <figcaption>In settings, click a part of the pad and choose its action. You can try it right there, export a layout, and import it on another Mac.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap home">
+      <h2>It stays on your Mac</h2>
+      <div>
+        <p>Trackdeck never connects to the internet and needs no account.</p>
+        <p>Its only permission is Accessibility, which macOS requires for the app to notice the key you hold and to run your actions.</p>
+        <p>The code is <a href="https://github.com/felipeselau/trackdeck">open to read on GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="scene install" id="install">
+      <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="isky" x2="0" y2="1"><stop style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient><linearGradient id="ifar" x2="0" y2="1"><stop style="stop-color:var(--far-a)"/><stop offset="1" style="stop-color:var(--far-b)"/></linearGradient><linearGradient id="imid" x2="0" y2="1"><stop style="stop-color:var(--mid-a)"/><stop offset="1" style="stop-color:var(--mid-b)"/></linearGradient><linearGradient id="inear" x2="0" y2="1"><stop style="stop-color:var(--near-a)"/><stop offset="1" style="stop-color:var(--near-b)"/></linearGradient></defs><path fill="url(#isky)" d="M0 0H100V100H0Z"/><path fill="url(#ifar)" d="M0 40C40 40 56 0 100 0V100H0Z"/><path fill="url(#imid)" d="M0 68C40 68 56 20 100 20V100H0Z"/><path fill="url(#inear)" d="M0 92C40 92 56 52 100 52V100H0Z"/></svg>
+      <div class="wrap cols">
+        <div>
+          <h2>Install in four steps</h2>
+          <a class="act" href="https://github.com/felipeselau/trackdeck/releases/latest/download/Trackdeck.dmg">Download free</a>
+          <p class="fine">For macOS 14 or later, on Macs with Apple silicon. Tested on macOS 26.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><div><b>Drag it to Applications</b>Open Trackdeck.dmg and drag the app across.</div></li>
+            <li><div><b>Open Trackdeck</b>macOS shows a warning and does not open it. Close the warning.</div></li>
+            <li><div><b>Click Open Anyway</b>It is in System Settings, on the Privacy &amp; Security page.</div></li>
+            <li><div><b>Allow Accessibility</b>Trackdeck shows you where, and notices by itself when you allow it.</div></li>
+          </ol>
+          <p class="fine">macOS blocks the first launch because Apple has not checked this app. Steps 2 and 3 take care of that, once.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <span>© 2026 Luiz Felipe Scheffer Selau</span>
+    <a href="https://github.com/felipeselau/trackdeck/releases">All versions</a>
+    <a href="https://github.com/felipeselau/trackdeck/issues">Report a problem</a>
+    <a href="https://github.com/felipeselau/trackdeck/blob/main/LICENSE">License</a>
+  </footer>
+  <script type="application/json" id="text">{"drawHere": "Drawing area", "oneButton": "1 button", "buttons": "# buttons", "names": {"brightness": "Brightness", "volume": "Volume", "previous": "Previous track", "play": "Play or pause", "next": "Next track", "zoom": "Zoom", "scroll": "Scroll", "tabs": "Switch tabs", "seek": "Move through the song", "undo": "Undo and redo", "back": "Back", "forward": "Forward", "plus": "New tab", "reopen": "Reopen tab", "arrows": "Down or up arrow"}, "shapes": {"infinity": ["Infinity", "Mission Control"], "circle": ["Circle", "Lock the screen"], "arrow": ["Arrow", "Next tab"], "letter": ["Letter M", "Open Mail"]}}</script>
+  <script type="module" src="../pad.js"></script>
+</body>
+</html>

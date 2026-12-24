@@ -51,11 +51,11 @@
       "sourceFingerprint": "sha256:307172b3e6299c9aa0b334c7371d618e612136b846cb6ed5f44535b3556081a7"
     },
     "/openwiki/operations/build-and-release.md": {
-      "gitHead": "385540764f090a1bbb3995fbfb2499d6676cb4a1",
-      "sourceFingerprint": "sha256:dcfab76e124d9386c9e95d9d116443f2b32a406b538224bae672cacb54f00d01",
-      "pageVersion": "sha256:606f6bc48e485b2d873dec3bff82937c7b3c2924739f75893101cace8fd28319",
+      "pageVersion": "sha256:611c779f508c3bbbc531d0dc5ee41245e8332c0948563e7a3227216447fd72b3",
       "completedBy": "claude-code",
-      "completedRunId": "fab224ee-8a0a-4ba2-a532-094a19a48854"
+      "completedRunId": "8a509c14-4c24-46eb-a2d2-46c6a04792a7",
+      "gitHead": "6157246a9c41489fc9c6d31698a8b27f0d8e75ab",
+      "sourceFingerprint": "sha256:7e729af0c893b2e8bab60a1aa89d75806d3a26115adda2881f6dc770f58cb224"
     },
     "/openwiki/quickstart.md": {
       "pageVersion": "sha256:b2ed5b56c1974f75a59978bdebb01b417c8de985d99105709ac66f6cf1de718a",

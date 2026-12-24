@@ -39,8 +39,7 @@ fi
 
 APP_SIGN_IDENTITY="$identity" APP_SIGN_TIMESTAMP=1 scripts/bundle.sh
 
-version="$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
-dmg="dist/$APP_NAME-$version.dmg"
+dmg="dist/$APP_NAME.dmg"
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 cp -R "dist/$APP_NAME.app" "$staging/"

@@ -4,8 +4,7 @@ cd "$(dirname "$0")/.."
 
 app="$(scripts/bundle.sh | tail -1)"
 name="$(basename "$app" .app)"
-version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
-dmg="dist/$name-$version.dmg"
+dmg="dist/$name.dmg"
 
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
