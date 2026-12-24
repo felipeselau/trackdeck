@@ -19,6 +19,19 @@ jobs:
         with:
           persist-credentials: false
       - run: scripts/bundle.sh
+      - name: Use a large screen
+        run: |
+          cat > "$RUNNER_TEMP/screen.swift" <<'SWIFT'
+          import CoreGraphics
+          let screen = CGMainDisplayID()
+          let modes = CGDisplayCopyAllDisplayModes(screen, nil) as! [CGDisplayMode]
+          let largest = modes.max { $0.width * $0.height < $1.width * $1.height }!
+          var change: CGDisplayConfigRef?
+          CGBeginDisplayConfiguration(&change)
+          CGConfigureDisplayWithDisplayMode(change, screen, largest, nil)
+          print(CGCompleteDisplayConfiguration(change, .forSession).rawValue, CGDisplayBounds(screen))
+          SWIFT
+          swift "$RUNNER_TEMP/screen.swift"
       - name: Draw the scenes
         env:
           ONLY: ${{ inputs.only }}
