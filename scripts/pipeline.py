@@ -316,7 +316,8 @@ def frames(picture, folder, form, story):
     length = float(probe(picture)["format"]["duration"])
     run_tool(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-vf", "fps=2,scale=640:-2,tile=3x4:padding=8:margin=8", str(folder / "sheet-%02d.jpg")])
     for index, scene in enumerate(story["scenes"]):
-        for name, part in (("a", 0.25), ("b", 0.6), ("c", 0.92)):
+        for name, part in (("a", 0.25), ("b", 0.6), ("c", 0.88)):
+            part += (secrets.randbelow(21) - 10) / 100
             moment = min(length - 0.05, scene["start"] + (scene["end"] - scene["start"]) * part)
             run_tool(["ffmpeg", "-v", "error", "-y", "-ss", f"{moment:.3f}", "-i", str(picture), "-frames:v", "1", "-vf", "scale=1280:-2", str(folder / f"full-{index:02d}{name}.png")])
         run_tool(["ffmpeg", "-v", "error", "-y", "-i", str(folder / f"full-{index:02d}b.png"), "-vf", "scale=390:-2", str(folder / f"phone-{index:02d}.png")])

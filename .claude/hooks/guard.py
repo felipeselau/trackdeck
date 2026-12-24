@@ -22,6 +22,7 @@ MAKER_OK = re.compile(
     r"|npx hyperframes (check|snapshot|docs|keyframes)\b[\w ./:,=#-]*"
     r"|ls\b[\w ./-]*|mkdir -p runs/[\w./-]+)$"
 )
+MAKER_READS = re.compile(r"product/|captures(/|$)|\.claude/skills/creative-motion/|runs/[\w-]+/(film-[ab](/|$)|(story-[ab]|film-[ab]-notes)\.json$)")
 
 
 def deny(reason):
@@ -62,6 +63,8 @@ def check_write(agent, path):
 def check_read(agent, path):
     if path == "product/quiz-key.json" and os.environ.get("TRACKDECK_MAINTAIN") != "1":
         deny("The quiz key is read only by scripts/pipeline.py.")
+    if agent == "motion-maker" and not MAKER_READS.match(path or ""):
+        deny("motion-maker reads its story, notes, film folder, product/ and captures/. How the jury looks at a film is not its concern.")
     if agent not in JUDGES:
         return
     ok = path is not None and re.match(r"runs/[\w-]+/jury/[\w-]+/", path)
@@ -96,6 +99,8 @@ def pre_tool(event):
         check_write(agent, relative(path or "", cwd))
     elif tool == "Read":
         check_read(agent, relative(path or "", cwd))
+    elif agent == "motion-maker":
+        check_read(agent, relative(path or ".", cwd))
     elif agent in JUDGES:
         deny(f"{agent} opens files by path. It does not search the project.")
 

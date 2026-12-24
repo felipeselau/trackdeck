@@ -108,6 +108,13 @@ class Guards(Case):
         self.assertFalse(self.denied("Write", {"file_path": "runs/r/film-a/index.html"}, "motion-maker"))
         self.assertTrue(self.denied("Write", {"file_path": "runs/r/film-a/assets/pad.png"}, "motion-maker"))
         self.assertTrue(self.denied("Write", {"file_path": "runs/r/story-a.json"}, "motion-maker"))
+        for path in ("runs/r/story-a.json", "runs/r/film-a-notes.json", "runs/r/film-a/index.html", "product/style.md", "captures/manifest.json"):
+            self.assertFalse(self.denied("Read", {"file_path": path}, "motion-maker"), path)
+        for path in ("scripts/pipeline.py", "runs/r/jury/t/ask.json", ".claude/agents/judge-craft.md", "tests/test_pipeline.py", "product/quiz-key.json"):
+            self.assertTrue(self.denied("Read", {"file_path": path}, "motion-maker"), path)
+        self.assertFalse(self.denied("Grep", {"pattern": "x", "path": "runs/r/film-a"}, "motion-maker"))
+        self.assertTrue(self.denied("Grep", {"pattern": "fps"}, "motion-maker"))
+        self.assertTrue(self.denied("Glob", {"pattern": "*", "path": "scripts"}, "motion-maker"))
         self.assertFalse(self.denied("Bash", {"command": "npx hyperframes snapshot runs/r/film-a --at 1,2.5"}, "motion-maker"))
         self.assertFalse(self.denied("Bash", {"command": "python3 scripts/pipeline.py gate r a"}, "motion-maker"))
         for command in ("python3 scripts/pipeline.py decide r", "python3 scripts/pipeline.py gate r a; ls", "sed -i s/a/b/ product/facts.json", "ls $(id)", "ls\nid"):
