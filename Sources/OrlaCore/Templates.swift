@@ -114,7 +114,7 @@ private extension PadTemplate {
             left: .zoom, right: .scroll, bottom: .switchTabs,
             buttons: [
                 .system(.back), .system(.forward), .system(.newTab), .system(.reopenTab),
-                .key("A", [.shift, .command]), .key("I", [.option, .command]),
+                .key("I", [.option, .command]),
             ]
         ),
         PadTemplate(
@@ -122,7 +122,7 @@ private extension PadTemplate {
             right: .scroll, bottom: .switchTabs,
             buttons: [
                 .system(.back), .key("↑", .command), .key("Y", .command), .key("N", [.shift, .command]),
-                .key("L", [.option, .command]), .key(".", [.shift, .command]),
+                .key("L", [.option, .command]), .key("D", [.shift, .command]),
             ]
         ),
         PadTemplate(
@@ -154,7 +154,7 @@ private extension PadTemplate {
             left: .scroll,
             buttons: [
                 .system(.previousTrack), .system(.playPause), .system(.nextTrack),
-                .key("S", .command), .key("R", .command), .key("K", .command),
+                .key("S", .option), .key("R", .option), .key("K", .command),
             ]
         ),
         PadTemplate(
@@ -162,11 +162,11 @@ private extension PadTemplate {
             left: .undoRedo, right: .scroll, bottom: .switchTabs,
             buttons: [
                 .key("P", .command), .key("P", [.shift, .command]), .key("F", [.shift, .command]),
-                .key("/", .command), .key("F12"), .key("`", .control), .key("B", .command),
+                .key("/", .command), .key("F12"), .key("B", .command),
             ]
         ),
         PadTemplate(
-            "terminal", "Terminal", for: "com.apple.Terminal", "com.googlecode.iterm2",
+            "terminal", "Terminal", for: "com.apple.Terminal",
             left: .zoom, right: .scroll, bottom: .custom(up: .key("↓"), down: .key("↑")),
             buttons: [
                 .key("C", .control), .key("R", .control), .key("K", .command),
@@ -186,7 +186,7 @@ private extension PadTemplate {
             left: .undoRedo, right: .scroll, bottom: .switchTabs,
             buttons: [
                 .key("R", .command), .key(".", .command), .key("B", .command), .key("U", .command),
-                .key("O", [.shift, .command]), .key("/", .command), .key("I", .control),
+                .key("O", [.shift, .command]), .key("/", .command),
             ]
         ),
         PadTemplate(
@@ -206,7 +206,7 @@ private extension PadTemplate {
             ]
         ),
         PadTemplate(
-            "keynote", "Keynote", for: "com.apple.iWork.Keynote",
+            "keynote", "Keynote", for: "com.apple.Keynote", "com.apple.iWork.Keynote",
             left: .undoRedo, right: .zoom, bottom: .custom(up: .key("→"), down: .key("←")),
             buttons: [
                 .key("P", [.option, .command]), .key("N", [.shift, .command]),

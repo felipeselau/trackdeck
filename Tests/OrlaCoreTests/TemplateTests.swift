@@ -13,7 +13,7 @@ import Testing
     @Test(arguments: [
         "com.apple.Safari", "com.google.Chrome", "com.apple.finder", "com.apple.Notes", "com.apple.mail",
         "com.apple.Music", "com.spotify.client", "com.microsoft.VSCode", "com.apple.Terminal",
-        "com.figma.Desktop", "com.apple.dt.Xcode", "com.tinyspeck.slackmacgap",
+        "com.figma.Desktop", "com.apple.dt.Xcode", "com.tinyspeck.slackmacgap", "com.apple.Keynote",
     ])
     func popularAppsHaveOneTemplate(_ bundleID: String) {
         #expect(PadTemplate.all.filter { $0.bundleIDs.contains(bundleID) }.count == 1)
