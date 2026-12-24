@@ -50,7 +50,9 @@ struct TeachView: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(L("Name"))
-                TextField(L("Circle, arrow, letter M…"), text: $draft.name).iceField()
+                TextField(L("Name"), text: $draft.name, prompt: Text(verbatim: ""))
+                    .icePrompt(L("Circle, arrow, letter M…"), isShown: draft.name.isEmpty)
+                    .iceField()
             }
             if let other = draft.conflict(in: layout, surface: surface) {
                 Note(text: L("Very close to “%@”. Orla may mix them up. Try a different shape or direction.", other.name), kind: .warning)

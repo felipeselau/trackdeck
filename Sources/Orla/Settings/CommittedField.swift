@@ -9,7 +9,8 @@ struct CommittedField: View {
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        TextField(prompt, text: $value)
+        TextField(prompt, text: $value, prompt: Text(verbatim: ""))
+            .icePrompt(prompt, isShown: value.isEmpty)
             .focused($isFocused)
             .onAppear { value = text }
             .onChange(of: text) { value = text }

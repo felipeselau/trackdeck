@@ -24,7 +24,8 @@ struct ActionPicker: View {
     private var search: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass").softText()
-            TextField(L("Search actions"), text: $query).textFieldStyle(.plain)
+            TextField(L("Search actions"), text: $query, prompt: Text(verbatim: ""))
+                .icePrompt(L("Search actions"), isShown: query.isEmpty).textFieldStyle(.plain)
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
                     .buttonStyle(.plain)

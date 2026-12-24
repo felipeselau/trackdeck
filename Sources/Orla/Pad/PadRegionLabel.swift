@@ -29,7 +29,8 @@ struct PadRegionLabel: View {
     private var content: some View {
         switch region.zone {
         case .slider(let edge): slider(edge, layout.slider(on: edge))
-        case .button(let index): button(layout.buttons.indices.contains(index) ? layout.buttons[index].action : nil)
+        case .button(let index):
+            button(layout.buttons.indices.contains(index) ? layout.buttons[index].action : nil, textSize: rowTextSize(from: index))
         case .canvas:
             CanvasLabel(
                 layout: layout, showsShapes: showsShapes, showsText: detail == .names,
@@ -65,11 +66,11 @@ struct PadRegionLabel: View {
     }
 
     @ViewBuilder
-    private func button(_ action: PadAction?) -> some View {
+    private func button(_ action: PadAction?, textSize: CGFloat?) -> some View {
         let symbol = action?.symbol ?? "plus"
         if detail == .symbols {
             Image(systemName: symbol).font(.system(size: 13, weight: .semibold))
-        } else if let size = LabelFit.size(for: action?.title ?? L("Add a button"), in: region.rect.size) {
+        } else if let size = textSize {
             VStack(spacing: LabelFit.spacing) {
                 Image(systemName: symbol).font(.system(size: 17, weight: .semibold)).frame(height: 20)
                 Text(action?.title ?? L("Add a button"))
@@ -81,6 +82,18 @@ struct PadRegionLabel: View {
         } else {
             Image(systemName: symbol).font(.system(size: 17, weight: .semibold))
         }
+    }
+
+    private func rowTextSize(from index: Int) -> CGFloat? {
+        let frames = ZoneMap(layout: layout).buttonFrames()
+        guard frames.indices.contains(index), frames.count == layout.buttons.count, frames[index].width > 0 else {
+            return LabelFit.size(for: L("Add a button"), in: region.rect.size)
+        }
+        let scale = region.rect.width / frames[index].width
+        let sizes = zip(layout.buttons, frames).map { button, frame in
+            LabelFit.size(for: button.action.title, in: CGSize(width: frame.width * scale, height: region.rect.height))
+        }
+        return sizes.contains(nil) ? nil : sizes.compactMap { $0 }.min()
     }
 
     private var ink: Color {

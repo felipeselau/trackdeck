@@ -9,7 +9,7 @@ struct PadRegionFill: View {
 
     var body: some View {
         ZStack {
-            if !region.isOn { Hatching().stroke(Ice.softInk.opacity(0.28), lineWidth: 1).clipped() }
+            if !region.isOn { Hatching().stroke(Ice.softInk.opacity(0.28), lineWidth: 1).clipped().padding(5) }
             if isSelected { region.zone == .canvas ? Ice.line.opacity(0.09) : Ice.line }
             if let live, live.zone == region.zone { liveFill(live) }
         }

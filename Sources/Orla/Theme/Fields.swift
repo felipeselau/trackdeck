@@ -48,3 +48,18 @@ struct IceField: ViewModifier {
 extension View {
     func iceField() -> some View { modifier(IceField()) }
 }
+
+extension TextField where Label == Text {
+    func icePrompt(_ prompt: String, isShown: Bool) -> some View {
+        overlay(alignment: .leading) {
+            if isShown {
+                Text(prompt)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Ice.softInk)
+                    .lineLimit(1)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+}
