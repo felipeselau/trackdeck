@@ -59,6 +59,25 @@ struct ModifierDecoder {
         return held == previous ? nil : held
     }
 
+    static func removing(_ keys: Set<ActivationKey>, from flags: CGEventFlags) -> CGEventFlags {
+        var raw = flags.rawValue
+        for side in sides {
+            let either: ActivationKey = switch side.group {
+            case .maskControl: .anyControl
+            case .maskShift: .anyShift
+            case .maskCommand: .anyCommand
+            default: .anyOption
+            }
+            if keys.contains(side.key) || keys.contains(either) { raw &= ~side.deviceBit }
+        }
+        for group in [CGEventFlags.maskControl, .maskShift, .maskCommand, .maskAlternate] where flags.contains(group) {
+            let bits = sides.filter { $0.group == group }.reduce(UInt64(0)) { $0 | $1.deviceBit }
+            if raw & bits == 0, flags.rawValue & bits != 0 { raw &= ~group.rawValue }
+        }
+        if keys.contains(.function) { raw &= ~CGEventFlags.maskSecondaryFn.rawValue }
+        return CGEventFlags(rawValue: raw)
+    }
+
     mutating func reset() -> Set<ActivationKey>? {
         defer { held = [] }
         return held.isEmpty ? nil : []

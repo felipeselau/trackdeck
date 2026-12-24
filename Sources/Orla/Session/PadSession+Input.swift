@@ -54,6 +54,8 @@ extension PadSession {
         monitor?.onModifiersChanged = { [weak self] in self?.modifiersChanged($0) }
         monitor?.onOrdinaryKey = { [weak self] in self?.ordinaryKey() }
         monitor?.shouldSwallowClick = { [weak self] in self?.swallowsClick ?? false }
+        monitor?.isPadOpen = { [weak self] in self?.live.isActive ?? false }
+        shareActivationKeys()
         localKeys.onModifiersChanged = { [weak self] in self?.modifiersChanged($0) }
         localKeys.onOrdinaryKey = { [weak self] in self?.ordinaryKey() }
         frontmost?.onChange = { [weak self] _ in self?.refreshLayoutName() }
@@ -87,6 +89,7 @@ extension PadSession {
         if old.preferences.activationKeys != new.preferences.activationKeys {
             end()
             tracker = ActivationTracker(keys: new.preferences.activationKeys)
+            shareActivationKeys()
         }
         if old.preferences.isEnabled != new.preferences.isEnabled { refreshAccess() }
         refreshLayoutName()

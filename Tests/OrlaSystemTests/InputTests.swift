@@ -59,6 +59,19 @@ private func flags(_ raw: UInt64, _ group: CGEventFlags...) -> CGEventFlags {
     }
 }
 
+@Suite struct ClickCleaningTests {
+    @Test func hyperLeavesAPlainClick() {
+        let held = flags(0x1 | 0x20 | 0x8, .maskControl, .maskAlternate, .maskCommand)
+        #expect(ModifierDecoder.removing([.leftControl, .leftOption, .leftCommand], from: held) == [])
+    }
+
+    @Test func otherModifiersStay() {
+        let held = flags(0x10 | 0x2, .maskCommand, .maskShift)
+        #expect(ModifierDecoder.removing([.rightCommand], from: held) == flags(0x2, .maskShift))
+        #expect(ModifierDecoder.removing([.rightCommand], from: flags(0x18, .maskCommand)) == flags(0x8, .maskCommand))
+    }
+}
+
 @Suite struct ClickPairingTests {
     @Test func aSwallowedPressSwallowsItsRelease() {
         var pairing = ClickPairing()

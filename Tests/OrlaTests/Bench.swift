@@ -16,12 +16,14 @@ final class StubKeys: KeyMonitor {
     var onModifiersChanged: ((Set<ActivationKey>) -> Void)?
     var onOrdinaryKey: (() -> Void)?
     var shouldSwallowClick: (() -> Bool)?
+    var isPadOpen: (() -> Bool)?
+    var activationKeys: Set<ActivationKey> = []
     var isPointerHeld = false
     var canStart = true
     func start() -> Bool { canStart }
     func stop() { isPointerHeld = false }
 
-    func press() { onModifiersChanged?([.rightCommand]) }
+    func press(_ held: Set<ActivationKey> = [.rightCommand]) { onModifiersChanged?(held) }
     func release() { onModifiersChanged?([]) }
 }
 

@@ -17,6 +17,7 @@ extension ActivationKey {
         case .rightShift: L("right ⇧")
         case .anyShift: L("either ⇧")
         case .function: "fn"
+        default: rawValue.uppercased()
         }
     }
 
@@ -27,6 +28,7 @@ extension ActivationKey {
         case .leftControl, .rightControl, .anyControl: "⌃"
         case .leftShift, .rightShift, .anyShift: "⇧"
         case .function: "fn"
+        default: rawValue.uppercased()
         }
     }
 
@@ -36,7 +38,7 @@ extension ActivationKey {
         case .leftOption, .rightOption, .anyOption: .anyOption
         case .leftControl, .rightControl, .anyControl: .anyControl
         case .leftShift, .rightShift, .anyShift: .anyShift
-        case .function: nil
+        default: nil
         }
     }
 }
@@ -44,6 +46,14 @@ extension ActivationKey {
 @MainActor
 extension Set<ActivationKey> {
     var title: String {
-        ActivationKey.allCases.filter(contains).map(\.title).joined(separator: " + ")
+        if let hyperTitle { return hyperTitle }
+        return ActivationKey.allCases.filter(contains).map(\.title).joined(separator: " + ")
+    }
+
+    private var hyperTitle: String? {
+        let glyphs = Dictionary(grouping: self, by: \.glyph)
+        let names = ["⌃", "⌥", "⌘", "⇧"].filter { glyphs[$0] != nil }
+        guard names.starts(with: ["⌃", "⌥", "⌘"]), names.count == count else { return nil }
+        return "hyper (\(names.joined()))"
     }
 }

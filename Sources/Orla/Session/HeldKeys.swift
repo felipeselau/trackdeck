@@ -19,24 +19,40 @@ extension NSEvent {
 final class LocalKeys {
     var onModifiersChanged: ((Set<ActivationKey>) -> Void)?
     var onOrdinaryKey: (() -> Void)?
+    var activationKeys: Set<ActivationKey> = []
+    private var pressed: Set<ActivationKey> = []
     private var monitor: Any?
     private var resignation: NSObjectProtocol?
 
     func start() {
         guard monitor == nil else { return }
-        monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { [weak self] event in
-            if event.type == .flagsChanged {
-                self?.onModifiersChanged?(event.heldActivationKeys)
-            } else {
-                self?.onOrdinaryKey?()
-            }
-            return event
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown, .keyUp]) { [weak self] event in
+            self?.receive(event) == true ? nil : event
         }
         resignation = NotificationCenter.default.addObserver(
             forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.onModifiersChanged?([]) }
+            MainActor.assumeIsolated { self?.letGo() }
         }
+    }
+
+    private func receive(_ event: NSEvent) -> Bool {
+        if event.type == .flagsChanged {
+            onModifiersChanged?(event.heldActivationKeys.union(pressed))
+            return false
+        }
+        if let key = ActivationKey.functionRowKey(event.keyCode), activationKeys.contains(key) {
+            if event.type == .keyDown { pressed.insert(key) } else { pressed.remove(key) }
+            onModifiersChanged?(event.heldActivationKeys.union(pressed))
+            return true
+        }
+        if event.type == .keyDown { onOrdinaryKey?() }
+        return false
+    }
+
+    private func letGo() {
+        pressed = []
+        onModifiersChanged?([])
     }
 
     func stop() {
@@ -44,5 +60,6 @@ final class LocalKeys {
         if let resignation { NotificationCenter.default.removeObserver(resignation) }
         monitor = nil
         resignation = nil
+        pressed = []
     }
 }

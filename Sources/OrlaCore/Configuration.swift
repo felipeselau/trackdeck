@@ -6,6 +6,7 @@ public enum ActivationKey: String, Codable, Hashable, Sendable, CaseIterable {
     case leftControl, rightControl, anyControl
     case leftShift, rightShift, anyShift
     case function
+    case f13, f14, f15, f16, f17, f18, f19, f20
 }
 
 public enum IndicatorStyle: String, Codable, Hashable, Sendable, CaseIterable {

@@ -6,12 +6,25 @@ public final class InputMonitor {
     public var onModifiersChanged: ((Set<ActivationKey>) -> Void)?
     public var onOrdinaryKey: (() -> Void)?
     public var shouldSwallowClick: (() -> Bool)?
+    public var isPadOpen: (() -> Bool)?
+    public var activationKeys: Set<ActivationKey> = [] {
+        didSet {
+            let kept = pressed.intersection(activationKeys)
+            if kept != pressed {
+                pressed = kept
+                publish(modifiers.held)
+            } else {
+                syncKeyTap()
+            }
+        }
+    }
 
     private let pointer: PointerHold
     private var watchTap: EventTap?
     private var keyTap: EventTap?
     private var motionTap: EventTap?
     private var modifiers = ModifierDecoder()
+    private var pressed: Set<ActivationKey> = []
     private var clicks = ClickPairing()
     private var health: Timer?
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
@@ -62,9 +75,8 @@ public final class InputMonitor {
             [.flagsChanged, .leftMouseDown, .leftMouseUp, .rightMouseDown, .rightMouseUp, .otherMouseDown, .otherMouseUp],
             at: .cgSessionEventTap, onInterrupted: interrupted
         ) { [weak self] type, event in self?.watch(type, event) ?? false }
-        keyTap = EventTap([.keyDown], at: .cgSessionEventTap, onInterrupted: interrupted) { [weak self] _, _ in
-            DispatchQueue.main.async { MainActor.assumeIsolated { self?.onOrdinaryKey?() } }
-            return false
+        keyTap = EventTap([.keyDown, .keyUp], at: .cgSessionEventTap, onInterrupted: interrupted) { [weak self] type, event in
+            self?.key(type, event) ?? false
         }
         motionTap = makeMotionTap(at: .cghidEventTap, interrupted) ?? makeMotionTap(at: .cgSessionEventTap, interrupted)
         guard let watchTap, keyTap != nil, motionTap != nil else {
@@ -72,6 +84,7 @@ public final class InputMonitor {
             return false
         }
         watchTap.isEnabled = true
+        syncKeyTap()
         startHealthChecks()
         return true
     }
@@ -96,6 +109,7 @@ public final class InputMonitor {
         motionTap = nil
         clicks = ClickPairing()
         _ = modifiers.reset()
+        pressed = []
     }
 
     private func watch(_ type: CGEventType, _ event: CGEvent) -> Bool {
@@ -106,12 +120,30 @@ public final class InputMonitor {
             publish(modifiers.update(flags: event.flags, keyCode: keyCode))
             return false
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
-            return clicks.shouldSwallow(.down, button: button) { shouldSwallowClick?() ?? false }
+            return clicks.shouldSwallow(.down, button: button) { shouldSwallowClick?() ?? false } || clean(event)
         case .leftMouseUp, .rightMouseUp, .otherMouseUp:
-            return clicks.shouldSwallow(.up, button: button) { false }
+            return clicks.shouldSwallow(.up, button: button) { false } || clean(event)
         default:
             return false
         }
+    }
+
+    private func clean(_ event: CGEvent) -> Bool {
+        if isPadOpen?() == true { event.flags = ModifierDecoder.removing(activationKeys, from: event.flags) }
+        return false
+    }
+
+    private func key(_ type: CGEventType, _ event: CGEvent) -> Bool {
+        let keyCode = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
+        if let key = ActivationKey.functionRowKey(keyCode), activationKeys.contains(key) {
+            let previous = pressed
+            if type == .keyDown { pressed.insert(key) } else { pressed.remove(key) }
+            if pressed != previous { publish(modifiers.held) }
+            return true
+        }
+        guard type == .keyDown, !(modifiers.held.isEmpty && pressed.isEmpty) else { return false }
+        DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.onOrdinaryKey?() } }
+        return false
     }
 
     private func holdStill(_ event: CGEvent) -> Bool {
@@ -124,11 +156,15 @@ public final class InputMonitor {
     }
 
     private func publish(_ held: Set<ActivationKey>?) {
-        guard let held else { return }
-        keyTap?.isEnabled = !held.isEmpty
+        guard let held = held?.union(pressed) else { return }
+        syncKeyTap()
         DispatchQueue.main.async { [weak self] in
             MainActor.assumeIsolated { self?.onModifiersChanged?(held) }
         }
+    }
+
+    private func syncKeyTap() {
+        keyTap?.isEnabled = !modifiers.held.isEmpty || !activationKeys.isDisjoint(with: ActivationKey.functionRow)
     }
 
     private func syncMotionTap() {
@@ -144,7 +180,9 @@ public final class InputMonitor {
     private func standDown() {
         pointer.release()
         syncMotionTap()
-        publish(modifiers.reset())
+        let hadKeys = !pressed.isEmpty
+        pressed = []
+        publish(modifiers.reset() ?? (hadKeys ? [] : nil))
     }
 
     private func startHealthChecks() {
@@ -159,10 +197,16 @@ public final class InputMonitor {
     private func checkHealth() {
         guard watchTap != nil else { return }
         guard Accessibility.isGranted else {
-            let released = modifiers.reset()
+            let hadKeys = !pressed.isEmpty
+            let released = modifiers.reset() ?? (hadKeys ? [] : nil)
             stop()
             publish(released)
             return
+        }
+        let down = pressed.filter { $0.functionRowCode.map { CGEventSource.keyState(.hidSystemState, key: $0) } ?? false }
+        if down != pressed {
+            pressed = down
+            publish(modifiers.held)
         }
         guard !modifiers.held.isEmpty else { return }
         publish(modifiers.dropReleased(flags: CGEventSource.flagsState(.hidSystemState)) {

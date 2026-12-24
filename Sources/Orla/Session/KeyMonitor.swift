@@ -6,6 +6,8 @@ protocol KeyMonitor: AnyObject {
     var onModifiersChanged: ((Set<ActivationKey>) -> Void)? { get set }
     var onOrdinaryKey: (() -> Void)? { get set }
     var shouldSwallowClick: (() -> Bool)? { get set }
+    var isPadOpen: (() -> Bool)? { get set }
+    var activationKeys: Set<ActivationKey> { get set }
     var isPointerHeld: Bool { get set }
     func start() -> Bool
     func stop()

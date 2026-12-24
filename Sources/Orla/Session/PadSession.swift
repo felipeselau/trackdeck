@@ -20,7 +20,10 @@ final class PadSession {
     @ObservationIgnored private(set) var isCapturing = false
     @ObservationIgnored private var focusObservers: [NSObjectProtocol] = []
     @ObservationIgnored var isRecordingKeys = false {
-        didSet { if isRecordingKeys { end() } }
+        didSet {
+            if isRecordingKeys { end() }
+            shareActivationKeys()
+        }
     }
 
     @ObservationIgnored let performer: PadPerformer
@@ -119,6 +122,12 @@ final class PadSession {
         guard !live.isActive else { return }
         let name = layoutForNow().displayName
         if currentLayoutName != name { currentLayoutName = name }
+    }
+
+    func shareActivationKeys() {
+        let keys = isRecordingKeys ? [] : model.preferences.activationKeys
+        monitor?.activationKeys = keys
+        localKeys.activationKeys = keys
     }
 
     func prepareEngine() {

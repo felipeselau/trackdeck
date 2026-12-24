@@ -16,6 +16,19 @@ struct PadSessionTests {
         #expect(bench.performer.actions == [.system(.mute)])
     }
 
+    @Test func aHyperKeyRunsActions() async {
+        let hyper: Set<ActivationKey> = [.leftControl, .leftOption, .leftCommand]
+        let bench = Bench()
+        bench.model.setPreferences { $0.activationKeys = hyper }
+        #expect(bench.keys.activationKeys == hyper)
+        bench.keys.press([.leftControl])
+        #expect(!bench.session.live.isActive)
+        bench.keys.press(hyper)
+        #expect(await bench.wait { !bench.performer.actions.isEmpty })
+        #expect(bench.performer.actions == [.system(.mute)])
+        #expect(hyper.title == "hyper (⌃⌥⌘)")
+    }
+
     @Test func releasingTheKeyInMidTouchRunsNothing() async throws {
         let bench = Bench()
         bench.keys.press()

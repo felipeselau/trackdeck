@@ -105,6 +105,8 @@ public extension PadLayout { var sensitiveActions: [PadAction] { get } }  // key
     public var onModifiersChanged: ((Set<ActivationKey>) -> Void)?
     public var onOrdinaryKey: (() -> Void)?
     public var shouldSwallowClick: (() -> Bool)?
+    public var activationKeys: Set<ActivationKey>             // F13 to F20 are swallowed only while listed here
+    public var isPadOpen: (() -> Bool)?                       // clicks that pass while open lose the activation modifiers
     public var isPointerHeld: Bool { get set }                // always released on stop, on tap failure and on termination
     public func start() -> Bool
     public func stop()
