@@ -1,0 +1,31 @@
+name: Pictures
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Start of the scene name, or empty for all
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: scripts/bundle.sh
+      - name: Draw the scenes
+        env:
+          ONLY: ${{ inputs.only }}
+        run: dist/Trackdeck.app/Contents/MacOS/Trackdeck --snapshot "$PWD/dist/pictures" -snapshotOnly "$ONLY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: dist/pictures
+          if-no-files-found: error
+          retention-days: 7
