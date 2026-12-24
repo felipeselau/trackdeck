@@ -51,6 +51,7 @@
             <div class="slab">Trackpad comum. Segure a tecla.</div>
             <div class="pieces"></div>
             <div class="finger" aria-hidden="true"></div>
+            <p class="unseen said" role="status"></p>
           </div>
         </div>
         <p class="hint">Experimente aqui: segure ⌘ direita no teclado ou clique na tecla acima. No Mac, este guia aparece na tela enquanto seu dedo usa o trackpad.</p>
@@ -104,7 +105,9 @@
         <p id="app-status" class="unseen" role="status"></p>
         <figure class="window">
           <picture>
+            <source type="image/avif" srcset="img/settings-dark-pt-BR.avif" media="(prefers-color-scheme: dark)">
             <source srcset="img/settings-dark-pt-BR.png" media="(prefers-color-scheme: dark)">
+            <source type="image/avif" srcset="img/settings-light-pt-BR.avif">
             <img src="img/settings-light-pt-BR.png" alt="Janela de ajustes do Trackdeck, com o painel no centro e a lista de ações à direita" width="1120" height="700" loading="lazy">
           </picture>
           <figcaption>Nos ajustes, clique em uma parte do painel e escolha a ação. Dá para testar ali mesmo, exportar um layout e importar em outro Mac.</figcaption>
@@ -147,7 +150,7 @@
     <a href="https://github.com/felipeselau/trackdeck/issues">Relatar um problema</a>
     <a href="https://github.com/felipeselau/trackdeck/blob/main/LICENSE">Licença</a>
   </footer>
-  <script type="application/json" id="text">{"drawHere": "Área de desenho", "oneButton": "1 botão", "buttons": "# botões", "names": {"brightness": "Brilho", "volume": "Volume", "previous": "Faixa anterior", "play": "Tocar ou pausar", "next": "Próxima faixa", "zoom": "Zoom", "scroll": "Rolagem", "tabs": "Trocar de aba", "seek": "Avançar na música", "undo": "Desfazer e refazer", "back": "Voltar", "forward": "Avançar", "plus": "Nova aba", "reopen": "Reabrir aba", "arrows": "Seta para baixo ou para cima"}, "shapes": {"infinity": ["Infinito", "Mission Control"], "circle": ["Círculo", "Bloquear a tela"], "arrow": ["Seta", "Próxima aba"], "letter": ["Letra M", "Abrir o Mail"]}}</script>
+  <script type="application/json" id="text">{"drawHere": "Área de desenho", "oneButton": "1 botão", "buttons": "# botões", "names": {"brightness": "Brilho", "volume": "Volume", "previous": "Faixa anterior", "play": "Tocar ou pausar", "next": "Próxima faixa", "zoom": "Zoom", "scroll": "Rolagem", "tabs": "Alternar abas", "seek": "Avançar na música", "undo": "Desfazer e refazer", "back": "Voltar", "forward": "Avançar", "plus": "Nova aba", "reopen": "Reabrir aba", "arrows": "Seta para baixo ou para cima"}, "shapes": {"infinity": ["Infinito", "Mission Control"], "circle": ["Círculo", "Bloquear a tela"], "arrow": ["Seta", "Próxima aba"], "letter": ["Letra M", "Abrir o Mail"]}}</script>
   <script type="module" src="pad.js"></script>
 </body>
 </html>

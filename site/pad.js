@@ -22,6 +22,7 @@ const icons = {
   lock: '<rect x="5.500" y="11" width="13" height="8.500" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
   camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.200"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+  keyboard: '<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
 }
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`
@@ -90,7 +91,7 @@ function build(holder, layout, isLive) {
   const bottom = layout.bottom ? 0.16 : 0
   const slider = (edge, [name, level]) => {
     const flat = edge === "bottom"
-    const piece = node("div", `slider${flat ? " flat" : ""}`, `<span class="name">${text.names[name]}</span>${icon(name)}`)
+    const piece = node("div", `slider${flat ? " flat" : ""}`, ["face", "face over"].map(kind => `<div class="${kind}" aria-hidden="true"><span class="name">${text.names[name]}</span>${icon(name)}</div>`).join(""))
     piece.dataset.name = name
     piece.style.setProperty("--at", level ?? 0)
     if (isLive) for (const [key, value] of Object.entries({ role: "slider", tabindex: 0, "aria-label": text.names[name], "aria-orientation": "vertical", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(level * 100) })) piece.setAttribute(key, value)
@@ -101,14 +102,14 @@ function build(holder, layout, isLive) {
     const width = 0.76 / layout.buttons.length
     const known = icons[name]
     const label = known ? text.names[name] : name
-    const piece = node(isLive ? "button" : "div", "", known ? `${icon(name)}${layout.buttons.length < 4 ? `<span class="text">${label}</span>` : ""}` : `<span>${name}</span>`)
+    const piece = node(isLive ? "button" : "div", "", known ? `${icon(name)}<span class="text">${label}</span>` : `${icon("keyboard")}<span class="combo${name.length > 2 ? " long" : ""}">${name}</span>`)
     piece.style.borderRadius = "999px"
     if (isLive) piece.type = "button", piece.setAttribute("aria-label", label)
     piece.dataset.name = label
     return place(piece, 0.12 + i * width, 0, width, 0.24, holder)
   })
   const inside = isLive
-    ? `<div class="shapes">${Object.keys(shapes).map(name => `<div>${drawing(name)}${text.shapes[name][0]}</div>`).join("")}</div><svg class="ink" aria-hidden="true"><path/></svg><div class="readout" role="status"></div>`
+    ? `<div class="shapes">${Object.keys(shapes).map(name => `<div>${drawing(name)}${text.shapes[name][0]}</div>`).join("")}</div><svg class="ink" aria-hidden="true"><path/></svg><div class="readout"></div>`
     : `<span class="rest soft">${text.drawHere}</span>`
   const canvas = place(node("div", "canvas", inside), 0.12, 0.24, 0.76, 0.76 - bottom, holder)
   const right = slider("right", layout.right)
@@ -125,15 +126,22 @@ function hero() {
   const { left, right, buttons, canvas } = build(pieces, { left: ["brightness", 0.8], right: ["volume", 0.44], buttons: ["previous", "play", "next"] }, true)
   const ink = canvas.querySelector(".ink path")
   const readout = canvas.querySelector(".readout")
+  const status = scene.querySelector(".said")
   let isTaken = false
+  let isKeyHeld = false
   let clearing
 
   const hold = isHeld => {
     scene.dataset.held = isHeld
     key.setAttribute("aria-pressed", isHeld)
     pieces.inert = !isHeld
-    if (!isHeld) clear()
+    if (!isHeld) {
+      isKeyHeld = false
+      clear()
+    }
   }
+  const release = () => { if (isKeyHeld) hold(false) }
+  const say = words => { if (isTaken) status.textContent = words }
   const clear = () => {
     clearTimeout(clearing)
     canvas.classList.remove("busy", "told", "wrong")
@@ -173,6 +181,7 @@ function hero() {
     button.classList.add("fired")
     button.innerHTML = icon("check")
     tell(button.dataset.name, "", true)
+    say(button.dataset.name)
     later()
     setTimeout(() => { button.classList.remove("fired"); button.innerHTML = before }, 700)
   }
@@ -190,6 +199,7 @@ function hero() {
     if (name) {
       ink.setAttribute("d", "")
       tell(text.shapes[name][0], text.shapes[name][1], true)
+      say(text.shapes[name].join(", "))
     } else {
       canvas.classList.add("wrong")
       clearTimeout(clearing)
@@ -245,8 +255,10 @@ function hero() {
 
   key.addEventListener("click", () => { take(); hold(scene.dataset.held !== "true") })
   pad.querySelector(".slab").addEventListener("click", () => { take(); hold(true) })
-  addEventListener("keydown", event => { if (event.code === "MetaRight" && !event.repeat) { take(); hold(true) } })
+  addEventListener("keydown", event => { if (event.code === "MetaRight" && !event.repeat) { take(); hold(true); isKeyHeld = true } })
   addEventListener("keyup", event => { if (event.code === "MetaRight") hold(false) })
+  addEventListener("blur", release)
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release() })
 
   const run = async (seconds, at) => {
     const start = performance.now()
@@ -272,6 +284,7 @@ function hero() {
       if (!isTaken) finish(points)
       lift()
     },
+    async () => { await wait(2); if (!isTaken) hold(false) },
   ]
   hold(calm)
   if (!calm) (async () => { for (const step of steps) if (!isTaken) await step() })()
