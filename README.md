@@ -8,7 +8,9 @@ Segure uma tecla e o trackpad vira um painel de controle. Solte e ele volta a se
 
 A tecla padrão é ⌘ direita. O macOS precisa da permissão Acessibilidade para o Trackdeck.
 
-O app ainda está em desenvolvimento e não tem versão para download.
+## Baixar
+
+[Baixe a versão mais recente](https://github.com/felipeselau/trackdeck/releases/latest). É grátis, para macOS 14 ou mais novo em Macs com chip Apple. O macOS bloqueia a primeira abertura; os passos para liberar estão em [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## Desenvolvimento
 
