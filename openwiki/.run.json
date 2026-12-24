@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "runId": "8a509c14-4c24-46eb-a2d2-46c6a04792a7",
+  "runId": "030794c0-18ff-4471-ab7e-9d2255f08f08",
   "mode": "update",
   "phase": "planning",
-  "startedAt": "2026-12-24T18:39:35.115Z",
+  "startedAt": "2026-12-24T18:45:34.281Z",
   "language": "pt-BR",
   "languageChanged": false,
   "requiredRewritePages": [],
@@ -17,23 +17,23 @@
     "/openwiki/operations/build-and-release.md",
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:1678d98cce7421a45476de289618b3927786f8af18c217d14e044359a5336b23",
-  "targetGitHead": "867c7d724a9fe090a32cd60ab3d7853668fac3f2",
+  "sourceFingerprint": "sha256:7e729af0c893b2e8bab60a1aa89d75806d3a26115adda2881f6dc770f58cb224",
+  "targetGitHead": "6157246a9c41489fc9c6d31698a8b27f0d8e75ab",
   "actor": {
     "producerActor": "claude-code",
     "metadataModel": "host-agent/claude"
   },
   "previousLastUpdate": {
-    "updatedAt": "2026-12-24T18:39:34.004Z",
+    "updatedAt": "2026-12-24T18:45:33.224Z",
     "command": "update",
-    "gitHead": "867c7d724a9fe090a32cd60ab3d7853668fac3f2",
+    "gitHead": "6157246a9c41489fc9c6d31698a8b27f0d8e75ab",
     "model": "host-agent/claude",
-    "layoutFingerprint": "7c060d50f47d670faa4134366ea05add5e15ee218beb16b09ee9f852381a08c2",
+    "layoutFingerprint": "aa072ec6ed7f3f2d5da8099a42c143909973b51d974ee2f0b2f915f0c90b43ed",
     "status": "complete",
     "language": "pt-BR"
   },
-  "baseGitHead": "867c7d724a9fe090a32cd60ab3d7853668fac3f2",
-  "beforeContentSnapshot": "9d948056da1015fc832f7279406bb096027d219de7e67628aee6ce2cf241e79c",
+  "baseGitHead": "6157246a9c41489fc9c6d31698a8b27f0d8e75ab",
+  "beforeContentSnapshot": "afb6f867fa89ee69937953627306abc5f74ad352f5c59f15a7f6fada7125b73c",
   "preparedWiki": {
     "generatedProvenance": [
       {
@@ -86,10 +86,10 @@
       },
       {
         "page": "/openwiki/operations/build-and-release.md",
-        "bodyHash": "00ddbbb40bc7890883b9b8a5e86ce8bfd6e49f1e1dd28fd5c6f3283e108a2f3d",
+        "bodyHash": "3dd5fff261b5eceb421b0a42919be8a6d1243308a9e3254e6bc3ab7cadc0b5cf",
         "generated": {
           "by": "claude-code",
-          "at": "2026-12-24T17:13:04.883Z"
+          "at": "2026-12-24T18:39:35.115Z"
         }
       },
       {

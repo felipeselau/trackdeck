@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af2f0fa38205bc98b25962b4b3a300b40e4b14b954c509341fbd095dd834938d",
+  "pageVersion": "sha256:611c779f508c3bbbc531d0dc5ee41245e8332c0948563e7a3227216447fd72b3",
   "claims": [
     {
       "id": "claim_1fdf6da94ac1475c890899ff78fad3d0",
@@ -148,11 +148,11 @@
     },
     {
       "id": "claim_1acd9a2a025d484fbba29d6c78362f2c",
-      "statement": "O fluxo Pictures é manual, monta o app, roda --snapshot em uma tela grande e guarda as imagens por 7 dias.",
+      "statement": "O fluxo Pictures é manual, monta o app, cria uma tela virtual de escala 2, roda --snapshot e guarda as imagens por 7 dias.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/pictures.yml#L21-L44",
-          "version": "repo-lines-v1:sha256:dda6be4acc8628e17abf0bde5dd334f871997f991b94cd10ce8438573d6647d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTgxN2VmNTZmYmQ0YmI3OWQ4OGYzNjM1OTFkMzU3ZWQ0Mzk2ZGI5YTA0MTY3ODg2YzU2NWQ0MGM1NDg5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjRmNzU5YjA0ZTE5ZmIxNDU0NWY0ZTViZjk5MDUyOTBhNjNmYTk2NTdiOTQwMDllMDkwZTViMTVmOTc5ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/pictures.yml#L21-L81",
+          "version": "repo-lines-v1:sha256:df577dc4135ab6b3458688c8041b9e1718373ffece21b03a20bba0ca042b3686:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTgxN2VmNTZmYmQ0YmI3OWQ4OGYzNjM1OTFkMzU3ZWQ0Mzk2ZGI5YTA0MTY3ODg2YzU2NWQ0MGM1NDg5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjRmNzU5YjA0ZTE5ZmIxNDU0NWY0ZTViZjk5MDUyOTBhNjNmYTk2NTdiOTQwMDllMDkwZTViMTVmOTc5ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/pictures.yml#L4-L4",
@@ -177,6 +177,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T17:13:04.883Z"
+    "at": "2026-12-24T18:39:35.115Z"
   }
 }

@@ -5,7 +5,7 @@ description: Scripts locais, identidade do app, imagens de teste e geração do 
 tags: [build, release, testing]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T17:13:04.883Z
+    at: 2026-12-24T18:39:35.115Z
 sources:
   - id: openwiki-source-5f219f204b3e870beec929d9
     resource: repo://.github/workflows/pages.yml
@@ -25,7 +25,7 @@ sources:
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift
   - id: openwiki-source-3549f7fef7fc94afa1c2527b
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotOptions.swift
-generated: { by: "claude-code", at: "2026-12-24T17:13:04.883Z" }
+generated: { by: "claude-code", at: "2026-12-24T18:39:35.115Z" }
 ---
 
 # Compilar, testar e lançar
@@ -53,7 +53,7 @@ O app exige macOS 14 ou mais novo.
 
 O modo `--snapshot` gera PNGs em inglês e português, nos visuais claro, escuro e de alto contraste. As opções `-snapshotOnly`, `-snapshotLook` e `-snapshotLanguage` reduzem o conjunto. `-snapshotScale 6` aumenta só as imagens do painel, que saem com 2 pixels por ponto em telas Retina, até 8. Os nomes dos apps seguem o idioma da imagem, não o do Mac.
 
-As janelas de `--snapshot` e `--film` ficam por baixo do papel de parede e não aparecem na tela. O fluxo **Pictures**, iniciado à mão no GitHub, monta o app, gera as imagens lá e as guarda por 7 dias.
+As janelas de `--snapshot` e `--film` ficam por baixo do papel de parede e não aparecem na tela. O fluxo **Pictures**, iniciado à mão no GitHub, monta o app, cria uma tela Retina virtual, gera as imagens lá e as guarda por 7 dias.
 
 ## Gravação do painel
 
