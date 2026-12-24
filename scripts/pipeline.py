@@ -252,6 +252,16 @@ def picture_problems(path, form, story):
     return out
 
 
+def check_errors(output):
+    try:
+        report = json.loads(output)
+    except ValueError:
+        return []
+    findings = [item for part in report.values() if isinstance(part, dict) for item in part.get("findings") or []]
+    return [f"{item.get('code')} at {item.get('time', 0)} s, {item.get('selector')}: {item.get('message')} Fix: {item.get('fixHint', 'see the message')}"
+            for item in findings if item.get("severity") == "error"][:12]
+
+
 def film_hash(folder):
     total = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
@@ -381,7 +391,10 @@ def cmd_stage(options):
         (folder / "index.html").write_text(page, encoding="utf-8")
     assets = folder / "assets"
     assets.mkdir(exist_ok=True)
-    for item in sorted({name for scene in story["scenes"] for name in scene.get("captures") or []}):
+    wanted = {name for scene in story["scenes"] for name in scene.get("captures") or []}
+    for clip in [name for name in wanted if name.endswith(".webm")]:
+        wanted |= {name for name in manifest()["files"] if name != clip and name.startswith(clip[:-5])}
+    for item in sorted(wanted):
         shutil.copy(CAPTURES / item, assets / Path(item).name)
         print(f"assets/{Path(item).name}")
     for path in (PRODUCT / "brand").glob("*"):
@@ -400,7 +413,7 @@ def cmd_gate(options):
     if not found:
         check = run_tool([*HYPERFRAMES, "check", str(folder), "--json", "--no-cache"], timeout=900)
         if check.returncode:
-            found = [f"hyperframes check failed:\n{(check.stdout or check.stderr)[-3500:]}"]
+            found = check_errors(check.stdout) or [f"hyperframes check failed: {(check.stderr or check.stdout)[-1500:]}"]
     target = RUNS / options.run / "renders" / f"{letter}-{film['round']}.{'png' if form['kind'] == 'still' else 'mp4'}"
     if not found:
         before = film_hash(folder)

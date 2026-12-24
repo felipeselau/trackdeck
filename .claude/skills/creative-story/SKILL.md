@@ -31,7 +31,7 @@ Read `product/facts.json`, `product/formats.json`, `product/style.md` and `captu
       "learn": "what the viewer now understands",
       "copy": ["Hold a key."],
       "claims": ["hold"],
-      "captures": ["screens/pad-full-idle-light-en.png"],
+      "captures": ["screens/pad-film-slider-light-en.webm"],
       "motion": "what moves, in what order, and why"
     }
   ]
@@ -40,6 +40,6 @@ Read `product/facts.json`, `product/formats.json`, `product/style.md` and `captu
 
 - Scenes follow each other without a gap, from 0.
 - `claims` are keys of `claims` in `facts.json`. A claim with evidence needs a matching capture in the same scene. The format lists the claims that must appear.
-- `captures` are keys of `files` in the manifest. Use one language and one appearance (light or dark) in the whole film.
+- `captures` are keys of `files` in the manifest. For a pad that moves, name the clip, `pad-film-<gesture>-<look>-<language>.webm`; its first, middle and last pictures come with it. Open its `-press.png` to see what it shows, and read `seconds` in its `.json`: the scene must be at least that long. Do not mix clips with `pad-full-*` stills in one film. Use one language and one appearance (light or dark) in the whole film.
 - `copy` is the only text allowed on screen besides the name and text inside captures. Do not use numbers, exclamation marks, comparisons or praise.
 - For a still, use one scene from 0 to 1.

@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / "scripts"))
 PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360606060000000050001a5f645400000000049454e44ae426082")
 
 
@@ -258,6 +259,36 @@ class Films(Case):
         self.run_pipeline("story", run)
         self.write(f"runs/{run}/story-a.json", story("Hold the key."))
         self.assertIn("changed after approval", self.run_pipeline("stage", run, "a").stderr)
+
+
+class Reels(unittest.TestCase):
+    def test_gestures_and_finger_follow_the_app_recording(self):
+        from film import presses, track
+        frames = [{"finger": {"pixelX": 50, "pixelY": 100 - index}} if 6 <= index < 12 or 20 <= index < 24 else {} for index in range(30)]
+        self.assertEqual(presses(frames), [(6, 12), (20, 24)])
+        path = track({"fps": 60, "width": 100, "height": 200, "frames": frames}, (6, 12), 3)
+        self.assertEqual((path["press"], path["lift"]), (0.1, 0.3))
+        self.assertEqual(path["points"][0], {"t": 0.1, "xPercent": 50.0, "yPercent": 47.0})
+
+
+class Companions(Case):
+    def test_a_clip_brings_its_pictures_and_finger_path(self):
+        from verdicts import digest
+        screens, manifest = self.root / "captures/screens", self.root / "captures/manifest.json"
+        data = json.loads(manifest.read_text())
+        for index, end in enumerate((".webm", "-end.png", ".json")):
+            path = screens / f"pad-film-slider-light-en{end}"
+            path.write_bytes(PNG + bytes([90 + index]))
+            data["files"][f"screens/{path.name}"] = {"sha256": digest(path)}
+        manifest.write_text(json.dumps(data))
+        run = self.start()
+        changed = story()
+        changed["scenes"][1]["captures"] = ["screens/pad-film-slider-light-en.webm"]
+        self.write(f"runs/{run}/story-a.json", changed)
+        self.assertEqual(self.run_pipeline("story", run).returncode, 0)
+        printed = self.run_pipeline("stage", run, "a").stdout
+        for end in (".webm", "-end.png", ".json"):
+            self.assertIn(f"pad-film-slider-light-en{end}", printed)
 
 
 if __name__ == "__main__":

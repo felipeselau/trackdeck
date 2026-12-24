@@ -33,7 +33,7 @@ scripts/capture.sh /Applications/Trackdeck.app
 
 ## Gestos sem filmar a mão
 
-O dedo é uma marca redonda sobre a tela real do app, e a tecla é uma tecla desenhada. Nada de mão ou Mac gerado por IA.
+O próprio app grava o painel quadro a quadro e informa onde o dedo está. O filme usa essa gravação e põe uma marca redonda no ponto exato. A tecla é desenhada. Nada de mão ou Mac gerado por IA.
 
 ## Mudar as regras
 

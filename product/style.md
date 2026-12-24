@@ -5,7 +5,7 @@ The app's own `DESIGN.md` is the source ("A control desk on your trackpad", Liqu
 - Backdrop, light: sky #EAF7FA to #CFEBF0, with soft sheets #D3F1EC, #C4F0DD, #E6F6CF. Dark: #0B2B38 to #0C2027, with #134E54, #176B66, #3C7A5C. One appearance for the whole film.
 - Ink #10242B on light, #F2FAFB on dark. Icon teal #12A594 and amber #FFB21E belong to the icon only.
 - The accent colour comes from the capture. It means live, chosen or done. Never add another accent for decoration.
-- Glass exists only inside the captures. Do not imitate it with CSS blur.
+- The clips have flat glass on purpose. Glass exists only inside the captures. Do not imitate it with CSS blur.
 - System font only (SF Pro). Weights 400 and 600. At most two sizes in a scene.
 - Smallest text added by the film: 44 px in a video (1920 wide), 36 px in the cover (1280 wide). Judges see video frames reduced to 1280 wide, where 44 px measures 29 px. Labels inside a capture count as product, not as copy: the finger, the zone and the caption must tell the story if they are small.
 - The first line of copy is readable within 0.5 s.

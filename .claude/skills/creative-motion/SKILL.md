@@ -11,7 +11,7 @@ The gate checks files, not intentions. These rules are what it reads.
 ## Files
 
 - `index.html` starts from the staged template. Keep `#root` and its `data-` attributes.
-- Every image comes from `assets/`, unchanged. Crop with CSS, never by making a new file.
+- Every image and clip comes from `assets/`, unchanged. Crop with CSS, never by making a new file.
 - Text sits in the HTML, one approved line of copy in one element, letter for letter. No text from JavaScript or from CSS `content`. The only other texts allowed are `Trackdeck` and `⌘`.
 - Nothing loads from the network except the pinned GSAP script in the template.
 
@@ -24,19 +24,30 @@ The gate checks files, not intentions. These rules are what it reads.
 
 ## The pad
 
-`pad-full-*` captures are the on-screen pad on a ground (`plain`, `page` and others), not transparent. They show separate moments: `idle`, `slider`, `button`, `fired`, `stroke`, `matched`. Use one ground in the whole film, crop to the pad with rounded corners, or let the ground run into the film's background. Stack the moments a scene needs at the same place and size, and switch between them with a 0.1 s cross-fade at the moment of contact or lift. `settings-*` captures are whole windows and are sharper when the pad must be large.
+`pad-film-<gesture>-<look>-<language>.webm` is the real on-screen pad recorded frame by frame, with a transparent background and at half the real speed. The gestures are `slider`, `button` and `matched` (a drawn shape). Next to each clip, `stage` puts:
 
-Show a capture at up to 1.8 times its pixel size. Above that it looks soft.
+- `-start.png`, `-press.png` and `-end.png`: exact frames of that clip. Hold a scene on the start or end picture before and after the clip. Look at `-press.png` to see what reacts.
+- a `.json` with the length in `seconds` and the finger's path.
+
+```html
+<video id="slide" src="assets/pad-film-slider-light-en.webm" data-start="4.5" data-duration="4" muted playsinline></video>
+```
+
+Put the clip and its pictures in one wrapper at the same size, and scale or move only the wrapper. The wrapper is a direct child of `#root` and has no `data-start`: a video inside a timed scene shows the wrong frames, and the check refuses it. Time the video itself, and show or hide the wrapper with opacity on the timeline. Copy stays in timed scenes. Do not change the speed of a clip.
+
+`pad-full-*` are still pictures of single moments on a ground (`plain`, `page`, `night`, `photo`), with real glass over it. The clips show the glass as one flat colour. Do not mix the two kinds of pad in one film: use clips when the pad moves, and stills only in a piece without clips, such as the cover. `settings-*` captures are whole windows.
+
+Show a capture at up to its pixel size. Above that it looks soft.
 
 ## The finger
 
-A finger is a circle about 5 percent of the pad's width: soft white fill, 2 px ink outline at 40 percent. It lands with a 0.15 s scale from 1.4 to 1, and lifts by fading for 0.15 s.
+A finger is a circle about 5 percent of the pad's width: white fill at 85 percent, 3 px ink outline at 60 percent. It lands with a 0.15 s scale from 1.4 to 1, and lifts by fading for 0.15 s.
 
-Find the reacting zone in the capture itself and place the mark there. Coordinates are parts of the pad's face, from its top left: side sliders are the outer 12 percent of the width, the button row is the top 24 percent of the height, and the bottom slider is the lowest 16 percent. When the capture already draws the finger's position or stroke, put the mark exactly on it.
+For a clip, the finger comes from its `.json`. `press` and `lift` are seconds from the start of the clip, and `points` is the path, in percentages of the clip's picture. Inside the wrapper, make a carrier `div` that covers it completely (`position:absolute; inset:0`), and put the mark in the carrier's top left corner with a negative margin of half its size. Move the carrier with one `fromTo` per pair of points (`xPercent`, `yPercent`, `ease: "none"`, `immediateRender: false` after the first), and add the clip's `data-start` to every time. Animate opacity and scale on the mark itself. Never animate `left` or `top`: the check refuses it. The mark lands exactly at `press`, so start its landing 0.15 s earlier.
 
-The mark must stand out from the glass in a 390 px wide picture, and must not hide the symbol it presses: rest it on the lower part of a button.
+For a still, find the reacting zone in the picture and put the mark there. Coordinates are parts of the pad's face, from its top left: side sliders are the outer 12 percent of the width, the button row is the top 24 percent of the height, and the bottom slider is the lowest 16 percent.
 
-The pad reacts after the finger touches, never before. When the next gesture starts, the reading of the last one is gone.
+The mark must stand out from the glass in a 390 px wide picture. The pad reacts after the finger touches, never before. When the next gesture starts, the reading of the last one is gone.
 
 ## The key
 
