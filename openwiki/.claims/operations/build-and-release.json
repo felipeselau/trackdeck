@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5b5278f3b4b3704b83bf0c0034e8f0e9f646087675d5c406ca4783f20f55e85a",
+  "pageVersion": "sha256:af2f0fa38205bc98b25962b4b3a300b40e4b14b954c509341fbd095dd834938d",
   "claims": [
     {
       "id": "claim_1fdf6da94ac1475c890899ff78fad3d0",
@@ -148,21 +148,35 @@
     },
     {
       "id": "claim_1acd9a2a025d484fbba29d6c78362f2c",
-      "statement": "O fluxo Pictures é manual, monta o app, roda --snapshot e guarda as imagens por 7 dias.",
+      "statement": "O fluxo Pictures é manual, monta o app, roda --snapshot em uma tela grande e guarda as imagens por 7 dias.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/pictures.yml#L21-L31",
-          "version": "repo-lines-v1:sha256:18c928f043b451e7e90d437fbd1c75bb6dc8af42ddc5f840e0acc9c4a2e3ba27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTgxN2VmNTZmYmQ0YmI3OWQ4OGYzNjM1OTFkMzU3ZWQ0Mzk2ZGI5YTA0MTY3ODg2YzU2NWQ0MGM1NDg5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjRmNzU5YjA0ZTE5ZmIxNDU0NWY0ZTViZjk5MDUyOTBhNjNmYTk2NTdiOTQwMDllMDkwZTViMTVmOTc5ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/pictures.yml#L21-L44",
+          "version": "repo-lines-v1:sha256:dda6be4acc8628e17abf0bde5dd334f871997f991b94cd10ce8438573d6647d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTgxN2VmNTZmYmQ0YmI3OWQ4OGYzNjM1OTFkMzU3ZWQ0Mzk2ZGI5YTA0MTY3ODg2YzU2NWQ0MGM1NDg5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjRmNzU5YjA0ZTE5ZmIxNDU0NWY0ZTViZjk5MDUyOTBhNjNmYTk2NTdiOTQwMDllMDkwZTViMTVmOTc5ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/pictures.yml#L4-L4",
           "version": "repo-lines-v1:sha256:3f2fa73f070489d9724a029dfb502aa088507d08579bbbcc94ed935c1a053316:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZlZTI5MTJiZmVhYjM5NzQxYjhhY2EwYWFjYWFlMWQxY2Q2OTM4MDkxNDE1ZjJlNjA0Y2JmYjdiODkxMjFlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNiNjhkMDQyNzdiYzU3NTRlNTA0ZDc5M2UyNjBlMjcwODMyZDg4MTEyMWNmZDgwNzVkNmEzZTQ5YjVjMTk3YSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_01f553999f704a338a5d337f88ea4280",
+      "statement": "O fluxo Pages publica a pasta site quando main recebe mudanças em site/ ou no próprio fluxo.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pages.yml#L28-L31",
+          "version": "repo-lines-v1:sha256:1d08bb2bfc953e1b69e6277293d1f648375643fc03967dce973e53c12e4539df:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY0YTE3Yjc2NTE3NzcyZmQ3MTVlNjZjYTliMmJiMzlmZmJlZDUwYTdmNTQ3ZWVjMWM4MDE1MDk0ZGJjNDM4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUzYjc2YzZiNDNmYWJiZTdjMzIxZDVhODZhZGFmYTU3OWIwNmRkNjA2MGUyOTk4OGJlNmFiNzBjMDQ5NDM2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVmNGY3NTliMDRlMTlmYjE0NTQ1ZjRlNWJmOTkwNTI5MGE2M2ZhOTY1N2I5NDAwOWUwOTBlNWIxNWY5NzlmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA1M2YyN2NhZDBiZjk3MzQ1ODg4MjM3ZjFkMDY3MWM4ZmIzMWIyMTE3ZmUwYTEwNDliMzZkMmNkZGUwOTFjYyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/pages.yml#L5-L7",
+          "version": "repo-lines-v1:sha256:eab4021b1b57a18057358825e70ea6ce9dd87be7d81b1759352e751281beb4ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwZTJkZGFhNjYyMjlmMDA4YTI5ZDEyOGQzMGFkOWEyOTUyNTZmODU0YmFkZjMyNDA5YWQwNDcyNGI1MDU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU4OGFmOTE3YzNlZDhjMzRhZGQ5MzUyNjIxMTk5MGNhNTFkN2QwMWQzOTRmNzUxNGQwY2FiMTdkODhkYzQzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU0ZThjMDA4MTAzNTk2NGZhNzVjYWVhZDFiZjA1MTIxYzlhN2U3NmUxZjNmZWIyZmQ5MjBkNjI1OTJjMjZjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-24T16:20:24.141Z"
+    "at": "2026-12-24T17:13:04.883Z"
   }
 }

@@ -5,8 +5,10 @@ description: Scripts locais, identidade do app, imagens de teste e geração do 
 tags: [build, release, testing]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-24T16:20:24.141Z
+    at: 2026-12-24T17:13:04.883Z
 sources:
+  - id: openwiki-source-5f219f204b3e870beec929d9
+    resource: repo://.github/workflows/pages.yml
   - id: openwiki-source-d46b970f04b7499bf52020a6
     resource: repo://.github/workflows/pictures.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
@@ -23,7 +25,7 @@ sources:
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotDelegate.swift
   - id: openwiki-source-3549f7fef7fc94afa1c2527b
     resource: repo://Sources/Trackdeck/Snapshot/SnapshotOptions.swift
-generated: { by: "claude-code", at: "2026-12-24T16:20:24.141Z" }
+generated: { by: "claude-code", at: "2026-12-24T17:13:04.883Z" }
 ---
 
 # Compilar, testar e lançar
@@ -62,3 +64,7 @@ O modo `--film` grava a demonstração do painel a 60 quadros por segundo, em um
 ## Lançamento
 
 Uma tag `v*` precisa ter o mesmo número da versão em `Resources/Info.plist`. O GitHub testa, assina, monta o `.dmg` e cria um **rascunho** com os passos de `docs/INSTALL.md`; publicar é um passo manual. Iniciado à mão, sem tag, o fluxo só guarda o `.dmg` por 7 dias. O passo a passo está em `docs/RELEASING.md`.
+
+## Página
+
+A pasta `site/` é a página pública, sem etapa de compilação: português em `site/index.html`, inglês em `site/en/index.html`, com o mesmo `style.css` e o mesmo `pad.js`. Um texto alterado em um idioma precisa ser alterado no outro. Um envio para `main` que mexe em `site/` publica a página no GitHub Pages pelo fluxo **Pages**.
