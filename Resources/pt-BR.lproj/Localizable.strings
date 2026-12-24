@@ -352,3 +352,7 @@
 "Drag sensitivity" = "Sensibilidade do arraste";
 "Long drag" = "Arraste longo";
 "Short drag" = "Arraste curto";
+"Do you use a mouse?" = "Você usa mouse?";
+"Hold the wheel or a side button, drag in one of four directions, and let go. A plain click still works as usual." = "Segure a roda ou um botão lateral, arraste para um dos quatro lados e solte. O clique simples continua normal.";
+"Hold the wheel or a side button, drag in one of four directions, and let go. It starts working when you allow %@." = "Segure a roda ou um botão lateral, arraste para um dos quatro lados e solte. Começa a funcionar quando você permitir %@.";
+"While this is on, dragging with those buttons no longer reaches other apps. You can choose exceptions later, in Settings > Mouse." = "Com isto ligado, arrastar com esses botões deixa de funcionar nos outros apps. Você pode escolher exceções depois, em Ajustes > Mouse.";

@@ -29,9 +29,17 @@ struct OnboardingView: View {
             .frame(width: flow.step == .key ? 560 : 370, alignment: .leading)
             ZStack {
                 Backdrop()
-                if flow.step == .key {
+                switch flow.step {
+                case .key:
                     PadSketch(layout: model.configuration.base).frame(width: 220, height: 136)
-                } else {
+                case .mouse:
+                    MouseFace(mouse: mouse, live: session.live.source == .mouse ? session.live : nil)
+                        .aspectRatio(PadSurface.builtIn.ratio, contentMode: .fit)
+                        .padding(24)
+                        .opacity(mouse.isEnabled ? 1 : 0.45)
+                        .accessibilityElement()
+                        .accessibilityLabel(L("Mouse directions"))
+                default:
                     PadFace(
                         layout: model.configuration.base, live: session.live,
                         examples: flow.step == .practice ? [] : Exemplar.tourShapes
@@ -48,6 +56,7 @@ struct OnboardingView: View {
         .onDisappear { session.mirrorsInWindow = false }
     }
 
+    private var mouse: MouseGestures { model.configuration.mouse }
     private var isAllowed: Bool { session.status != .needsPermission }
 
     private var title: String {
@@ -56,6 +65,7 @@ struct OnboardingView: View {
         case .key: L("Which key will you hold?")
         case .permission: isAllowed ? L("{app} is allowed") : L("Let {app} see the key")
         case .practice: L("Try it now")
+        case .mouse: L("Do you use a mouse?")
         }
     }
 
@@ -73,6 +83,10 @@ struct OnboardingView: View {
             isAllowed
                 ? L("Hold %@ and slide one finger along the edge of the trackpad. Then let go.", model.preferences.activationKeys.title)
                 : L("Hold %@ and slide one finger along the edge of the trackpad. This is practice: nothing changes on your Mac until you allow %@.", model.preferences.activationKeys.title, PermissionName.current)
+        case .mouse:
+            isAllowed
+                ? L("Hold the wheel or a side button, drag in one of four directions, and let go. A plain click still works as usual.")
+                : L("Hold the wheel or a side button, drag in one of four directions, and let go. It starts working when you allow %@.", PermissionName.current)
         }
     }
 
@@ -87,6 +101,12 @@ struct OnboardingView: View {
                 .padding(.horizontal, 14)
                 .frame(height: 44)
                 .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        case .mouse:
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle(L("Use mouse gestures"), isOn: Binding { mouse.isEnabled } set: { isOn in model.editMouse { $0.isEnabled = isOn } })
+                Text(L("While this is on, dragging with those buttons no longer reaches other apps. You can choose exceptions later, in Settings > Mouse."))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -118,7 +138,7 @@ struct OnboardingView: View {
             if flow.step == .permission, !isAllowed {
                 Button(L("Later")) { flow.move(1) }
             } else {
-                Button(nextTitle) { flow.step == .practice ? finish() : flow.move(1) }
+                Button(nextTitle) { flow.isLast ? finish() : flow.move(1) }
                     .keyboardShortcut(.defaultAction)
                 }
         }
@@ -126,6 +146,6 @@ struct OnboardingView: View {
     }
 
     private var nextTitle: String {
-        flow.step == .practice ? L("Set Up My Pad") : L("Continue")
+        flow.isLast ? L("Set Up My Pad") : L("Continue")
     }
 }

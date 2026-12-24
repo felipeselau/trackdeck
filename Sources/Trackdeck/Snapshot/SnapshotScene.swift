@@ -109,6 +109,7 @@ struct SnapshotScene {
                 $0.session.status = .needsPermission
                 $0.slide(.left)
             },
+            step("first-run-5-mouse", .mouse) { _ in },
         ]
     }
 

@@ -352,3 +352,7 @@
 "Drag sensitivity" = "Drag sensitivity";
 "Long drag" = "Long drag";
 "Short drag" = "Short drag";
+"Do you use a mouse?" = "Do you use a mouse?";
+"Hold the wheel or a side button, drag in one of four directions, and let go. A plain click still works as usual." = "Hold the wheel or a side button, drag in one of four directions, and let go. A plain click still works as usual.";
+"Hold the wheel or a side button, drag in one of four directions, and let go. It starts working when you allow %@." = "Hold the wheel or a side button, drag in one of four directions, and let go. It starts working when you allow %@.";
+"While this is on, dragging with those buttons no longer reaches other apps. You can choose exceptions later, in Settings > Mouse." = "While this is on, dragging with those buttons no longer reaches other apps. You can choose exceptions later, in Settings > Mouse.";
