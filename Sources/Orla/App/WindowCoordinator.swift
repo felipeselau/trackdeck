@@ -57,7 +57,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.contentMinSize = minimum
         window.collectionBehavior.insert(.fullScreenNone)
-        window.standardWindowButton(.zoomButton)?.isEnabled = false
+        window.setAccessibilitySubrole(.dialog)
         window.delegate = self
         let hosting = NSHostingView(rootView: content.ignoresSafeArea())
         hosting.sizingOptions = []
