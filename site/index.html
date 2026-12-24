@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trackdeck: segure uma tecla e o trackpad vira um painel</title>
-  <meta name="description" content="App grátis para Mac. Segure uma tecla e use o trackpad como painel: brilho e volume nas bordas, botões no alto e desenhos no meio.">
+  <meta name="description" content="App grátis para Mac. Segure uma tecla e pause a música, troque de aba ou bloqueie a tela sem tirar a mão do trackpad.">
   <meta name="theme-color" content="#f0f6fe" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1b3c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://felipeselau.github.io/trackdeck/">
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://felipeselau.github.io/trackdeck/en/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trackdeck: segure uma tecla e o trackpad vira um painel">
-  <meta property="og:description" content="App grátis para Mac. Segure uma tecla e use o trackpad como painel: brilho e volume nas bordas, botões no alto e desenhos no meio.">
+  <meta property="og:description" content="App grátis para Mac. Segure uma tecla e pause a música, troque de aba ou bloqueie a tela sem tirar a mão do trackpad.">
   <meta property="og:url" content="https://felipeselau.github.io/trackdeck/">
   <meta property="og:image" content="https://felipeselau.github.io/trackdeck/img/share-pt-BR.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,9 +35,10 @@
       <div class="wrap pitch">
         <h1><span>Segure uma tecla.</span> <span>O trackpad vira um painel.</span></h1>
         <div>
-          <p>Brilho e volume nas bordas, botões no alto, desenhos no meio. Solte a tecla e ele volta a ser um trackpad.</p>
+          <p>Pause a música, troque de aba ou bloqueie a tela sem tirar a mão do trackpad.</p>
           <a class="act" href="https://github.com/felipeselau/trackdeck/releases/latest/download/Trackdeck.dmg">Baixar grátis</a>
-          <p class="fine">Para macOS 14 ou mais novo, em Macs com chip Apple.</p>
+          <p class="fine sent" role="status"></p>
+          <p class="fine">Para macOS 14 ou mais novo, em Macs com chip Apple. <span class="warn">O macOS bloqueia a primeira abertura. <a href="#install">Veja como liberar</a>.</span></p>
         </div>
       </div>
       <div class="wrap">
@@ -54,35 +55,42 @@
             <p class="unseen said" role="status"></p>
           </div>
         </div>
-        <p class="hint">Experimente aqui: segure ⌘ direita no teclado ou clique na tecla acima. No Mac, este guia aparece na tela enquanto seu dedo usa o trackpad.</p>
+        <p class="hint"><span class="keys-hint">Experimente aqui: segure ⌘ direita no teclado ou clique na tecla acima. No Mac, este guia aparece na tela enquanto seu dedo usa o trackpad.</span><span class="touch-hint">Experimente aqui: toque na tecla ⌘ acima. No Mac, este guia aparece na tela enquanto seu dedo usa o trackpad.</span></p>
       </div>
     </section>
 
-    <section class="wrap parts" id="how">
-      <div class="rail" aria-hidden="true"></div>
-      <div>
-        <h2>Cada parte do trackpad faz uma coisa</h2>
-        <div class="part">
-          <h3>Deslize nas bordas</h3>
-          <p>Esquerda, direita e, se quiser, a borda de baixo. Cada uma controla o que você escolher: volume, brilho, luz do teclado, rolagem, zoom, abas, apps, mesas, desfazer ou o avanço da música.</p>
-        </div>
-        <div class="part">
-          <h3>Toque no alto</h3>
-          <p>De 1 a 8 botões. A ação acontece quando você levanta o dedo: um atalho de teclado, um texto, um app, um link ou um Atalho do macOS.</p>
-          <div class="row" aria-hidden="true"></div>
-          <div class="count">
-            <button type="button" aria-label="Menos botões"></button>
-            <output></output>
-            <button type="button" aria-label="Mais botões"></button>
-          </div>
-        </div>
-        <div class="part">
-          <h3>Desenhe no meio</h3>
-          <p>Ensine um traço, como um círculo ou uma letra, e ligue uma ação a ele. Se o desenho não ficar claro, o Trackdeck avisa e não faz nada.</p>
-          <div class="drawn" aria-hidden="true"></div>
-        </div>
+    <section class="wrap tasks" id="how">
+      <div class="lead">
+        <h2>Deslize, toque ou desenhe</h2>
+        <p>São três jeitos de pedir algo ao Mac. Experimente e veja o resultado na tela.</p>
       </div>
-      <div class="rail" aria-hidden="true"></div>
+      <div class="watch">
+        <div class="screen" aria-hidden="true">
+          <div class="win browser"><div class="tabs"></div><div class="sheet"><b></b><i></i><i></i><i></i><i></i></div></div>
+          <div class="win letter"><small>Mensagem</small><p></p></div>
+          <div class="win mail"><small>Mail</small><i></i><i></i><i></i><i></i></div>
+          <div class="thumb"></div>
+          <div class="flash"></div>
+          <div class="locked"></div>
+        </div>
+        <p class="result" role="status"></p>
+      </div>
+      <div class="task">
+        <h3>Deslize na borda para trocar de aba</h3>
+        <p>As bordas também controlam volume, brilho, rolagem, zoom, apps, mesas do macOS e a posição da música.</p>
+        <div class="strip" role="slider" tabindex="0" aria-label="Alternar abas" aria-valuemin="1" aria-valuemax="4"></div>
+      </div>
+      <div class="task">
+        <h3>Toque no alto para disparar uma ação</h3>
+        <p>Cabem até 8 botões. Cada um digita um texto, aperta um atalho, abre um app ou um link, ou executa um Atalho do macOS.</p>
+        <div class="row"></div>
+      </div>
+      <div class="task">
+        <h3>Desenhe no meio para chamar o que quiser</h3>
+        <p>Você ensina o traço e escolhe a ação. Se o desenho não ficar claro, o Trackdeck avisa e não faz nada.</p>
+        <div class="paper"><span>Desenhe aqui com o mouse ou o dedo</span><svg class="ink" aria-hidden="true"><path/></svg></div>
+        <div class="strokes" role="group" aria-label="Ou escolha um traço"></div>
+      </div>
     </section>
 
     <section class="scene apps">
@@ -93,8 +101,8 @@
           <p>O painel muda junto com o app que você está usando. Estes são alguns dos modelos que já vêm prontos, e você troca o que quiser.</p>
         </div>
         <fieldset class="pick" aria-label="Escolha um app">
-          <label><input type="radio" name="app" value="safari" checked><span>Safari</span></label>
-          <label><input type="radio" name="app" value="music"><span>Música</span></label>
+          <label><input type="radio" name="app" value="music" checked><span>Música</span></label>
+          <label><input type="radio" name="app" value="safari"><span>Safari</span></label>
           <label><input type="radio" name="app" value="figma"><span>Figma</span></label>
           <label><input type="radio" name="app" value="vscode"><span>VS Code</span></label>
           <label><input type="radio" name="app" value="terminal"><span>Terminal</span></label>
@@ -102,25 +110,18 @@
         <div class="pad" data-held="true" aria-hidden="true">
           <div class="pieces"></div>
         </div>
-        <p id="app-status" class="unseen" role="status"></p>
-        <figure class="window">
+        <p class="note" role="status"></p>
+        <div class="choose">
+          <div>
+            <h2>Você escolhe o que cada parte faz</h2>
+            <p>Clique em uma parte do painel e escolha na lista. Dá para testar ali mesmo, exportar o layout e importar em outro Mac.</p>
+          </div>
           <picture>
-            <source type="image/avif" srcset="img/settings-dark-pt-BR.avif" media="(prefers-color-scheme: dark)">
-            <source srcset="img/settings-dark-pt-BR.png" media="(prefers-color-scheme: dark)">
-            <source type="image/avif" srcset="img/settings-light-pt-BR.avif">
-            <img src="img/settings-light-pt-BR.png" alt="Janela de ajustes do Trackdeck, com o painel no centro e a lista de ações à direita" width="1120" height="700" loading="lazy">
+            <source type="image/avif" srcset="img/choose-dark-pt-BR.avif" media="(prefers-color-scheme: dark)">
+            <source type="image/avif" srcset="img/choose-light-pt-BR.avif">
+            <img src="img/choose-light-pt-BR.png" alt="Ajustes do Trackdeck: um botão do painel selecionado e, ao lado, a lista de ações" width="576" height="1306" loading="lazy">
           </picture>
-          <figcaption>Nos ajustes, clique em uma parte do painel e escolha a ação. Dá para testar ali mesmo, exportar um layout e importar em outro Mac.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="wrap home">
-      <h2>Fica no seu Mac</h2>
-      <div>
-        <p>O Trackdeck não se conecta à internet e não pede conta.</p>
-        <p>A única permissão é Acessibilidade, que o macOS exige para o app perceber a tecla que você segura e executar as ações.</p>
-        <p>O código está <a href="https://github.com/felipeselau/trackdeck">aberto para leitura no GitHub</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -128,18 +129,24 @@
       <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="isky" x2="0" y2="1"><stop style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient><linearGradient id="ifar" x2="0" y2="1"><stop style="stop-color:var(--far-a)"/><stop offset="1" style="stop-color:var(--far-b)"/></linearGradient><linearGradient id="imid" x2="0" y2="1"><stop style="stop-color:var(--mid-a)"/><stop offset="1" style="stop-color:var(--mid-b)"/></linearGradient><linearGradient id="inear" x2="0" y2="1"><stop style="stop-color:var(--near-a)"/><stop offset="1" style="stop-color:var(--near-b)"/></linearGradient></defs><path fill="url(#isky)" d="M0 0H100V100H0Z"/><path fill="url(#ifar)" d="M0 40C40 40 56 0 100 0V100H0Z"/><path fill="url(#imid)" d="M0 68C40 68 56 20 100 20V100H0Z"/><path fill="url(#inear)" d="M0 92C40 92 56 52 100 52V100H0Z"/></svg>
       <div class="wrap cols">
         <div>
-          <h2>Instale em quatro passos</h2>
+          <h2 tabindex="-1">Instale em quatro passos</h2>
+          <p class="started" role="status" data-words="O download começou. Siga estes passos para abrir o app."></p>
           <a class="act" href="https://github.com/felipeselau/trackdeck/releases/latest/download/Trackdeck.dmg">Baixar grátis</a>
           <p class="fine">Para macOS 14 ou mais novo, em Macs com chip Apple. Testado no macOS 26.</p>
         </div>
         <div>
           <ol class="steps">
             <li><div><b>Arraste para Aplicativos</b>Abra o Trackdeck.dmg e arraste o app.</div></li>
-            <li><div><b>Abra o Trackdeck</b>O macOS mostra um aviso e não abre. Feche o aviso.</div></li>
+            <li><div><b>Abra o Trackdeck</b>O macOS mostra um aviso e o app não abre. Feche o aviso.</div></li>
             <li><div><b>Clique em Abrir Mesmo Assim</b>Fica em Ajustes do Sistema, na página Privacidade e Segurança.</div></li>
             <li><div><b>Permita a Acessibilidade</b>O Trackdeck mostra onde fica e percebe sozinho quando você permite.</div></li>
           </ol>
-          <p class="fine">O macOS bloqueia a primeira abertura, porque a Apple não verificou este app. Os passos 2 e 3 resolvem isso, uma única vez.</p>
+          <p class="fine">A Apple só verifica apps enviados por uma conta paga de desenvolvedor, e o Trackdeck ainda não usa uma. Você libera o app uma única vez.</p>
+        </div>
+        <div class="trust">
+          <h3>Fica no seu Mac</h3>
+          <p>O Trackdeck não se conecta à internet e não exige cadastro. A única permissão é Acessibilidade. O macOS exige essa permissão para o app perceber a tecla que você segura e executar as ações.</p>
+          <p>Feito por Luiz Felipe Scheffer Selau, com o código <a href="https://github.com/felipeselau/trackdeck">aberto para leitura no GitHub</a>.</p>
         </div>
       </div>
     </section>
@@ -150,7 +157,7 @@
     <a href="https://github.com/felipeselau/trackdeck/issues">Relatar um problema</a>
     <a href="https://github.com/felipeselau/trackdeck/blob/main/LICENSE">Licença</a>
   </footer>
-  <script type="application/json" id="text">{"drawHere": "Área de desenho", "oneButton": "1 botão", "buttons": "# botões", "names": {"brightness": "Brilho", "volume": "Volume", "previous": "Faixa anterior", "play": "Tocar ou pausar", "next": "Próxima faixa", "zoom": "Zoom", "scroll": "Rolagem", "tabs": "Alternar abas", "seek": "Avançar na música", "undo": "Desfazer e refazer", "back": "Voltar", "forward": "Avançar", "plus": "Nova aba", "reopen": "Reabrir aba", "arrows": "Seta para baixo ou para cima"}, "shapes": {"infinity": ["Infinito", "Mission Control"], "circle": ["Círculo", "Bloquear a tela"], "arrow": ["Seta", "Próxima aba"], "letter": ["Letra M", "Abrir o Mail"]}}</script>
+  <script type="application/json" id="text">{"unclear": ["Não reconheci", "Nada foi feito"], "send": "Enviar o link para o meu Mac", "copied": "Link copiado. Abra no seu Mac.", "shareTitle": "Trackdeck para Mac", "tabs": [["Agenda", "Dentista às 15h"], ["Receita", "Pão de queijo"], ["Mapa", "Rota até o parque"], ["Notícias", "O que mudou hoje"]], "reply": "Obrigado! Respondo ainda hoje.", "does": {"tab": "Aba: #", "reply": "O botão digitou a resposta", "shot": "Captura de tela feita", "lock": "Tela bloqueada", "mission": "Mission Control aberto", "mail": "Mail aberto"}, "buttons": {"reply": "Resposta pronta", "shot": "Capturar tela", "lock": "Bloquear tela"}, "notes": {"music": "⌘L vai até a música que está tocando. ⌥⌘U mostra o que vem a seguir.", "safari": "⇧⌘\\ mostra todas as abas. ⇧⌘R abre a página no modo Leitor.", "figma": "V move, F cria um frame, ⇧A liga o auto layout e ⇧1 enquadra tudo.", "vscode": "⌘P abre um arquivo, F12 vai até a definição e ⌘/ comenta a linha.", "terminal": "⌃C interrompe o comando, ⌃R busca no histórico e ⌘K limpa a tela."}, "drawHere": "Área de desenho", "names": {"brightness": "Brilho", "volume": "Volume", "previous": "Faixa anterior", "play": "Tocar ou pausar", "next": "Próxima faixa", "zoom": "Zoom", "scroll": "Rolagem", "tabs": "Alternar abas", "seek": "Posição da música", "undo": "Desfazer e refazer", "back": "Voltar", "forward": "Avançar", "plus": "Nova aba", "reopen": "Reabrir aba", "arrows": "Seta para baixo ou para cima"}, "shapes": {"infinity": ["Infinito", "Mission Control"], "circle": ["Círculo", "Bloquear a tela"], "arrow": ["Seta", "Próxima aba"], "letter": ["Letra M", "Abrir o Mail"]}}</script>
   <script type="module" src="pad.js"></script>
 </body>
 </html>
