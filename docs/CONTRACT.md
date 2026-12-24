@@ -65,10 +65,12 @@ public struct ActivationTracker: Sendable {                   // pure logic, no 
 public enum DragDirection { case up, down, left, right }
 public struct MouseGestures: Codable, Hashable, Sendable {    // one set for every app, kept in Configuration.mouse
     public var isEnabled: Bool; public var usesActivationKey: Bool
-    public var button: Int?                                   // CGEvent button number, 2 or higher; 5 is the MX Master thumb button
+    public var buttons: Set<Int>                              // CGEvent button numbers, 2 or higher; 2 is the wheel
     public var click: PadAction?                              // nil keeps the ordinary click of the button
     public subscript(direction: DragDirection) -> PadAction { get set }
+    public static let anyMouse: MouseGestures                 // the default
     public static let masterPreset: MouseGestures
+    public func adopting(_ preset: MouseGestures) -> MouseGestures
 }
 public struct DragEngine: Sendable {                          // pure logic; fires once per drag, again after a pause
     public mutating func move(right: Double, down: Double, at: TimeInterval) -> DragDirection?
@@ -125,8 +127,8 @@ public extension PadLayout { var sensitiveActions: [PadAction] { get } }  // key
     public var shouldSwallowClick: (() -> Bool)?
     public var activationKeys: Set<ActivationKey>             // F13 to F20 are swallowed only while listed here
     public var isPadOpen: (() -> Bool)?                       // clicks that pass while open lose the activation modifiers
-    public var gestureButton: Int?                            // swallowed only when onGestureButton accepts the press
-    public var onGestureButton: ((GestureButtonPhase) -> Bool)?   // pressed, released, cancelled
+    public var gestureButtons: Set<Int>                       // swallowed only when onGestureButton accepts the press
+    public var onGestureButton: ((GestureButtonPhase) -> Bool)?   // pressed(button), released, cancelled
     public var watchesMotion: Bool                            // the motion tap runs only while this or isPointerHeld is on
     public var onMouseMotion: ((Double, Double) -> Bool)?     // mouse only, never the trackpad; true swallows the movement
     public func click(_ button: Int)                          // gives back the ordinary click of the gesture button

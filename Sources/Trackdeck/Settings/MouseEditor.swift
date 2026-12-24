@@ -61,13 +61,21 @@ struct MouseEditor: View {
                 )
             }
             .disabled(!mouse.isEnabled)
-            Button(L("Use the MX Master 3S Preset")) { model.editMouse { $0 = .masterPreset } }
-                .disabled(mouse == .masterPreset)
+            HStack(spacing: 10) {
+                Text(L("Presets"))
+                preset(L("Any mouse"), .anyMouse)
+                preset("MX Master 3S", .masterPreset)
+            }
+            .disabled(!mouse.isEnabled)
         }
         .padding(16)
         .frame(maxWidth: 520, alignment: .leading)
         .background(.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.primary.opacity(0.1)) }
+    }
+
+    private func preset(_ title: String, _ preset: MouseGestures) -> some View {
+        Button(title) { model.editMouse { $0 = $0.adopting(preset) } }.disabled(mouse == mouse.adopting(preset))
     }
 
     private var panel: some View {

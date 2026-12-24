@@ -20,7 +20,7 @@ Hold a key and the trackpad becomes a control pad: sliders on the edges, buttons
 
 ## Capabilities
 
-Edge sliders, 1 to 8 buttons, taught one-stroke shapes, on-screen indicator, a layout per app, templates, haptic ticks, layout export and import. With a mouse: hold a mouse button or the key, drag in one of four directions, with an MX Master 3S preset.
+Edge sliders, 1 to 8 buttons, taught one-stroke shapes, on-screen indicator, a layout per app, templates, haptic ticks, layout export and import. With any mouse: hold the wheel, an extra button or the key, and drag in one of four directions.
 
 ## Constraints
 

@@ -95,7 +95,7 @@ extension PadSession {
         }
         if old.mouse != new.mouse {
             cancelPress()
-            shareGestureButton()
+            shareGestureButtons()
         }
         if old.preferences.isEnabled != new.preferences.isEnabled { refreshAccess() }
         refreshLayoutName()

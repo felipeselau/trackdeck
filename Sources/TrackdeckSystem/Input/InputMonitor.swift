@@ -1,7 +1,7 @@
 import AppKit
 import TrackdeckCore
 
-public enum GestureButtonPhase: Sendable { case pressed, released, cancelled }
+public enum GestureButtonPhase: Equatable, Sendable { case pressed(Int), released, cancelled }
 
 @MainActor
 public final class InputMonitor {
@@ -11,7 +11,7 @@ public final class InputMonitor {
     public var isPadOpen: (() -> Bool)?
     public var onGestureButton: ((GestureButtonPhase) -> Bool)?
     public var onMouseMotion: ((Double, Double) -> Bool)?
-    public var gestureButton: Int?
+    public var gestureButtons: Set<Int> = []
     public var watchesMotion = false {
         didSet {
             guard watchesMotion != oldValue else { return }
@@ -43,7 +43,12 @@ public final class InputMonitor {
     private var health: Timer?
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
 
-    public init() {
+    private let post: (CGEvent) -> Void
+
+    public convenience init() { self.init { $0.post(tap: .cgSessionEventTap) } }
+
+    init(post: @escaping (CGEvent) -> Void) {
+        self.post = post
         pointer = PointerHold()
         pointer.onExpire = { [weak self] in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.syncMotionTap() } }
@@ -127,14 +132,14 @@ public final class InputMonitor {
         pressed = []
     }
 
-    private func watch(_ type: CGEventType, _ event: CGEvent) -> Bool {
+    func watch(_ type: CGEventType, _ event: CGEvent) -> Bool {
         let button = event.getIntegerValueField(.mouseEventButtonNumber)
         switch type {
         case .flagsChanged:
             let keyCode = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
             publish(modifiers.update(flags: event.flags, keyCode: keyCode))
             return false
-        case .otherMouseDown where gestureButton.map(Int64.init) == button && onGestureButton?(.pressed) == true:
+        case .otherMouseDown where gestureButtons.contains(Int(button)) && onGestureButton?(.pressed(Int(button))) == true:
             heldGesture = button
             return clicks.shouldSwallow(.down, button: button) { true }
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
@@ -175,7 +180,7 @@ public final class InputMonitor {
             event?.setIntegerValueField(.mouseEventButtonNumber, value: Int64(button))
             event?.setIntegerValueField(.mouseEventClickState, value: 1)
             event?.setIntegerValueField(.eventSourceUserData, value: EventMark.trackdeck)
-            event?.post(tap: .cgSessionEventTap)
+            if let event { post(event) }
         }
     }
 
@@ -185,7 +190,7 @@ public final class InputMonitor {
         _ = onGestureButton?(.cancelled)
     }
 
-    private func move(_ event: CGEvent) -> Bool {
+    func move(_ event: CGEvent) -> Bool {
         let origin = MotionOrigin(watchingSince: watchingSince, isButtonHeld: heldGesture != nil)
         guard watchesMotion, origin.isMouse(
             subtype: event.getIntegerValueField(.mouseEventSubtype), lastTouch: PadActivity.shared.lastTouch,

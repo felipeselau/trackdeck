@@ -8,7 +8,7 @@ protocol KeyMonitor: AnyObject {
     var shouldSwallowClick: (() -> Bool)? { get set }
     var isPadOpen: (() -> Bool)? { get set }
     var activationKeys: Set<ActivationKey> { get set }
-    var gestureButton: Int? { get set }
+    var gestureButtons: Set<Int> { get set }
     var onGestureButton: ((GestureButtonPhase) -> Bool)? { get set }
     var onMouseMotion: ((Double, Double) -> Bool)? { get set }
     var watchesMotion: Bool { get set }

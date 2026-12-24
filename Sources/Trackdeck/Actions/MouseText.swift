@@ -32,7 +32,7 @@ extension MouseGestures {
         }
     }
 
-    static let usualButtons = [2, 3, 4, thumbButton]
+    static let usualButtons = [2, 3, 4, 5]
 
     @MainActor
     static func title(ofButton button: Int) -> String {
@@ -40,7 +40,7 @@ extension MouseGestures {
         case 2: L("Wheel button")
         case 3: L("Back button")
         case 4: L("Forward button")
-        case thumbButton: L("Thumb button")
+        case 5: L("Thumb button")
         default: L("Mouse button %d", button + 1)
         }
     }

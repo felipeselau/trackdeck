@@ -333,8 +333,6 @@
 "Thumb button" = "Botão do polegar";
 "Mouse button %d" = "Botão %d do mouse";
 "Change mouse" = "Alterar mouse";
-"Mouse button to hold" = "Botão do mouse para segurar";
-"None" = "Nenhum";
 "Find Button…" = "Encontrar Botão…";
 "Keep the pointer over this window and press the button. If nothing happens, another app is using that button." = "Deixe o ponteiro sobre esta janela e aperte o botão. Se nada acontecer, outro app está usando esse botão.";
 "Used in every app" = "Usado em todos os apps";
@@ -342,5 +340,7 @@
 "Mouse directions" = "Direções do mouse";
 "Use mouse gestures" = "Usar gestos com o mouse";
 "Also when I hold %@" = "Também quando eu segurar %@";
-"Use the MX Master 3S Preset" = "Usar o Padrão do MX Master 3S";
 "Keep the button's ordinary click" = "Manter o clique comum do botão";
+"Buttons to hold" = "Botões para segurar";
+"Presets" = "Predefinições";
+"Any mouse" = "Qualquer mouse";

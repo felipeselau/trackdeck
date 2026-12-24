@@ -6,7 +6,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct MouseSessionTests {
-    private func hold(_ bench: Bench) -> Bool { bench.keys.onGestureButton?(.pressed) ?? false }
+    private func hold(_ bench: Bench, _ button: Int = 2) -> Bool { bench.keys.onGestureButton?(.pressed(button)) ?? false }
     private func letGo(_ bench: Bench) { _ = bench.keys.onGestureButton?(.released) }
 
     @discardableResult
@@ -16,7 +16,7 @@ struct MouseSessionTests {
 
     @Test func holdingTheButtonAndDraggingRunsTheAction() {
         let bench = Bench()
-        #expect(bench.keys.gestureButton == MouseGestures.thumbButton)
+        #expect(bench.keys.gestureButtons == [2, 3, 4, 5])
         #expect(hold(bench))
         #expect(bench.keys.isPointerHeld && bench.keys.watchesMotion)
         #expect(drag(bench, 0, -10))
@@ -32,12 +32,13 @@ struct MouseSessionTests {
         #expect(hold(bench))
         letGo(bench)
         #expect(bench.performer.actions == [.system(.copy)])
-        bench.model.editMouse { $0.choose(button: 2) }
-        #expect(bench.keys.gestureButton == 2)
-        #expect(hold(bench))
-        letGo(bench)
+        bench.model.editMouse { $0.click = nil }
+        for button in [2, 3] {
+            #expect(hold(bench, button))
+            letGo(bench)
+        }
         #expect(bench.performer.actions.count == 1)
-        #expect(bench.keys.clicks == [2])
+        #expect(bench.keys.clicks == [2, 3])
     }
 
     @Test func aCancelledPressRunsNothingAndFreesThePointer() {
@@ -52,7 +53,7 @@ struct MouseSessionTests {
     @Test func aButtonThatNeverComesUpFreesThePointer() {
         let bench = Bench()
         #expect(hold(bench))
-        bench.session.press = ButtonPress(time: ProcessInfo.processInfo.systemUptime - ButtonPress.longest - 1)
+        bench.session.press = ButtonPress(button: 2, time: ProcessInfo.processInfo.systemUptime - ButtonPress.longest - 1)
         #expect(!drag(bench, 10, 0))
         #expect(!bench.keys.isPointerHeld)
         #expect(bench.performer.actions.isEmpty)
@@ -90,10 +91,10 @@ struct MouseSessionTests {
     @Test func turnedOffOrRecordingLeavesTheButtonAlone() {
         let bench = Bench()
         bench.session.isRecordingKeys = true
-        #expect(bench.keys.gestureButton == nil)
+        #expect(bench.keys.gestureButtons.isEmpty)
         bench.session.isRecordingKeys = false
         bench.model.editMouse { $0.isEnabled = false }
-        #expect(bench.keys.gestureButton == nil)
+        #expect(bench.keys.gestureButtons.isEmpty)
         #expect(!hold(bench))
     }
 

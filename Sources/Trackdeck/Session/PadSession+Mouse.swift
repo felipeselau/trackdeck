@@ -7,6 +7,7 @@ struct ButtonPress {
     static let longestClick: TimeInterval = 0.5
     static let guideDelay = Duration.milliseconds(250)
 
+    let button: Int
     let time: TimeInterval
     var guide: Task<Void, Never>?
     var isGuideShown = false
@@ -19,9 +20,9 @@ extension MouseGestures {
 extension PadSession {
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
-    func shareGestureButton() {
+    func shareGestureButtons() {
         let mouse = model.configuration.mouse
-        monitor?.gestureButton = mouse.isEnabled && !isRecordingKeys ? mouse.button : nil
+        monitor?.gestureButtons = mouse.isEnabled && !isRecordingKeys ? mouse.buttons : []
     }
 
     func watchMouse() {
@@ -54,7 +55,7 @@ extension PadSession {
 
     func gestureButton(_ phase: GestureButtonPhase) -> Bool {
         switch phase {
-        case .pressed: return beginPress()
+        case .pressed(let button): return beginPress(button)
         case .released: endPress()
         case .cancelled: cancelPress()
         }
@@ -93,14 +94,14 @@ extension PadSession {
         if press.isGuideShown { indicator?.hide(afterOutcome: hadOutcome) }
     }
 
-    private func beginPress() -> Bool {
+    private func beginPress(_ button: Int) -> Bool {
         guard isMonitoring, !live.isActive, !isRecordingKeys, model.configuration.mouse.isEnabled else { return false }
         cancelPress()
         live.clean()
         live.source = .mouse
         live.mouse = model.configuration.mouse
         drag = DragEngine()
-        press = ButtonPress(time: now)
+        press = ButtonPress(button: button, time: now)
         monitor?.watchesMotion = true
         monitor?.isPointerHeld = true
         press?.guide = Task { [weak self] in
@@ -123,8 +124,8 @@ extension PadSession {
         guard isClick else { return }
         if let action = live.mouse.click {
             activePerformer.run(action)
-        } else if let button = live.mouse.button {
-            monitor?.click(button)
+        } else {
+            monitor?.click(press.button)
         }
     }
 

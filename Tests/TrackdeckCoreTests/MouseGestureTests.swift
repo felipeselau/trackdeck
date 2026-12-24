@@ -39,38 +39,43 @@ import Testing
 }
 
 @Suite struct MouseGesturesTests {
-    @Test func thePresetNavigatesTheMac() {
-        let preset = MouseGestures.masterPreset
-        #expect(DragDirection.allCases.map { preset[$0] } == [
-            .system(.missionControl), .system(.appWindows), .system(.desktopLeft), .system(.desktopRight),
-        ])
+    @Test func everyPresetNavigatesTheMac() {
+        for preset in [MouseGestures.anyMouse, .masterPreset] {
+            #expect(DragDirection.allCases.map { preset[$0] } == [
+                .system(.missionControl), .system(.appWindows), .system(.desktopLeft), .system(.desktopRight),
+            ])
+        }
     }
 
-    @Test func anotherButtonKeepsItsOrdinaryClick() {
+    @Test func anyMouseWorksWithItsWheelAndKeepsItsClicks() {
+        #expect(MouseGestures.anyMouse.buttons.contains(2))
+        #expect(MouseGestures.anyMouse.click == nil)
+    }
+
+    @Test func aPresetKeepsHowTheGestureIsStarted() {
         var mouse = MouseGestures()
-        mouse.choose(button: 2)
-        #expect(mouse.button == 2 && mouse.click == nil)
-        mouse.click = .system(.copy)
-        mouse.choose(button: 2)
-        #expect(mouse.click == .system(.copy))
+        mouse.usesActivationKey = false
+        mouse[.up] = .none
+        let next = mouse.adopting(.masterPreset)
+        #expect(!next.usesActivationKey && next.buttons == [5] && next[.up] == .system(.missionControl))
     }
 
     @Test func choicesSurviveSaving() throws {
-        var mouse = MouseGestures()
-        mouse.choose(button: nil)
+        var mouse = MouseGestures.masterPreset
+        mouse.buttons = []
         mouse[.left] = .typeText("x")
         #expect(try JSONDecoder().decode(MouseGestures.self, from: JSONEncoder().encode(mouse)) == mouse)
     }
 
-    @Test func aButtonThatCannotBeUsedIsDropped() throws {
-        let decoded = try JSONDecoder().decode(MouseGestures.self, from: Data(#"{"button": 0}"#.utf8))
-        #expect(decoded.button == nil)
+    @Test func buttonsThatCannotBeUsedAreDropped() throws {
+        let decoded = try JSONDecoder().decode(MouseGestures.self, from: Data(#"{"buttons": [0, 1, 2, 99]}"#.utf8))
+        #expect(decoded.buttons == [2])
     }
 
     @Test func settingsFromBeforeTheMouseStillLoad() throws {
         var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(Configuration.starter)) as? [String: Any])
         json["mouse"] = nil
         let old = try JSONDecoder().decode(Configuration.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(old.mouse == .masterPreset)
+        #expect(old.mouse == .anyMouse)
     }
 }

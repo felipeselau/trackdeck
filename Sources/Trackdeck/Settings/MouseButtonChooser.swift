@@ -11,18 +11,19 @@ struct MouseButtonChooser: View {
     private var mouse: MouseGestures { model.configuration.mouse }
 
     private var buttons: [Int] {
-        MouseGestures.usualButtons + [mouse.button].compactMap { $0 }.filter { !MouseGestures.usualButtons.contains($0) }
+        MouseGestures.usualButtons + mouse.buttons.subtracting(MouseGestures.usualButtons).sorted()
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                Picker(L("Mouse button to hold"), selection: Binding { mouse.button } set: { choose($0) }) {
-                    ForEach(buttons, id: \.self) { Text(MouseGestures.title(ofButton: $0)).tag(Int?.some($0)) }
-                    Divider()
-                    Text(L("None")).tag(Int?.none)
+            Text(L("Buttons to hold"))
+            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], spacing: 6) {
+                ForEach(buttons, id: \.self) { button in
+                    Toggle(MouseGestures.title(ofButton: button), isOn: Binding { mouse.buttons.contains(button) } set: { set(button, $0) })
                 }
-                .disabled(isRecording)
+            }
+            .disabled(isRecording)
+            HStack(spacing: 10) {
                 Button(isRecording ? L("Cancel") : L("Find Button…")) { isRecording ? stop() : record() }.fixedSize()
             }
             if isRecording {
@@ -34,14 +35,16 @@ struct MouseButtonChooser: View {
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in stop() }
     }
 
-    private func choose(_ button: Int?) { model.editMouse { $0.choose(button: button) } }
+    private func set(_ button: Int, _ isOn: Bool) {
+        model.editMouse { if isOn { $0.buttons.insert(button) } else { $0.buttons.remove(button) } }
+    }
 
     private func record() {
         isRecording = true
         session.isRecordingKeys = true
         monitor = NSEvent.addLocalMonitorForEvents(matching: .otherMouseDown) { event in
-            guard MouseGestures.buttons.contains(event.buttonNumber) else { return event }
-            choose(event.buttonNumber)
+            guard MouseGestures.usableButtons.contains(event.buttonNumber) else { return event }
+            set(event.buttonNumber, true)
             stop()
             return nil
         }

@@ -333,8 +333,6 @@
 "Thumb button" = "Thumb button";
 "Mouse button %d" = "Mouse button %d";
 "Change mouse" = "Change mouse";
-"Mouse button to hold" = "Mouse button to hold";
-"None" = "None";
 "Find Button…" = "Find Button…";
 "Keep the pointer over this window and press the button. If nothing happens, another app is using that button." = "Keep the pointer over this window and press the button. If nothing happens, another app is using that button.";
 "Used in every app" = "Used in every app";
@@ -342,5 +340,7 @@
 "Mouse directions" = "Mouse directions";
 "Use mouse gestures" = "Use mouse gestures";
 "Also when I hold %@" = "Also when I hold %@";
-"Use the MX Master 3S Preset" = "Use the MX Master 3S Preset";
 "Keep the button's ordinary click" = "Keep the button's ordinary click";
+"Buttons to hold" = "Buttons to hold";
+"Presets" = "Presets";
+"Any mouse" = "Any mouse";

@@ -138,7 +138,7 @@ final class PadSession {
         let keys = isRecordingKeys ? [] : model.preferences.activationKeys
         monitor?.activationKeys = keys
         localKeys.activationKeys = keys
-        shareGestureButton()
+        shareGestureButtons()
     }
 
     func prepareEngine() {

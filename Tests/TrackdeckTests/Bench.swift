@@ -19,7 +19,7 @@ final class StubKeys: KeyMonitor {
     var isPadOpen: (() -> Bool)?
     var activationKeys: Set<ActivationKey> = []
     var isPointerHeld = false
-    var gestureButton: Int?
+    var gestureButtons: Set<Int> = []
     var onGestureButton: ((GestureButtonPhase) -> Bool)?
     var onMouseMotion: ((Double, Double) -> Bool)?
     var watchesMotion = false
