@@ -125,6 +125,6 @@ Sliders and buttons are capsules. The canvas corner is half a slider's width, so
 - **Do** judge glass only in captures of windows on screen (`--snapshot`). A cached view does not contain it.
 - **Do** keep values that change with every touch inside the smallest view that shows them. Reading them higher up redraws all the glass.
 - **Do** skip glass when there is no room for it. A glass shape without size crashes SwiftUI on macOS 26.
-- **Don't** animate glass frames from SwiftUI in the on-screen pad: it doubled the processor use.
+- **Don't** animate glass frames from SwiftUI in the on-screen pad: it raised the processor use by about half.
 - **Don't** put glass on lists, forms, banners or key caps.
 - **Don't** use a dark panel with a neon or red accent, a purple gradient, or a looped line as a logo. Those belong to the reference product.
