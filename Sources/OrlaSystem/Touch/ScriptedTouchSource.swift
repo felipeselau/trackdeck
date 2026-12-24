@@ -4,6 +4,7 @@ import OrlaCore
 @MainActor
 public final class ScriptedTouchSource: TouchSource {
     public var onFrame: ((TouchFrame, PadSurface) -> Void)?
+    public var onInterrupted: (() -> Void)?
     private let frames: [TouchFrame]
     private let loops: Bool
     private var playback: Task<Void, Never>?

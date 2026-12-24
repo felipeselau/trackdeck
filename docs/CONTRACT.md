@@ -91,6 +91,7 @@ public extension PadLayout { var sensitiveActions: [PadAction] { get } }  // key
 ```swift
 @MainActor public protocol TouchSource: AnyObject {
     var onFrame: ((TouchFrame, PadSurface) -> Void)? { get set }   // called on the main actor
+    var onInterrupted: (() -> Void)? { get set }               // main actor; sleep or device change cut a touch short: call engine.cancel(), it is not a lift
     func start() throws
     func stop()
 }

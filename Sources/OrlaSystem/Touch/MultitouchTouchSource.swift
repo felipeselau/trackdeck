@@ -9,6 +9,7 @@ public enum TouchSourceError: Error {
 @MainActor
 public final class MultitouchTouchSource: TouchSource {
     public var onFrame: ((TouchFrame, PadSurface) -> Void)?
+    public var onInterrupted: (() -> Void)?
 
     private struct Attached {
         let trackpad: Trackpad
