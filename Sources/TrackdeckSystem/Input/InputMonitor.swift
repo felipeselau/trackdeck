@@ -1,12 +1,24 @@
 import AppKit
 import TrackdeckCore
 
+public enum GestureButtonPhase: Sendable { case pressed, released, cancelled }
+
 @MainActor
 public final class InputMonitor {
     public var onModifiersChanged: ((Set<ActivationKey>) -> Void)?
     public var onOrdinaryKey: (() -> Void)?
     public var shouldSwallowClick: (() -> Bool)?
     public var isPadOpen: (() -> Bool)?
+    public var onGestureButton: ((GestureButtonPhase) -> Bool)?
+    public var onMouseMotion: ((Double, Double) -> Bool)?
+    public var gestureButton: Int?
+    public var watchesMotion = false {
+        didSet {
+            guard watchesMotion != oldValue else { return }
+            watchingSince = ProcessInfo.processInfo.systemUptime
+            syncMotionTap()
+        }
+    }
     public var activationKeys: Set<ActivationKey> = [] {
         didSet {
             let kept = pressed.intersection(activationKeys)
@@ -26,6 +38,8 @@ public final class InputMonitor {
     private var modifiers = ModifierDecoder()
     private var pressed: Set<ActivationKey> = []
     private var clicks = ClickPairing()
+    private var heldGesture: Int64?
+    private var watchingSince = -TimeInterval.infinity
     private var health: Timer?
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
 
@@ -93,11 +107,12 @@ public final class InputMonitor {
         EventTap(
             [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged],
             at: location, onInterrupted: interrupted
-        ) { [weak self] _, event in self?.holdStill(event) ?? false }
+        ) { [weak self] _, event in self?.move(event) ?? false }
     }
 
     public func stop() {
         pointer.release()
+        cancelGesture()
         health?.invalidate()
         health = nil
         for tap in [watchTap, keyTap, motionTap] {
@@ -119,9 +134,16 @@ public final class InputMonitor {
             let keyCode = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
             publish(modifiers.update(flags: event.flags, keyCode: keyCode))
             return false
+        case .otherMouseDown where gestureButton.map(Int64.init) == button && onGestureButton?(.pressed) == true:
+            heldGesture = button
+            return clicks.shouldSwallow(.down, button: button) { true }
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
             return clicks.shouldSwallow(.down, button: button) { shouldSwallowClick?() ?? false } || clean(event)
         case .leftMouseUp, .rightMouseUp, .otherMouseUp:
+            if heldGesture == button {
+                heldGesture = nil
+                _ = onGestureButton?(.released)
+            }
             return clicks.shouldSwallow(.up, button: button) { false } || clean(event)
         default:
             return false
@@ -146,6 +168,36 @@ public final class InputMonitor {
         return false
     }
 
+    public func click(_ button: Int) {
+        guard let location = CGEvent(source: nil)?.location, let number = CGMouseButton(rawValue: UInt32(button)) else { return }
+        for type in [CGEventType.otherMouseDown, .otherMouseUp] {
+            let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: location, mouseButton: number)
+            event?.setIntegerValueField(.mouseEventButtonNumber, value: Int64(button))
+            event?.setIntegerValueField(.mouseEventClickState, value: 1)
+            event?.setIntegerValueField(.eventSourceUserData, value: EventMark.trackdeck)
+            event?.post(tap: .cgSessionEventTap)
+        }
+    }
+
+    private func cancelGesture() {
+        guard heldGesture != nil else { return }
+        heldGesture = nil
+        _ = onGestureButton?(.cancelled)
+    }
+
+    private func move(_ event: CGEvent) -> Bool {
+        let origin = MotionOrigin(watchingSince: watchingSince, isButtonHeld: heldGesture != nil)
+        guard watchesMotion, origin.isMouse(
+            subtype: event.getIntegerValueField(.mouseEventSubtype), lastTouch: PadActivity.shared.lastTouch,
+            now: ProcessInfo.processInfo.systemUptime
+        ) else { return holdStill(event) }
+        let dx = event.getDoubleValueField(.mouseEventDeltaX)
+        let dy = event.getDoubleValueField(.mouseEventDeltaY)
+        guard onMouseMotion?(dx, dy) == true else { return holdStill(event) }
+        pointer.correct(event.location)
+        return true
+    }
+
     private func holdStill(_ event: CGEvent) -> Bool {
         guard pointer.isHeld else {
             syncMotionTap()
@@ -168,17 +220,19 @@ public final class InputMonitor {
     }
 
     private func syncMotionTap() {
-        motionTap?.isEnabled = pointer.isHeld
+        motionTap?.isEnabled = pointer.isHeld || watchesMotion
     }
 
     private func tapInterrupted() {
         pointer.release()
+        cancelGesture()
         syncMotionTap()
         checkHealth()
     }
 
     private func standDown() {
         pointer.release()
+        cancelGesture()
         syncMotionTap()
         let hadKeys = !pressed.isEmpty
         pressed = []

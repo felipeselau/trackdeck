@@ -47,6 +47,7 @@ public struct Configuration: Codable, Hashable, Sendable {
     public var preferences = Preferences()
     public var base: PadLayout
     public var appLayouts: [PadLayout]
+    public var mouse = MouseGestures()
 
     public init(base: PadLayout, appLayouts: [PadLayout] = []) {
         self.base = base; self.appLayouts = appLayouts
@@ -58,6 +59,7 @@ public struct Configuration: Codable, Hashable, Sendable {
         preferences = try values.decodeIfPresent(Preferences.self, forKey: .preferences) ?? Preferences()
         base = try values.decode(PadLayout.self, forKey: .base)
         appLayouts = try values.decodeIfPresent([PadLayout].self, forKey: .appLayouts) ?? []
+        mouse = try values.decodeIfPresent(MouseGestures.self, forKey: .mouse) ?? mouse
     }
 
     public func layout(forBundleID bundleID: String?) -> PadLayout {

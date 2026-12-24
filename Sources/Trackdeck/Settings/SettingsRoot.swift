@@ -35,6 +35,8 @@ struct SettingsRoot: View {
                 .columnHeight()
                 .navigationTitle(L("General"))
                 .navigationSubtitle("")
+        case .mouse:
+            MouseEditor(session: session, model: model, navigation: navigation)
         case .layout(let id):
             if let layout = model.layout(id) {
                 LayoutEditor(layout: layout, session: session, model: model, navigation: navigation)

@@ -21,7 +21,10 @@ final class PadSession {
     @ObservationIgnored private var focusObservers: [NSObjectProtocol] = []
     @ObservationIgnored var isRecordingKeys = false {
         didSet {
-            if isRecordingKeys { end() }
+            if isRecordingKeys {
+                end()
+                cancelPress()
+            }
             shareActivationKeys()
         }
     }
@@ -41,6 +44,8 @@ final class PadSession {
     @ObservationIgnored var permissionTimer: Timer?
     @ObservationIgnored var hasTouchProblem = false
     @ObservationIgnored var needsLift = false
+    @ObservationIgnored var drag: DragEngine?
+    @ObservationIgnored var press: ButtonPress?
 
     init(
         model: SettingsModel, performer: PadPerformer, touch: TouchSource, monitor: KeyMonitor?,
@@ -71,6 +76,7 @@ final class PadSession {
 
     func shutDown() {
         permissionTimer?.invalidate()
+        cancelPress()
         end()
         model.commitPendingEdit()
         monitor?.stop()
@@ -80,6 +86,7 @@ final class PadSession {
 
     func begin() {
         guard !live.isActive else { return }
+        cancelPress()
         live.clean()
         isCapturing = onStrokeCaptured != nil && isSettingsKey()
         live.layout = layoutForNow()
@@ -87,7 +94,7 @@ final class PadSession {
         prepareEngine()
         needsLift = true
         live.isActive = true
-        if !(mirrorsInWindow && isWindowFront()) { indicator?.show(live, preferences: model.preferences) }
+        if live.source == .mouse || !(mirrorsInWindow && isWindowFront()) { indicator?.show(live, preferences: model.preferences) }
         readLevels()
         do {
             try touch.start()
@@ -95,6 +102,7 @@ final class PadSession {
         } catch {
             hasTouchProblem = true
         }
+        watchMouse()
         if monitor != nil { setStatus(isGranted: isAccessGranted()) }
     }
 
@@ -104,6 +112,7 @@ final class PadSession {
         let hadOutcome = live.outcome != nil
         _ = engine.cancel()
         monitor?.isPointerHeld = false
+        stopWatchingMouse()
         live.isActive = false
         live.zone = nil
         isCapturing = false
@@ -129,6 +138,7 @@ final class PadSession {
         let keys = isRecordingKeys ? [] : model.preferences.activationKeys
         monitor?.activationKeys = keys
         localKeys.activationKeys = keys
+        shareGestureButton()
     }
 
     func prepareEngine() {

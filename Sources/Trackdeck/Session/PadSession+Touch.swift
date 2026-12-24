@@ -3,6 +3,7 @@ import TrackdeckCore
 extension PadSession {
     func receive(_ frame: TouchFrame, surface: PadSurface) {
         guard live.isActive else { return }
+        if live.source == .mouse, !frame.touches.isEmpty { use(.trackpad) }
         if surface != live.surface {
             live.surface = surface
             prepareEngine()

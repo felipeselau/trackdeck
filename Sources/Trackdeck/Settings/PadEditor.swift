@@ -46,7 +46,7 @@ struct PadEditor: View {
 
     private var shownLive: PadLive? {
         if session.live.isActive || session.live.outcome != nil {
-            return session.live.layout.id == layout.id ? session.live : nil
+            return session.live.layout.id == layout.id && session.live.source == .trackpad ? session.live : nil
         }
         return preview
     }

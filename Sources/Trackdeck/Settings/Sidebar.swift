@@ -11,6 +11,7 @@ struct Sidebar: View {
                 ForEach([model.configuration.base] + model.configuration.appLayouts) { row($0) }
             }
             Section(AppIdentity.name) {
+                Label { Text(L("Mouse")) } icon: { Image(systemName: "computermouse") }.tag(SettingsNavigation.Place.mouse)
                 Label { Text(L("General")) } icon: { Image(systemName: "gearshape") }.tag(SettingsNavigation.Place.general)
             }
         }
@@ -31,9 +32,9 @@ struct Sidebar: View {
         Binding { navigation.place } set: { next in
             switch next {
             case .layout(let id): navigation.open(id)
-            case .general:
+            case .general, .mouse:
                 navigation.draft = nil
-                navigation.place = .general
+                navigation.place = next ?? .general
             case nil: break
             }
         }

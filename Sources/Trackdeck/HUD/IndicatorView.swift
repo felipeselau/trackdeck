@@ -16,6 +16,8 @@ struct IndicatorView: View {
         Group {
             if style == .minimal {
                 IndicatorLine(live: live)
+            } else if live.source == .mouse {
+                MouseFace(mouse: live.mouse, live: live, detail: .symbols)
             } else {
                 PadFace(layout: live.layout, live: live, detail: .symbols)
             }
@@ -43,7 +45,10 @@ private struct IndicatorVoice: View {
 struct IndicatorLine: View {
     let live: PadLive
 
-    private var isFired: Bool { live.firedButton != nil }
+    private var isFired: Bool {
+        if case .dragged = live.outcome { return true }
+        return live.firedButton != nil
+    }
 
     var body: some View {
         HStack(spacing: 12) {

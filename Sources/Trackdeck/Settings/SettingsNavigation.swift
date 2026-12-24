@@ -5,7 +5,7 @@ import TrackdeckCore
 @MainActor
 @Observable
 final class SettingsNavigation {
-    enum Place: Hashable { case layout(UUID), general }
+    enum Place: Hashable { case layout(UUID), mouse, general }
 
     enum Sheet: Identifiable {
         case addLayout(source: PadLayout?)
@@ -21,6 +21,7 @@ final class SettingsNavigation {
 
     var place: Place
     var zone: PadZone? = .button(0) { didSet { showsInspector = true } }
+    var mouseSpot = MouseSpot.drag(.up) { didSet { showsInspector = true } }
     var draft: ShapeDraft?
     var sheet: Sheet?
     var problem: String?

@@ -19,6 +19,12 @@ final class StubKeys: KeyMonitor {
     var isPadOpen: (() -> Bool)?
     var activationKeys: Set<ActivationKey> = []
     var isPointerHeld = false
+    var gestureButton: Int?
+    var onGestureButton: ((GestureButtonPhase) -> Bool)?
+    var onMouseMotion: ((Double, Double) -> Bool)?
+    var watchesMotion = false
+    private(set) var clicks: [Int] = []
+    func click(_ button: Int) { clicks.append(button) }
     var canStart = true
     func start() -> Bool { canStart }
     func stop() { isPointerHeld = false }

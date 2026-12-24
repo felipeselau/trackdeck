@@ -43,7 +43,7 @@ extension PadSession {
         } else if !isMonitoring {
             next = .inputUnavailable
         } else {
-            next = hasTouchProblem ? .noTrackpad : .ready
+            next = hasTouchProblem && !model.configuration.mouse.opensWithKey ? .noTrackpad : .ready
         }
         if status != next { status = next }
     }
@@ -55,6 +55,8 @@ extension PadSession {
         monitor?.onOrdinaryKey = { [weak self] in self?.ordinaryKey() }
         monitor?.shouldSwallowClick = { [weak self] in self?.swallowsClick ?? false }
         monitor?.isPadOpen = { [weak self] in self?.live.isActive ?? false }
+        monitor?.onGestureButton = { [weak self] in self?.gestureButton($0) ?? false }
+        monitor?.onMouseMotion = { [weak self] in self?.mouseMoved(right: $0, down: $1) ?? false }
         shareActivationKeys()
         localKeys.onModifiersChanged = { [weak self] in self?.modifiersChanged($0) }
         localKeys.onOrdinaryKey = { [weak self] in self?.ordinaryKey() }
@@ -90,6 +92,10 @@ extension PadSession {
             end()
             tracker = ActivationTracker(keys: new.preferences.activationKeys)
             shareActivationKeys()
+        }
+        if old.mouse != new.mouse {
+            cancelPress()
+            shareGestureButton()
         }
         if old.preferences.isEnabled != new.preferences.isEnabled { refreshAccess() }
         refreshLayoutName()
