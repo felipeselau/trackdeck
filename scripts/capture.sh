@@ -13,6 +13,7 @@ trap 'rm -rf "$fresh" "$reels"' EXIT
 "$binary" --snapshot "$fresh" >/dev/null
 "$binary" --snapshot "$fresh" -snapshotOnly pad- -snapshotScale 6 >/dev/null
 "$binary" --film "$reels" -snapshotScale 4 >/dev/null
+python3 scripts/blank.py "$fresh" "$reels"
 python3 scripts/film.py "$reels" "$fresh"
 chmod 755 "$fresh"
 mkdir -p captures

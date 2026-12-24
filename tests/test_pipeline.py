@@ -1,5 +1,6 @@
 import json
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -269,6 +270,39 @@ class Reels(unittest.TestCase):
         path = track({"fps": 60, "width": 100, "height": 200, "frames": frames}, (6, 12), 3)
         self.assertEqual((path["press"], path["lift"]), (0.1, 0.3))
         self.assertEqual(path["points"][0], {"t": 0.1, "xPercent": 50.0, "yPercent": 47.0})
+
+
+class Blank(unittest.TestCase):
+    def picture(self, path, color):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color={color}:s=8x8,format=rgba", "-frames:v", "1", str(path)], check=True)
+
+    def test_only_transparent_or_damaged_pictures_are_blank(self):
+        from blank import blanks
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            self.picture(root / "good.png", "white@0.2")
+            self.picture(root / "film/0001.png", "white@0")
+            (root / "torn.png").write_bytes(b"x")
+            self.assertEqual({path.name for path in blanks(root)}, {"0001.png", "torn.png"})
+
+    def test_a_blank_export_keeps_the_old_captures(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            shutil.copytree(HERE / "scripts", root / "scripts")
+            self.picture(root / "blank.png", "black@0")
+            old = root / "captures/screens/old.png"
+            self.picture(old, "white")
+            contents = root / "Fake.app/Contents"
+            (contents / "MacOS").mkdir(parents=True)
+            (contents / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Fake"}))
+            binary = contents / "MacOS/Fake"
+            binary.write_text(f'#!/bin/bash\ncp "{root}/blank.png" "$2/pad.png"\n')
+            binary.chmod(0o755)
+            result = subprocess.run(["bash", str(root / "scripts/capture.sh"), str(root / "Fake.app")], env={**os.environ, "TRACKDECK_CAPTURE": "1"}, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("transparent", result.stderr)
+            self.assertTrue(old.exists())
 
 
 class Companions(Case):
